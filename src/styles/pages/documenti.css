@@ -137,6 +137,24 @@
 }
 
 @media (max-width: 600px) {
+  .documenti-section {
+    isolation: isolate;
+  }
+
+  .documenti-section::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 calc(var(--onda-h) * -0.5) auto;
+    z-index: -1;
+    width: min(100%, 25rem);
+    height: 12rem;
+    background:
+      var(--decoro-onde) right bottom / 100% auto no-repeat,
+      radial-gradient(ellipse at right bottom, var(--bg-soft), transparent 70%);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
   .documento,
   .statuto-documento {
     grid-template-columns: var(--icona-editoriale-compatta) minmax(0, 1fr);

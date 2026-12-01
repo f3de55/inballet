@@ -1,58 +1,29 @@
 ---
+import ModalGestione from './ModalGestione.astro';
+import CampoTesto from './CampoTesto.astro';
+import ZonaUpload from './ZonaUpload.astro';
 import EditorTesto from './EditorTesto.astro';
 ---
 
+<ModalGestione tipo="insegnante">
+    <CampoTesto id="insNome" etichetta="Nome e cognome" max={60} required placeholder="Es. Ilenia Nobile" />
 
-<div class="modal" id="modalInsegnante" role="dialog" aria-modal="true" aria-labelledby="modalInsegnanteTitle">
-    <div class="modal-box">
-        <form id="formInsegnante" novalidate>
-            <div class="modal-header">
-                <h2 id="modalInsegnanteTitle">Nuovo insegnante</h2>
-                <button type="button" class="modal-close" data-chiudi-insegnante aria-label="Chiudi"><i class="fas fa-times" aria-hidden="true"></i></button>
-            </div>
+    <CampoTesto id="insRuolo" etichetta="Disciplina o ruolo" max={80} placeholder="Es. Danza Classica e Modern" />
 
-            <div class="modal-body">
-                <input type="hidden" id="insegnanteId">
+    <EditorTesto id="insBio" etichetta="Breve presentazione" max={400} placeholder="Formazione, esperienza, corsi che segue" />
 
-                <div class="campo">
-                    <label for="insNome">Nome e cognome</label>
-                    <input type="text" id="insNome" required placeholder="Es. Ilenia Nobile" maxlength="60" data-counter="60" autocomplete="off">
-                    <small class="contatore" id="insNome-counter"></small>
-                </div>
-
-                <div class="campo">
-                    <label for="insRuolo">Disciplina o ruolo</label>
-                    <input type="text" id="insRuolo" placeholder="Es. Danza Classica e Modern" maxlength="80" data-counter="80" autocomplete="off">
-                    <small class="contatore" id="insRuolo-counter"></small>
-                </div>
-
-                <EditorTesto id="insBio" etichetta="Breve presentazione" max={400} placeholder="Formazione, esperienza, corsi che segue" />
-
-                <div class="campo">
-                    <label for="insCompetenze">Competenze <span class="nota">una per riga</span></label>
-                    <textarea id="insCompetenze" rows="4" placeholder={'Es.\nDanza classica\nFloor barre\nInsegnante CSEN'}></textarea>
-                    <small class="nota doc-aiuto">Nella scheda compaiono sotto «Competenze», ognuna con una spunta. Massimo 12.</small>
-                </div>
-
-                <div class="campo">
-                    <span class="campo-label"><span>Foto</span> <span class="nota">facoltativa, verticale</span></span>
-                    <div class="ins-foto-attuale" id="insFotoAttuale" hidden>
-                        <img id="insFotoAnteprima" src="" alt="" width="64" height="80">
-                        <button type="button" class="btn-link" id="insTogliFoto">Togli la foto</button>
-                    </div>
-                    <div class="upload-zone" role="button" tabindex="0" data-upload-foto>
-                        <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
-                        <span><strong id="insUploadTesto">Carica la foto</strong> o trascinala qui</span>
-                        <small id="insUploadNota">JPG, PNG o WebP fino a 20 MB · viene ritagliata in verticale</small>
-                        <input type="file" id="insFile" accept="image/jpeg,image/png,image/webp">
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-chiudi-insegnante>Annulla</button>
-                <button type="submit" class="btn btn-primary" id="btnSalvaInsegnante">Salva insegnante</button>
-            </div>
-        </form>
+    <div class="campo">
+        <label for="insCompetenze">Competenze <span class="nota">una per riga</span></label>
+        <textarea id="insCompetenze" rows="4" placeholder={'Es.\nDanza classica\nFloor barre\nInsegnante CSEN'}></textarea>
+        <small class="nota doc-aiuto">Nella scheda compaiono sotto «Competenze», ognuna con una spunta. Massimo 12.</small>
     </div>
-</div>
+
+    <div class="campo">
+        <span class="campo-label"><span>Foto</span> <span class="nota">facoltativa, verticale</span></span>
+        <div class="ins-foto-attuale" id="insFotoAttuale" hidden>
+            <img id="insFotoAnteprima" src="" alt="" width="64" height="80">
+            <button type="button" class="btn-link" id="insTogliFoto">Togli la foto</button>
+        </div>
+        <ZonaUpload tipo="foto" />
+    </div>
+</ModalGestione>

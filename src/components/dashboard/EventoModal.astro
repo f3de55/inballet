@@ -1,4 +1,7 @@
 ---
+import ModalGestione from './ModalGestione.astro';
+import CampoTesto from './CampoTesto.astro';
+import ZonaUpload from './ZonaUpload.astro';
 import EditorTesto from './EditorTesto.astro';
 interface Props {
   tipi: string[];
@@ -11,126 +14,99 @@ interface Props {
 const { tipi, sedi, luoghi, destinatari, costi } = Astro.props;
 ---
 
-<div class="modal" id="modalEvento" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-        <form id="formEvento" novalidate>
-            <div class="modal-header">
-                <h2 id="modalTitle">Nuovo evento</h2>
-                <button type="button" class="modal-close" data-chiudi-evento aria-label="Chiudi"><i class="fas fa-times" aria-hidden="true"></i></button>
-            </div>
+<ModalGestione tipo="evento">
+    <CampoTesto id="titolo" etichetta="Titolo" max={100} required placeholder="Es. Workshop di Hip-Hop" />
 
-            <div class="modal-body">
-                <input type="hidden" id="eventoId">
-
-                <div class="campo">
-                    <label for="titolo">Titolo</label>
-                    <input type="text" id="titolo" required placeholder="Es. Workshop di Hip-Hop" maxlength="100" data-counter="100" autocomplete="off">
-                    <small class="contatore" id="titolo-counter"></small>
-                </div>
-
-                <div class="campi-3">
-                    <div class="campo">
-                        <label for="data">Data</label>
-                        <input type="date" id="data" required>
-                    </div>
-                    <div class="campo">
-                        <label for="ora">Inizio</label>
-                        <input type="time" id="ora" required>
-                    </div>
-                    <div class="campo">
-                        <label for="oraFine">Fine</label>
-                        <input type="time" id="oraFine" required>
-                    </div>
-                </div>
-
-                <label class="spunta">
-                    <input type="checkbox" id="piuGiorni">
-                    <span>Finisce in un altro giorno</span>
-                </label>
-
-                <div class="campo campo-data-fine" id="campoDataFine" hidden>
-                    <label for="dataFine">Data di fine</label>
-                    <input type="date" id="dataFine">
-                </div>
-
-                <div class="campo">
-                    <label for="luogo">Luogo</label>
-                    <input type="text" id="luogo" list="luoghiUsati" placeholder="Es. Sede di Lainate, Via Puccini 14" maxlength="150" autocomplete="off">
-                    <div class="chips" aria-label="Sedi">
-                        {sedi.map((s) => <button type="button" class="chip" data-luogo={s.luogo}>Sede di {s.nome}</button>)}
-                    </div>
-                    <datalist id="luoghiUsati">{luoghi.map((v) => <option value={v} />)}</datalist>
-                </div>
-
-                <div class="campo">
-                    <div class="campo-label">
-                        <label for="tipo">Tipo</label>
-                        <button type="button" class="btn-link" data-apri-tipi>Modifica i tipi</button>
-                    </div>
-                    <select id="tipo" hidden={tipi.length === 0}>
-                        <option value="">Nessun tipo</option>
-                        {tipi.map((t) => <option value={t}>{t}</option>)}
-                    </select>
-                    <small class="nota" id="noTipoMsg" hidden={tipi.length > 0}>Nessun tipo ancora: aggiungine uno con «Modifica i tipi».</small>
-                </div>
-
-                <div class="campo">
-                    <span class="campo-label"><span>Locandina</span></span>
-                    <input type="hidden" id="immagine">
-                    <div class="locandina-anteprima" id="locandinaAnteprima" hidden>
-                        <img id="locandinaImg" src="data:," alt="Locandina selezionata">
-                        <div>
-                            <small>Locandina scelta</small>
-                            <button type="button" class="btn-link" id="locandinaTogli">Togli la locandina</button>
-                        </div>
-                    </div>
-                    <div class="upload-zone" role="button" tabindex="0" data-upload>
-                        <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
-                        <span><strong id="uploadTesto">Carica una locandina</strong> o trascinala qui</span>
-                        <small>JPG, PNG, WebP o GIF fino a 20 MB</small>
-                        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/gif,image/webp" multiple>
-                    </div>
-                    <details class="libreria" id="libreria">
-                        <summary>Usa una locandina già caricata <span id="libreriaN"></span></summary>
-                        <div class="images-grid" id="imagesGrid"></div>
-                    </details>
-                </div>
-
-                <EditorTesto id="descrizione" etichetta="Descrizione" max={1000} placeholder="Cosa si fa, a chi è adatto, cosa portare…" elenchi />
-
-                <div class="campi-2 campi-2--impila">
-                    <div class="campo">
-                        <label for="destinatari">Per chi</label>
-                        <input type="text" id="destinatari" list="destinatariUsati" placeholder="Es. Tutti i livelli, dai 12 anni" maxlength="100" autocomplete="off">
-                        <datalist id="destinatariUsati">{destinatari.map((v) => <option value={v} />)}</datalist>
-                    </div>
-                    <div class="campo">
-                        <label for="costo">Costo</label>
-                        <input type="text" id="costo" list="costiUsati" placeholder="Es. Gratuito, 15 €" maxlength="50" autocomplete="off">
-                        <datalist id="costiUsati">{costi.map((v) => <option value={v} />)}</datalist>
-                    </div>
-                </div>
-
-                <div class="campo">
-                    <label for="prenotazione">Link per prenotare o comprare i biglietti</label>
-                    <input type="url" id="prenotazione" placeholder="Es. https://www.ticketone.it/…" maxlength="500" autocomplete="off" inputmode="url">
-                </div>
-
-                <div class="campo">
-                    <label for="stato">Stato</label>
-                    <select id="stato">
-                        <option value="pubblicato">Pubblicato: visibile sul sito</option>
-                        <option value="bozza">Bozza: non visibile sul sito</option>
-                        <option value="esaurito">Posti esauriti</option>
-                        <option value="annullato">Annullato</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-chiudi-evento>Annulla</button>
-                <button type="submit" class="btn btn-primary" id="btnSalva">Salva evento</button>
-            </div>
-        </form>
+    <div class="campi-3">
+        <div class="campo">
+            <label for="data">Data</label>
+            <input type="date" id="data" required>
+        </div>
+        <div class="campo">
+            <label for="ora">Inizio</label>
+            <input type="time" id="ora" required>
+        </div>
+        <div class="campo">
+            <label for="oraFine">Fine</label>
+            <input type="time" id="oraFine" required>
+        </div>
     </div>
-</div>
+
+    <label class="spunta">
+        <input type="checkbox" id="piuGiorni">
+        <span>Finisce in un altro giorno</span>
+    </label>
+
+    <div class="campo campo-data-fine" id="campoDataFine" hidden>
+        <label for="dataFine">Data di fine</label>
+        <input type="date" id="dataFine">
+    </div>
+
+    <div class="campo">
+        <label for="luogo">Luogo</label>
+        <input type="text" id="luogo" list="luoghiUsati" placeholder="Es. Sede di Lainate, Via Puccini 14" maxlength="150" autocomplete="off">
+        <div class="chips" aria-label="Sedi">
+            {sedi.map((s) => <button type="button" class="chip" data-luogo={s.luogo}>Sede di {s.nome}</button>)}
+        </div>
+        <datalist id="luoghiUsati">{luoghi.map((v) => <option value={v} />)}</datalist>
+    </div>
+
+    <div class="campo">
+        <div class="campo-label">
+            <label for="tipo">Tipo</label>
+            <button type="button" class="btn-link" data-apri-tipi>Modifica i tipi</button>
+        </div>
+        <select id="tipo" hidden={tipi.length === 0}>
+            <option value="">Nessun tipo</option>
+            {tipi.map((t) => <option value={t}>{t}</option>)}
+        </select>
+        <small class="nota" id="noTipoMsg" hidden={tipi.length > 0}>Nessun tipo ancora: aggiungine uno con «Modifica i tipi».</small>
+    </div>
+
+    <div class="campo">
+        <span class="campo-label"><span>Locandina</span></span>
+        <input type="hidden" id="immagine">
+        <div class="locandina-anteprima" id="locandinaAnteprima" hidden>
+            <img id="locandinaImg" src="data:," alt="Locandina selezionata">
+            <div>
+                <small>Locandina scelta</small>
+                <button type="button" class="btn-link" id="locandinaTogli">Togli la locandina</button>
+            </div>
+        </div>
+        <ZonaUpload tipo="locandina" />
+        <details class="libreria" id="libreria">
+            <summary>Usa una locandina già caricata <span id="libreriaN"></span></summary>
+            <div class="images-grid" id="imagesGrid"></div>
+        </details>
+    </div>
+
+    <EditorTesto id="descrizione" etichetta="Descrizione" max={1000} placeholder="Cosa si fa, a chi è adatto, cosa portare…" elenchi />
+
+    <div class="campi-2 campi-2--impila">
+        <div class="campo">
+            <label for="destinatari">Per chi</label>
+            <input type="text" id="destinatari" list="destinatariUsati" placeholder="Es. Tutti i livelli, dai 12 anni" maxlength="100" autocomplete="off">
+            <datalist id="destinatariUsati">{destinatari.map((v) => <option value={v} />)}</datalist>
+        </div>
+        <div class="campo">
+            <label for="costo">Costo</label>
+            <input type="text" id="costo" list="costiUsati" placeholder="Es. Gratuito, 15 €" maxlength="50" autocomplete="off">
+            <datalist id="costiUsati">{costi.map((v) => <option value={v} />)}</datalist>
+        </div>
+    </div>
+
+    <div class="campo">
+        <label for="prenotazione">Link per prenotare o comprare i biglietti</label>
+        <input type="url" id="prenotazione" placeholder="Es. https://www.ticketone.it/…" maxlength="500" autocomplete="off" inputmode="url">
+    </div>
+
+    <div class="campo">
+        <label for="stato">Stato</label>
+        <select id="stato">
+            <option value="pubblicato">Pubblicato: visibile sul sito</option>
+            <option value="bozza">Bozza: non visibile sul sito</option>
+            <option value="esaurito">Posti esauriti</option>
+            <option value="annullato">Annullato</option>
+        </select>
+    </div>
+</ModalGestione>

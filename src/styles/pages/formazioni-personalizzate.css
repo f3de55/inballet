@@ -3,11 +3,7 @@
   background: var(--sfondo);
 }
 
-.perso-intro-label {
-  display: block;
-  margin-bottom: 1rem;
-}
-
+.perso-intro-label,
 .perso-intro-title {
   margin-bottom: 2rem;
 }

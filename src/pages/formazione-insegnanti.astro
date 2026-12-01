@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Img from '../components/Img.astro';
-import { immaginiPagine } from '../data/immagini-pagine';
+import IntroFotografia from '../components/IntroFotografia.astro';
 import { sfondoCta } from '../lib/images';
 import { heroPagina } from '../lib/hero-pagine';
 import logoCsen from '../assets/images/csen-logo.svg';
@@ -43,24 +42,14 @@ const enti = [
             <p class="hero-lead">Percorso <strong>biennale</strong> per insegnanti di danza, con specializzazione <strong>Modern</strong>, riconosciuto <strong>CSEN e CONI</strong>.</p>
         </HeroPagina>
 
-        <section id="intro" class="intro-split decoro-onde">
-            <div class="container intro-split-layout">
-                <div class="intro-split-content">
-                    <p class="intro-split-label eyebrow">Il percorso</p>
-                    <h2 class="intro-split-title titolo-sezione">Diventa insegnante <em>di danza</em></h2>
-                    <div class="intro-split-testo">
-                        <p><strong>Dal 2023</strong> I.N. Ballet è <strong>ente formativo riconosciuto</strong> per il titolo di <strong>Insegnante di Danza</strong>, con specializzazione nello stile <a href="/modern">Modern</a>.</p>
-                        <p>Il percorso è <strong>biennale</strong> e può proseguire con <strong>sei master</strong>: moduli multidisciplinari tra danza, pedagogia e sviluppo, dalla prima infanzia all'età adulta, fino ai casi più complessi di disabilità.</p>
-                    </div>
-                    <div class="intro-split-highlight">
-                        <p>Nasce da una mancanza: in Italia non c'era un percorso che formasse gli insegnanti sullo <strong>sviluppo evolutivo</strong> e sull'<strong>inclusione</strong>. Ilenia Nobile si è battuta per anni perché ci fosse.</p>
-                    </div>
-                </div>
-                <div class="intro-split-visual foto-cornice">
-                    <Img {...immaginiPagine['formazione-insegnanti']} widths={[480, 800, 1200, 1536]} sizes="(max-width: 900px) 100vw, 1100px" />
-                </div>
-            </div>
-        </section>
+        <IntroFotografia pagina="formazione-insegnanti" id="intro" etichetta="Il percorso">
+            <Fragment slot="titolo">Diventa insegnante <em>di danza</em></Fragment>
+            <p><strong>Dal 2023</strong> I.N. Ballet è <strong>ente formativo riconosciuto</strong> per il titolo di <strong>Insegnante di Danza</strong>, con specializzazione nello stile <a href="/modern">Modern</a>.</p>
+            <p>Il percorso è <strong>biennale</strong> e può proseguire con <strong>sei master</strong>: moduli multidisciplinari tra danza, pedagogia e sviluppo, dalla prima infanzia all'età adulta, fino ai casi più complessi di disabilità.</p>
+            <Fragment slot="evidenza">
+                <p>Nasce da una mancanza: in Italia non c'era un percorso che formasse gli insegnanti sullo <strong>sviluppo evolutivo</strong> e sull'<strong>inclusione</strong>. Ilenia Nobile si è battuta per anni perché ci fosse.</p>
+            </Fragment>
+        </IntroFotografia>
 
         <SezioneElenco titoloId="aree-titolo" illustrazione="formazione-insegnanti" class="split-section--soft">
             <Fragment slot="introduzione">

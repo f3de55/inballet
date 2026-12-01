@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Img from '../components/Img.astro';
-import { immaginiPagine } from '../data/immagini-pagine';
+import IntroFotografia from '../components/IntroFotografia.astro';
 import { sfondoCta } from '../lib/images';
 import { heroPagina } from '../lib/hero-pagine';
 import '../styles/components/intro-split.css';
@@ -42,24 +41,14 @@ const progetti = [
             <p class="hero-lead">Progetti di <strong>danza e movimento</strong> per le scuole, <strong>dal nido alle secondarie di secondo grado</strong>.</p>
         </HeroPagina>
 
-        <section id="intro" class="intro-split decoro-onde">
-            <div class="container intro-split-layout">
-                <div class="intro-split-content">
-                    <p class="intro-split-label eyebrow">Danza a scuola</p>
-                    <h2 class="intro-split-title titolo-sezione">Da molti anni accanto <em>alle scuole del territorio</em></h2>
-                    <div class="intro-split-testo">
-                        <p>I.N. Ballet collabora con nidi, scuole dell'infanzia, primarie e secondarie di primo e secondo grado, a <strong>Lainate, Rho e in provincia di Milano</strong>.</p>
-                        <p>Ogni progetto nasce dalle <strong>richieste educative e didattiche della scuola</strong> ed è costruito con il team degli insegnanti o con l'équipe di lavoro.</p>
-                    </div>
-                    <div class="intro-split-highlight">
-                        <p>In ogni progetto c'è il <strong>supporto psicomotorio</strong> ai bambini, a sostegno dell'integrazione sociale.</p>
-                    </div>
-                </div>
-                <div class="intro-split-visual foto-cornice">
-                    <Img {...immaginiPagine['collaborazioni-scuole']} widths={[480, 800, 1200, 1536]} sizes="(max-width: 900px) 100vw, 1100px" />
-                </div>
-            </div>
-        </section>
+        <IntroFotografia pagina="collaborazioni-scuole" id="intro" etichetta="Danza a scuola">
+            <Fragment slot="titolo">Da molti anni accanto <em>alle scuole del territorio</em></Fragment>
+            <p>I.N. Ballet collabora con nidi, scuole dell'infanzia, primarie e secondarie di primo e secondo grado, a <strong>Lainate, Rho e in provincia di Milano</strong>.</p>
+            <p>Ogni progetto nasce dalle <strong>richieste educative e didattiche della scuola</strong> ed è costruito con il team degli insegnanti o con l'équipe di lavoro.</p>
+            <Fragment slot="evidenza">
+                <p>In ogni progetto c'è il <strong>supporto psicomotorio</strong> ai bambini, a sostegno dell'integrazione sociale.</p>
+            </Fragment>
+        </IntroFotografia>
 
         <section class="collab-fasce-section" aria-labelledby="fasce-titolo">
             <div class="intro-editoriale">

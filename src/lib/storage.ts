@@ -75,3 +75,9 @@ export async function serviFile(file: string, request: Request, headers: Record<
 }
 
 export const nonTrovato = () => new Response('Not found', { status: 404 });
+
+export function ordinaPerId<T extends { id: string }>(elenco: T[], ids: string[], errore: () => Error): T[] {
+  const perId = new Map(elenco.map((elemento) => [elemento.id, elemento]));
+  if (ids.length !== perId.size || new Set(ids).size !== ids.length || ids.some((id) => !perId.has(id))) throw errore();
+  return ids.map((id) => perId.get(id)!);
+}

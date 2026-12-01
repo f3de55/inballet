@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { documentiPredefiniti, type Documento, type PaginaDocumenti } from '../data/documenti';
-import { ensureDir, paths, readJson, serialized, writeJson } from './storage';
+import { ensureDir, ordinaPerId, paths, readJson, serialized, writeJson } from './storage';
 import { controllaLunghezza, riga as str, slug, testoRicco, testoSemplice } from './text';
 
 export type { Documento };
@@ -142,11 +142,7 @@ export async function eliminaDocumento(id: string): Promise<void> {
 export async function ordinaDocumenti(ids: string[]): Promise<void> {
   await serialized(async () => {
     const pagina = await leggiDocumenti();
-    const perId = new Map(pagina.documenti.map((d) => [d.id, d]));
-    if (ids.length !== perId.size || new Set(ids).size !== ids.length || ids.some((i) => !perId.has(i))) {
-      throw new ErroreDocumenti('Elenco non aggiornato: ricarica la pagina');
-    }
-    pagina.documenti = ids.map((i) => perId.get(i)!);
+    pagina.documenti = ordinaPerId(pagina.documenti, ids, () => new ErroreDocumenti('Elenco non aggiornato: ricarica la pagina'));
     await writeJson(paths.documenti, pagina);
   });
 }

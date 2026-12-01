@@ -1,3 +1,4 @@
+import { conferma } from './conferma';
 import { toast } from './toast';
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -122,5 +123,66 @@ export function gestisciElenco<T>(
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
     void chiudi();
+  });
+}
+
+export function apriModulo(modal: HTMLElement, campo: HTMLElement) {
+  mostraModal(modal);
+  modal.querySelector('.modal-body')!.scrollTop = 0;
+  if (matchMedia('(hover: hover)').matches) campo.focus();
+}
+
+export function chiusuraModulo(modal: HTMLElement, tipo: string, modificato: () => boolean, inCorso = () => false) {
+  return async (forza = false) => {
+    if (!modal.classList.contains('open') || inCorso()) return;
+    if (
+      !forza &&
+      modificato() &&
+      !(await conferma({
+        titolo: 'Chiudere senza salvare?',
+        testo: `Le modifiche a questo ${tipo} andranno perse.`,
+        ok: 'Chiudi senza salvare',
+        pericolo: true,
+      }))
+    )
+      return;
+    nascondiModal(modal);
+  };
+}
+
+export async function eliminaRiga(
+  riga: HTMLElement,
+  titolo: string,
+  testo: string,
+  azione: () => Promise<{ error?: { message: string } }>,
+  successo: string,
+  pagina: string,
+) {
+  if (!(await conferma({ titolo, testo, ok: 'Elimina', pericolo: true }))) return;
+  const { error } = await azione();
+  if (error) return toast(error.message || "Errore durante l'eliminazione", 'error');
+  toast(successo, 'success');
+  riga.classList.add('in-uscita');
+  dopoModifica(pagina);
+}
+
+export const valoreCampo = (id: string) => $<HTMLInputElement>(id).value.trim();
+
+export function salvaTestiPagina(form: HTMLFormElement, titolo: string, messaggio: string, azione: () => Promise<{ error?: { message: string } }>) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!valoreCampo(titolo)) {
+      $(titolo).focus();
+      return toast(messaggio, 'error');
+    }
+    const salva = $<HTMLButtonElement>('btnSalvaTesti');
+    salva.disabled = true;
+    salva.textContent = 'Salvataggio…';
+    const { error } = await azione();
+    salva.disabled = false;
+    salva.textContent = 'Salva i testi';
+    if (error) return toast(error.message || 'Errore nel salvataggio', 'error');
+    toast('Testi salvati', 'success');
+    aggiornaAnteprima();
   });
 }

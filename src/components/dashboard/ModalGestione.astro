@@ -1,0 +1,29 @@
+---
+interface Props {
+  tipo: 'documento' | 'insegnante' | 'evento';
+}
+const { tipo } = Astro.props;
+const nome = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+const idTitolo = tipo === 'evento' ? 'modalTitle' : `modal${nome}Title`;
+const idSalva = tipo === 'evento' ? 'btnSalva' : `btnSalva${nome}`;
+const chiusura = { [`data-chiudi-${tipo}`]: '' };
+---
+
+<div class="modal" id={`modal${nome}`} role="dialog" aria-modal="true" aria-labelledby={idTitolo}>
+    <div class="modal-box">
+        <form id={`form${nome}`} novalidate>
+            <div class="modal-header">
+                <h2 id={idTitolo}>Nuovo {tipo}</h2>
+                <button type="button" class="modal-close" {...chiusura} aria-label="Chiudi"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id={`${tipo}Id`}>
+                <slot />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" {...chiusura}>Annulla</button>
+                <button type="submit" class="btn btn-primary" id={idSalva}>Salva {tipo}</button>
+            </div>
+        </form>
+    </div>
+</div>

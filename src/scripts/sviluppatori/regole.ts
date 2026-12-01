@@ -2,8 +2,8 @@ import { actions } from 'astro:actions';
 import { aEsadecimale, chiama, el, emetti, icona, toast } from './comune';
 import { aggiornaStato, doc, partiSelettore, ritocca, valoreRitoccato, win } from './anteprima';
 
-export type Dichiarazione = { prop: string; valore: string; importante: boolean };
-export type RegolaCss = { file: string; percorso: number[]; selettore: string; contesti: string[]; dichiarazioni: Dichiarazione[]; fotogrammi?: string };
+import type { Dichiarazione, RegolaCss } from '../../lib/sviluppatori/stili';
+export type { Dichiarazione, RegolaCss } from '../../lib/sviluppatori/stili';
 export type Corrispondenza = { regola: RegolaCss; stati: string[]; pseudo: string | null; tema: string | null; attiva: boolean };
 
 const STATI = /:(hover|focus-visible|focus-within|focus|active|visited|target)(?![\w-])/g;

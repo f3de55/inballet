@@ -3,15 +3,15 @@ interface Props {
   id: string;
   etichetta: string;
   max: number;
-  valore?: string;
+  value?: string;
   placeholder?: string;
   required?: boolean;
   name?: string;
 }
-const { id, etichetta, max, valore, placeholder, required, name } = Astro.props;
+const { id, etichetta, max, value, placeholder, required, name } = Astro.props;
 ---
 <div class="campo">
     <label for={id}>{etichetta}<slot /></label>
-    <input type="text" {id} {name} value={valore} maxlength={max} data-counter={max} {required} {placeholder} autocomplete="off">
+    <input type="text" {id} {name} {value} maxlength={max} data-counter={max} {required} {placeholder} autocomplete="off">
     <small class="contatore" id={`${id}-counter`}></small>
 </div>

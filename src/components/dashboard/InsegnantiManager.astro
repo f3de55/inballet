@@ -41,11 +41,7 @@ const iniziali = (nome: string) => nome.split(/\s+/).map((p) => p[0]).slice(0, 2
         <CampoTesto id="eyebrow" etichetta="Etichetta sopra il titolo" max={40} name="eyebrow" value={sezione.eyebrow} />
         <div class="campi-2 campi-2--impila">
             <CampoTesto id="titolo" etichetta="Titolo" max={60} name="titolo" value={sezione.titolo} required />
-            <div class="campo">
-                <label for="accento">Parola in evidenza <span class="nota">in corsivo azzurro</span></label>
-                <input type="text" id="accento" name="accento" value={sezione.accento} maxlength="40" data-counter="40" autocomplete="off">
-                <small class="contatore" id="accento-counter"></small>
-            </div>
+            <CampoTesto id="accento" etichetta="Parola in evidenza " max={40} name="accento" value={sezione.accento}><span class="nota">in corsivo azzurro</span></CampoTesto>
         </div>
         <small class="doc-anteprima-titolo" aria-live="polite">Anteprima: <strong id="anteprimaTitolo"></strong></small>
         <EditorTesto id="intro" etichetta="Testo introduttivo" valore={sezione.intro} max={300} />

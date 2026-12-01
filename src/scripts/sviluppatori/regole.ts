@@ -2,7 +2,7 @@ import { actions } from 'astro:actions';
 import { aEsadecimale, chiama, el, emetti, icona, toast } from './comune';
 import { aggiornaStato, doc, partiSelettore, ritocca, valoreRitoccato, win } from './anteprima';
 
-import type { RegolaCss } from '../../lib/sviluppatori/stili';
+import type { Dichiarazione, RegolaCss } from '../../lib/sviluppatori/stili';
 export type { Dichiarazione, RegolaCss } from '../../lib/sviluppatori/stili';
 export type Corrispondenza = { regola: RegolaCss; stati: string[]; pseudo: string | null; tema: string | null; attiva: boolean };
 

@@ -1,11 +1,11 @@
-name: Audit strutturale sorgenti
+name: Validazione refactoring
 on:
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
-  audit:
+  verifica:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,8 +13,13 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: node .github/analisi-strutturale.mjs
-      - name: Cloni sorgenti
+      - name: Formattazione e build
         run: |
-          npm exec --yes --package=jscpd@4 -- jscpd src --min-lines 6 --min-tokens 45 --format css,typescript,javascript,markup --reporters json --output /tmp/cloni --silent
-          node -e 'const r=require("/tmp/cloni/jscpd-report.json");console.log("CLONI",JSON.stringify(r.duplicates.sort((a,b)=>b.lines-a.lines).slice(0,100).map(d=>({lines:d.lines,a:d.firstFile.name+":"+d.firstFile.start+"-"+d.firstFile.end,b:d.secondFile.name+":"+d.secondFile.start+"-"+d.secondFile.end,fragment:d.fragment.slice(0,500)}))))'
+          npm run format
+          git diff -- src
+          npm run verifica:stile && npm run format:check && npm run check && npm test && npm run build
+      - name: Docker e integrazione
+        run: |
+          docker build -t inballet-site .
+          npm run test:statuto
+          npm run test:demo

@@ -654,10 +654,7 @@ input[list]::-webkit-calendar-picker-indicator {
   color: var(--text-muted);
   cursor: pointer;
 }
-.editor-toolbar button:hover {
-  background: var(--soft);
-  color: var(--primary-dark);
-}
+.editor-toolbar button:hover,
 .editor-toolbar button.active {
   background: var(--soft);
   color: var(--primary-dark);
@@ -1474,8 +1471,6 @@ input[list]::-webkit-calendar-picker-indicator {
   }
   .modal-footer {
     padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
-  }
-  .modal-footer {
     flex-wrap: wrap;
   }
   .modal-footer .btn {

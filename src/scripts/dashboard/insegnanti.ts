@@ -2,7 +2,8 @@ import { actions } from 'astro:actions';
 import { createEditor } from './editor';
 import {
   $,
-  aggiornaAnteprima,
+  salvaTestiPagina,
+  valoreCampo,
   aggiornaContatore,
   attivaContatori,
   dopoModifica,
@@ -23,35 +24,21 @@ attivaContatori();
 const formTesti = $<HTMLFormElement>('formTestiInsegnanti');
 const intro = createEditor($('intro'));
 const bio = createEditor($('insBio'));
-const valore = (id: string) => $<HTMLInputElement>(id).value.trim();
 
 function aggiornaAnteprimaTitolo() {
-  $('anteprimaTitolo').textContent = [valore('titolo'), valore('accento')].filter(Boolean).join(' ') || '—';
+  $('anteprimaTitolo').textContent = [valoreCampo('titolo'), valoreCampo('accento')].filter(Boolean).join(' ') || '—';
 }
 formTesti.addEventListener('input', aggiornaAnteprimaTitolo);
 aggiornaAnteprimaTitolo();
 
-formTesti.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!valore('titolo')) {
-    $('titolo').focus();
-    return toast('Manca il titolo della sezione', 'error');
-  }
-  const salva = $<HTMLButtonElement>('btnSalvaTesti');
-  salva.disabled = true;
-  salva.textContent = 'Salvataggio…';
-  const { error } = await actions.insegnanti.salvaTesti({
-    eyebrow: valore('eyebrow'),
-    titolo: valore('titolo'),
-    accento: valore('accento'),
+salvaTestiPagina(formTesti, 'titolo', 'Manca il titolo della sezione', () =>
+  actions.insegnanti.salvaTesti({
+    eyebrow: valoreCampo('eyebrow'),
+    titolo: valoreCampo('titolo'),
+    accento: valoreCampo('accento'),
     intro: intro.html,
-  });
-  salva.disabled = false;
-  salva.textContent = 'Salva i testi';
-  if (error) return toast(error.message || 'Errore nel salvataggio', 'error');
-  toast('Testi salvati', 'success');
-  aggiornaAnteprima();
-});
+  }),
+);
 
 const modal = $('modalInsegnante');
 const form = $<HTMLFormElement>('formInsegnante');

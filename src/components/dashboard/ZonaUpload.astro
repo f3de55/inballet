@@ -4,9 +4,33 @@ interface Props {
 }
 const { tipo } = Astro.props;
 const dati = {
-  pdf: { attributo: 'data-upload-pdf', testo: 'docUploadTesto', nota: 'docUploadNota', file: 'docFile', titolo: 'Carica il PDF', aiuto: 'Solo file PDF, fino a 20 MB', accept: 'application/pdf,.pdf' },
-  foto: { attributo: 'data-upload-foto', testo: 'insUploadTesto', nota: 'insUploadNota', file: 'insFile', titolo: 'Carica la foto', aiuto: 'JPG, PNG o WebP fino a 20 MB · viene ritagliata in verticale', accept: 'image/jpeg,image/png,image/webp' },
-  locandina: { attributo: 'data-upload', testo: 'uploadTesto', nota: undefined, file: 'fileInput', titolo: 'Carica una locandina', aiuto: 'JPG, PNG, WebP o GIF fino a 20 MB', accept: 'image/jpeg,image/png,image/gif,image/webp' },
+  pdf: {
+    attributo: 'data-upload-pdf',
+    testo: 'docUploadTesto',
+    nota: 'docUploadNota',
+    file: 'docFile',
+    titolo: 'Carica il PDF',
+    aiuto: 'Solo file PDF, fino a 20 MB',
+    accept: 'application/pdf,.pdf',
+  },
+  foto: {
+    attributo: 'data-upload-foto',
+    testo: 'insUploadTesto',
+    nota: 'insUploadNota',
+    file: 'insFile',
+    titolo: 'Carica la foto',
+    aiuto: 'JPG, PNG o WebP fino a 20 MB · viene ritagliata in verticale',
+    accept: 'image/jpeg,image/png,image/webp',
+  },
+  locandina: {
+    attributo: 'data-upload',
+    testo: 'uploadTesto',
+    nota: undefined,
+    file: 'fileInput',
+    titolo: 'Carica una locandina',
+    aiuto: 'JPG, PNG, WebP o GIF fino a 20 MB',
+    accept: 'image/jpeg,image/png,image/gif,image/webp',
+  },
 }[tipo];
 ---
 <div class="upload-zone" role="button" tabindex="0" {...{ [dati.attributo]: '' }}>

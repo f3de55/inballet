@@ -153,3 +153,29 @@ export async function eliminaRiga(riga: HTMLElement, titolo: string, testo: stri
   riga.classList.add('in-uscita');
   dopoModifica(pagina);
 }
+
+export const valoreCampo = (id: string) => $<HTMLInputElement>(id).value.trim();
+
+export function salvaTestiPagina(
+  form: HTMLFormElement,
+  titolo: string,
+  messaggio: string,
+  azione: () => Promise<{ error?: { message: string } }>,
+) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!valoreCampo(titolo)) {
+      $(titolo).focus();
+      return toast(messaggio, 'error');
+    }
+    const salva = $<HTMLButtonElement>('btnSalvaTesti');
+    salva.disabled = true;
+    salva.textContent = 'Salvataggio…';
+    const { error } = await azione();
+    salva.disabled = false;
+    salva.textContent = 'Salva i testi';
+    if (error) return toast(error.message || 'Errore nel salvataggio', 'error');
+    toast('Testi salvati', 'success');
+    aggiornaAnteprima();
+  });
+}

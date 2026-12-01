@@ -2,7 +2,8 @@ import { actions } from 'astro:actions';
 import { createEditor } from './editor';
 import {
   $,
-  aggiornaAnteprima,
+  salvaTestiPagina,
+  valoreCampo,
   aggiornaContatore,
   attivaContatori,
   dopoModifica,
@@ -22,27 +23,12 @@ const testoHero = createEditor($('heroTesto'));
 
 attivaContatori();
 
-formTesti.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const valore = (id: string) => $<HTMLInputElement>(id).value.trim();
-  if (!valore('heroTitolo')) {
-    $('heroTitolo').focus();
-    return toast('Manca il titolo della pagina', 'error');
-  }
-
-  const salva = $<HTMLButtonElement>('btnSalvaTesti');
-  salva.disabled = true;
-  salva.textContent = 'Salvataggio…';
-  const { error } = await actions.documenti.salvaTesti({
-    heroTitolo: valore('heroTitolo'),
+salvaTestiPagina(formTesti, 'heroTitolo', 'Manca il titolo della pagina', () =>
+  actions.documenti.salvaTesti({
+    heroTitolo: valoreCampo('heroTitolo'),
     heroTesto: testoHero.html,
-  });
-  salva.disabled = false;
-  salva.textContent = 'Salva i testi';
-  if (error) return toast(error.message || 'Errore nel salvataggio', 'error');
-  toast('Testi salvati', 'success');
-  aggiornaAnteprima();
-});
+  }),
+);
 
 const modal = $('modalDocumento');
 const form = $<HTMLFormElement>('formDocumento');

@@ -649,25 +649,10 @@ recensioni-google {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star {
-    animation: recensione-stella-luce 3.6s var(--curva-morbida) infinite;
-  }
-
+  :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::before,
   :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::after {
-    background: linear-gradient(115deg, var(--stelle) 30%, var(--white) 50%, var(--stelle) 70%) 100% center / 300% 100% no-repeat;
-    animation: recensione-stella-riflesso 3.6s var(--curva-morbida) infinite;
-  }
-}
-
-@keyframes recensione-stella-luce {
-  0%,
-  48%,
-  100% {
-    filter: none;
-  }
-
-  24% {
-    filter: drop-shadow(0 0 0.18em color-mix(in srgb, var(--stelle) 65%, transparent));
+    background: linear-gradient(115deg, var(--stelle) 30%, color-mix(in srgb, var(--stelle) 25%, var(--white)) 50%, var(--stelle) 70%) 100% center / 300% 100% no-repeat;
+    animation: recensione-stella-riflesso 1.6s linear infinite;
   }
 }
 
@@ -676,7 +661,7 @@ recensioni-google {
     background-position: 100% center;
   }
 
-  48%,
+  75%,
   100% {
     background-position: 0% center;
   }

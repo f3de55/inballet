@@ -651,7 +651,11 @@ recensioni-google {
 @media (prefers-reduced-motion: no-preference) {
   :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::before,
   :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::after {
-    background: linear-gradient(115deg, var(--stelle) 30%, color-mix(in srgb, var(--stelle) 25%, var(--white)) 50%, var(--stelle) 70%) 100% center / 300% 100% no-repeat;
+    --stella-luce: color-mix(in srgb, var(--stelle) 25%, var(--white));
+    background: linear-gradient(115deg, var(--stelle) 30%, var(--stella-luce) 50%, var(--stelle) 70%);
+    background-size: 300% 100%;
+    background-position: 100% center;
+    background-repeat: no-repeat;
     animation: recensione-stella-riflesso 1.6s linear infinite;
   }
 }

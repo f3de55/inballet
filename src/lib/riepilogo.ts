@@ -2,8 +2,7 @@ import { getCollection } from 'astro:content';
 import { anniAttivita, categorieCorsi, faq, FONDAZIONE, iscrizioni, scuola, sedi } from '../data/scuola';
 import type { Documento } from './documenti';
 import { datiGoogle, testoOrari } from './google';
-
-const strip = (html: string) => html.replace(/<[^>]+>/g, '');
+import { stripTags } from './text';
 
 interface Opzioni {
   url: (path: string) => string;
@@ -59,7 +58,7 @@ ${orari}
 
 ## Corsi
 
-${categorieCorsi.map((c) => `### ${c.nome}\n\n${strip(c.descrizione)}\n\n${c.corsi.map((k) => `- [${k.nome}](${url(k.url)})${dettagli(k.url)}`).join('\n')}`).join('\n\n')}
+${categorieCorsi.map((c) => `### ${c.nome}\n\n${stripTags(c.descrizione)}\n\n${c.corsi.map((k) => `- [${k.nome}](${url(k.url)})${dettagli(k.url)}`).join('\n')}`).join('\n\n')}
 
 ## Inclusione e servizi
 

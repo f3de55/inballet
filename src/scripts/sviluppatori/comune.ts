@@ -1,6 +1,7 @@
 import { toast } from '../dashboard/toast';
 
 export { toast };
+export { riga as normalizza } from '../../lib/text';
 export { conferma } from '../dashboard/conferma';
 
 type Risposta<T> = { data?: T; error?: { message: string } };
@@ -38,10 +39,6 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 export const icona = (classe: string) => el('i', { class: `fas ${classe}`, 'aria-hidden': 'true' });
-
-export function normalizza(testo: string): string {
-  return testo.replace(/\s+/g, ' ').trim();
-}
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 

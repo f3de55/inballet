@@ -1,14 +1,14 @@
-import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { readdir, rename, stat, unlink, writeFile } from 'node:fs/promises';
+import { readdir, stat, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { LogEntry } from './chatbot';
 import { MAX_LOG } from './chatbot/registro';
 import { baseSlug, leggiEventi, leggiTipi, slugUnico, srcImmagine, type Evento } from './eventi';
-import { ensureDir, paths, readJson, serialized, writeJson } from './storage';
+import { ensureDir, hex, nuovoId, paths, readJson, scriviAtomico, serialized, writeJson } from './storage';
+import { escapeHtml } from './text';
 import { romeDate, romeHour, romeIso, romeTimestamp } from './time';
 import { creaMini, filePath, nomeMini, originaleDemo, PUBLIC_PREFIX } from './uploads';
-import { aggiungiInsegnanti, leggiInsegnanti, MAX_INSEGNANTI, nuovoIdInsegnante, percorsoFoto, PUBLIC_PREFIX as PREFISSO_FOTO } from './insegnanti';
+import { aggiungiInsegnanti, leggiInsegnanti, MAX_INSEGNANTI, percorsoFoto, PUBLIC_PREFIX as PREFISSO_FOTO } from './insegnanti';
 import type { Insegnante } from '../data/insegnanti';
 
 export const MAX_EVENTI = 60;
@@ -318,7 +318,6 @@ const MODELLI: Modello[] = [
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const casuale = <T>(lista: readonly T[]) => lista[Math.floor(Math.random() * lista.length)];
 const tra = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
-const hex = (n: number) => randomBytes(n).toString('hex');
 
 function dataDa(giorni: number, m: Pick<Modello, 'weekend' | 'lunedi' | 'dueGiorni'>) {
   const d = new Date(`${romeDate()}T12:00:00Z`);
@@ -327,8 +326,6 @@ function dataDa(giorni: number, m: Pick<Modello, 'weekend' | 'lunedi' | 'dueGior
   if (ammessi) while (!ammessi.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + (giorni < 0 ? -1 : 1));
   return d.toISOString().slice(0, 10);
 }
-
-const escapeMarkup = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 async function creaLocandina(m: Modello, data: string): Promise<Buffer> {
   const { default: sharp } = await import('sharp');
@@ -347,12 +344,12 @@ async function creaLocandina(m: Modello, data: string): Promise<Buffer> {
 
   const [y, mm, d] = data.split('-').map(Number);
   const tipo = await testo(
-    `<span foreground="#87CEEB" font_weight="600" letter_spacing="${5 * 1024}">${escapeMarkup(m.tipo.toUpperCase())}</span>`,
+    `<span foreground="#87CEEB" font_weight="600" letter_spacing="${5 * 1024}">${escapeHtml(m.tipo.toUpperCase())}</span>`,
     font,
     'Rubik 26',
   );
-  const titolo = await testo(`<span foreground="#ffffff" font_weight="700">${escapeMarkup(m.locandina)}</span>`, font, 'Rubik 104', Math.floor(H * 0.5));
-  const info = await testo(`<span foreground="#ffffffdd">${d} ${MESI[mm - 1]} ${y}  ·  ${escapeMarkup(m.sede)}</span>`, font, 'Rubik 30', Math.floor(H * 0.15));
+  const titolo = await testo(`<span foreground="#ffffff" font_weight="700">${escapeHtml(m.locandina)}</span>`, font, 'Rubik 104', Math.floor(H * 0.5));
+  const info = await testo(`<span foreground="#ffffffdd">${d} ${MESI[mm - 1]} ${y}  ·  ${escapeHtml(m.sede)}</span>`, font, 'Rubik 30', Math.floor(H * 0.15));
   const firma = await testo('<span foreground="#ffffff">InBallet</span>', corsivo, 'Rubik Italic 34');
 
   const sfumatura = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
@@ -401,13 +398,7 @@ export function ripristinaLocandinaDemo(richiesto: string): Promise<boolean> {
         { ...modello, tipo: evento.tipo || modello.tipo, locandina: evento.titolo, sede: evento.luogo || modello.sede },
         evento.data,
       );
-      const temporaneo = `${filePath(nome)}.${hex(6)}.tmp`;
-      try {
-        await writeFile(temporaneo, locandina);
-        await rename(temporaneo, filePath(nome));
-      } finally {
-        await unlink(temporaneo).catch(() => {});
-      }
+      await scriviAtomico(filePath(nome), locandina);
     }
     try {
       await stat(filePath(nomeMini(nome)));
@@ -451,7 +442,7 @@ export async function generaEventi(quanti: number): Promise<number> {
 
     const adesso = romeIso();
     const evento: Evento = {
-      id: 'evt_' + hex(6),
+      id: nuovoId('evt'),
       slug: slugUnico(baseSlug(m.titolo, data), slugUsati),
       titolo: m.titolo,
       data,
@@ -711,7 +702,7 @@ export async function generaInsegnanti(quanti: number): Promise<number> {
       const buf = await sharp(sorgente).rotate().resize(800, 1000, { fit: 'cover', position: 'attention' }).webp({ quality: 80 }).toBuffer();
       await writeFile(percorsoFoto(file), buf);
     }
-    nuovi.push({ id: nuovoIdInsegnante(), nome, ...profili[i % profili.length], foto: conFoto ? PREFISSO_FOTO + file : '', demo: true });
+    nuovi.push({ id: nuovoId('ins'), nome, ...profili[i % profili.length], foto: conFoto ? PREFISSO_FOTO + file : '', demo: true });
   }
   await aggiungiInsegnanti(nuovi);
   return nuovi.length;

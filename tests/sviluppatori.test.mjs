@@ -93,6 +93,7 @@ function deposito(file) {
       },
     },
     './index': { salvaTesto: async (p, t) => salvati.set(p, t) },
+    './testi': T,
   });
   return { R, disco, salvati };
 }

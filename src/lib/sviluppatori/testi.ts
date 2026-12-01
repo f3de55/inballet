@@ -1,6 +1,6 @@
-export type Contesto = 'json' | 'js1' | 'js2' | 'jst' | 'markup' | 'attr1' | 'attr2' | 'testo';
+type Contesto = 'json' | 'js1' | 'js2' | 'jst' | 'markup' | 'attr1' | 'attr2' | 'testo';
 
-export type Tratto = { da: number; a: number; jolly?: boolean };
+type Tratto = { da: number; a: number; jolly?: boolean };
 
 export type Occorrenza = { inizio: number; fine: number; mappa: Tratto[]; contesto: Contesto };
 
@@ -304,7 +304,7 @@ export function contesto(percorso: string, src: string, pos: number): Contesto |
   return 'testo';
 }
 
-export function scappa(testo: string, c: Contesto): string {
+function scappa(testo: string, c: Contesto): string {
   switch (c) {
     case 'json':
       return JSON.stringify(testo).slice(1, -1);

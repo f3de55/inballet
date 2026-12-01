@@ -140,7 +140,8 @@ html.menu-aperto {
   transform: rotate(180deg);
 }
 
-.nav-azioni {
+.nav-azioni,
+.mobile-menu-titolo {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -464,12 +465,6 @@ html.menu-aperto {
 .mobile-menu-top .eyebrow {
   margin: 0;
   color: var(--white);
-}
-
-.mobile-menu-titolo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
 .mobile-menu-tema {

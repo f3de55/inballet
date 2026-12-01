@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { ErroreSviluppatori, elenco, elimina, leggiTesto, percorsoSicuro, rinomina } from './deposito';
 import { salvaTesto } from './index';
+import { riga } from './testi';
 
 type Uso = { file: string; riga: number; inizio: number; fine: number; spec: string };
 
@@ -14,7 +15,6 @@ const MODULO = /\.(ts|mts|js|mjs)$/;
 
 const senzaEstensione = (p: string) => p.replace(/\.[^./]+$/, '');
 const scappa = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const riga = (testo: string, indice: number) => testo.slice(0, indice).split('\n').length;
 
 function puntaA(spec: string, da: string, bersaglio: string): boolean {
   const s = spec.split(/[?#]/)[0];

@@ -1,8 +1,7 @@
-import { randomBytes } from 'node:crypto';
-import { readdir, rename, stat, unlink, writeFile } from 'node:fs/promises';
+import { readdir, stat, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { leggiEventi, srcImmagine, togliImmagine } from './eventi';
-import { ensureDir, paths } from './storage';
+import { ensureDir, nuovoId, paths, scriviAtomico } from './storage';
 import { romeIso } from './time';
 
 export const PUBLIC_PREFIX = 'assets/images/eventi/';
@@ -63,14 +62,7 @@ async function ottimizza(buf: Uint8Array, mime: string): Promise<Buffer> {
 export async function creaMini(nome: string): Promise<void> {
   const s = await sharp();
   const buf = await s(filePath(nome)).rotate().resize(LATO_MINI, LATO_MINI, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 75 }).toBuffer();
-  const destinazione = filePath(nomeMini(nome));
-  const temporaneo = `${destinazione}.${randomBytes(6).toString('hex')}.tmp`;
-  try {
-    await writeFile(temporaneo, buf);
-    await rename(temporaneo, destinazione);
-  } finally {
-    await unlink(temporaneo).catch(() => {});
-  }
+  await scriviAtomico(filePath(nomeMini(nome)), buf);
 }
 
 export async function elencaImmagini(): Promise<(Immagine & { size: number; data: string })[]> {
@@ -121,7 +113,7 @@ export async function caricaImmagini(files: File[]): Promise<{ immagini: Immagin
       errori.push(`${file.name}: tipo non supportato`);
       continue;
     }
-    const nome = `evt_${randomBytes(6).toString('hex')}.webp`;
+    const nome = `${nuovoId('evt')}.webp`;
     try {
       await writeFile(filePath(nome), await ottimizza(buf, mime));
       await creaMini(nome);

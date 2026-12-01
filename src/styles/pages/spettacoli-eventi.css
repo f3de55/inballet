@@ -799,6 +799,7 @@ html:has(dialog[open]) {
 
   .evento-dettagli {
     margin-top: 0.25rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .evento-dialog-corpo:has(.evento-fondo-locandina > .evento-locandina:not([hidden])) {
@@ -843,10 +844,6 @@ html:has(dialog[open]) {
   .evento-dialog .evento-locandina {
     width: min(15rem, 70%);
     margin: 0;
-  }
-
-  .evento-dettagli {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .evento-dettagli div:nth-child(2) {

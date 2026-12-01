@@ -19,7 +19,7 @@ export function dopoModifica(anteprima: string, attesa = 700) {
   setTimeout(() => location.reload(), attesa);
 }
 
-export const aggiornaAnteprima = () => document.dispatchEvent(new Event('anteprima'));
+const aggiornaAnteprima = () => document.dispatchEvent(new Event('anteprima'));
 
 export function aggiornaContatore(campo: HTMLElement) {
   const max = Number(campo.dataset.counter);

@@ -44,17 +44,22 @@ export async function readJson<T>(file: string, fallback: T): Promise<T> {
   }
 }
 
-export async function writeJson(file: string, data: unknown): Promise<void> {
+export const hex = (byte = 6) => randomBytes(byte).toString('hex');
+
+export const nuovoId = (prefisso: string) => `${prefisso}_${hex()}`;
+
+export async function scriviAtomico(file: string, dati: string | Buffer): Promise<void> {
   await ensureDir(path.dirname(file));
-  const tmp = `${file}.${randomBytes(6).toString('hex')}.tmp`;
+  const tmp = `${file}.${hex()}.tmp`;
   try {
-    await writeFile(tmp, JSON.stringify(data, null, 4));
+    await writeFile(tmp, dati);
     await rename(tmp, file);
-  } catch (e) {
+  } finally {
     await unlink(tmp).catch(() => {});
-    throw e;
   }
 }
+
+export const writeJson = (file: string, data: unknown) => scriviAtomico(file, JSON.stringify(data, null, 4));
 
 let queue: Promise<unknown> = Promise.resolve();
 

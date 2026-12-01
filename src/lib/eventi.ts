@@ -1,6 +1,5 @@
-import { randomBytes } from 'node:crypto';
 import { z } from 'astro/zod';
-import { paths, readJson, serialized, writeJson } from './storage';
+import { nuovoId, paths, readJson, serialized, writeJson } from './storage';
 import { decodeHtml, slug, stripTags, testoRicco } from './text';
 import { isDateFormat, isValidTime, romeIso, romeTimestamp } from './time';
 import { scuola, sedi } from '../data/scuola';
@@ -203,7 +202,7 @@ export async function salvaEvento(input: InputEvento): Promise<{ evento: Evento;
 
     const adesso = romeIso();
     const evento: Evento = {
-      id: eventoId ?? nuovoId(),
+      id: eventoId ?? nuovoId('evt'),
       slug,
       ...(alias.length && { alias }),
       titolo: input.titolo,
@@ -282,8 +281,6 @@ export async function rimuoviTipo(nome: string): Promise<string[]> {
     return tipi;
   });
 }
-
-const nuovoId = () => 'evt_' + randomBytes(6).toString('hex');
 
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 export const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];

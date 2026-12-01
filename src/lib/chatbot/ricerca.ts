@@ -34,7 +34,7 @@ const VUOTE = new Set(
   ),
 );
 
-export const normalizza = (s: string) =>
+const normalizza = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFD')
@@ -50,7 +50,7 @@ const radice = (p: string) => {
 
 const valida = (p: string) => (p.length > 1 || /\d/.test(p)) && !VUOTE.has(p);
 
-export const termini = (testo: string) => normalizza(testo).split(' ').filter(valida).map(radice);
+const termini = (testo: string) => normalizza(testo).split(' ').filter(valida).map(radice);
 
 const ETA_MAX = 99;
 const ETA_APERTA = 3;

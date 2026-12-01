@@ -2,11 +2,11 @@
 import AzioniElenco from './AzioniElenco.astro';
 import CampoTesto from './CampoTesto.astro';
 import { leggiInsegnanti } from '../../lib/insegnanti';
+import { iniziali } from '../../lib/text';
 import EditorTesto from './EditorTesto.astro';
 
 const { sezione, insegnanti } = await leggiInsegnanti();
 const n = insegnanti.length;
-const iniziali = (nome: string) => nome.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 ---
 
 <h3 class="ev-gruppo-titolo doc-elenco-titolo">Insegnanti <span>{n}</span></h3>

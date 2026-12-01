@@ -5,7 +5,7 @@ import { paths, readJson, writeJson } from './storage';
 export const GIORNI = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
 const GIORNI_SCHEMA = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-export interface Recensione {
+interface Recensione {
   autore: string;
   voto: number;
   testo: string;

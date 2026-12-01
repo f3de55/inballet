@@ -1,8 +1,7 @@
-import { randomBytes } from 'node:crypto';
 import { unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { documentiPredefiniti, type Documento, type PaginaDocumenti } from '../data/documenti';
-import { ensureDir, ordinaPerId, paths, readJson, serialized, writeJson } from './storage';
+import { ensureDir, hex, nuovoId, ordinaPerId, paths, readJson, serialized, writeJson } from './storage';
 import { controllaLunghezza, riga as str, slug, testoRicco, testoSemplice } from './text';
 
 export type { Documento };
@@ -67,7 +66,7 @@ async function salvaPdf(file: File): Promise<{ file: string; peso: string }> {
   if (intestazione !== '%PDF-') throw new ErroreDocumenti('Il file non è un PDF valido');
 
   const base = slug(file.name.replace(/\.pdf$/i, '')) || 'documento';
-  const nome = `${base}-${randomBytes(3).toString('hex')}.pdf`;
+  const nome = `${base}-${hex(3)}.pdf`;
   await ensureDir(paths.fileDocumenti);
   await writeFile(percorsoPdf(nome), buf);
   return { file: PUBLIC_PREFIX + nome, peso: formattaPeso(buf.length) };
@@ -80,7 +79,6 @@ async function rimuoviPdf(file: string): Promise<void> {
 }
 
 const ID = /^doc_[a-z0-9]+$/;
-const nuovoId = () => 'doc_' + randomBytes(6).toString('hex');
 
 interface DocumentoInput {
   id?: string;
@@ -114,7 +112,7 @@ export async function salvaDocumento(input: DocumentoInput): Promise<Documento> 
     }
 
     const pdf = file ? await salvaPdf(file) : { file: esistente!.file, peso: esistente!.peso };
-    const documento: Documento = { id: esistente?.id ?? nuovoId(), titolo, nota, categoria, ...pdf };
+    const documento: Documento = { id: esistente?.id ?? nuovoId('doc'), titolo, nota, categoria, ...pdf };
 
     if (esistente) {
       pagina.documenti = pagina.documenti.map((d) => (d.id === documento.id ? documento : d));

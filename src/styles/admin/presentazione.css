@@ -64,6 +64,8 @@
   width: 3.5rem;
   height: 3.5rem;
   font-size: var(--text-xl);
+  background: rgb(var(--bianco-rgb) / 0.12);
+  color: var(--white);
 }
 
 .pres-navigazione .pres-contatore {
@@ -298,6 +300,7 @@
 
 .pres-palco[data-dispositivo='telefono'] .pres-schermi[data-n='2'] {
   gap: 2.5rem;
+  position: relative;
 }
 
 .pres-schermo {
@@ -340,10 +343,6 @@
 
 .pres-vs {
   display: none;
-}
-
-.pres-palco[data-dispositivo='telefono'] .pres-schermi[data-n='2'] {
-  position: relative;
 }
 
 .pres-palco[data-dispositivo='telefono'] .pres-schermi[data-n='2'] .pres-vs {
@@ -586,6 +585,7 @@
   padding: 2rem;
   text-align: center;
   background: var(--dark-navy);
+  --nastro: var(--primary-blue);
 }
 
 .pres-copertina::before {
@@ -622,11 +622,6 @@
   max-width: 40rem;
   font-size: var(--text-2xl);
   color: var(--testo-su-scuro);
-}
-
-.pres-navigazione .pres-freccia:not(.pres-freccia--avanti) {
-  background: rgb(var(--bianco-rgb) / 0.12);
-  color: var(--white);
 }
 
 .pres-pannello-testa {
@@ -896,10 +891,6 @@
   overflow: hidden;
   pointer-events: none;
   mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, transparent, var(--white));
-}
-
-.pres-copertina {
-  --nastro: var(--primary-blue);
 }
 
 .pres-copertina[data-immagine='sito-oggi'] {

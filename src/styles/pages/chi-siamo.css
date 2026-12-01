@@ -109,6 +109,8 @@
   border-radius: var(--radius-full);
   transform: scale(1.9);
   pointer-events: none;
+  --respiro-da: 1.4;
+  --respiro-a: 2.6;
 }
 
 .timeline .voce-anno::before {
@@ -142,11 +144,6 @@
   stroke: var(--accento);
   stroke-width: 3;
   stroke-dasharray: var(--scia) 1;
-}
-
-.timeline .voce:last-child::after {
-  --respiro-da: 1.4;
-  --respiro-a: 2.6;
 }
 
 @media (prefers-reduced-motion: no-preference) {

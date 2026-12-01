@@ -67,6 +67,14 @@ export function enfatizza(html: string, frasi: readonly string[]): string {
     .join('');
 }
 
+export const iniziali = (nome: string) =>
+  nome
+    .split(/\s+/)
+    .map((p) => p[0] ?? '')
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
 export const nomeBreve = (nome: string) => nome.replace(/\s*\(.*\)$/, '');
 
 export const etichettaEta = (badge: string) => badge.replace(' - ', ' · ');

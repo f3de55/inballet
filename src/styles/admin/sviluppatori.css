@@ -234,7 +234,8 @@
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
-.sv-briciole {
+.sv-briciole,
+.sv-etichette {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
@@ -299,7 +300,9 @@
 .sv-avviso--errore {
   background: var(--warning-soft);
 }
-.sv-candidati {
+.sv-candidati,
+.sv-modifiche,
+.sv-storia {
   display: grid;
   gap: 0.4rem;
   list-style: none;
@@ -397,11 +400,6 @@
   font-weight: var(--font-semibold);
   color: var(--primary-dark);
   overflow-wrap: anywhere;
-}
-.sv-etichette {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
 }
 .sv-etichette:empty {
   display: none;
@@ -870,12 +868,6 @@
 }
 .sv-titolo:not(:first-child) {
   margin-top: 2rem;
-}
-.sv-modifiche,
-.sv-storia {
-  display: grid;
-  gap: 0.4rem;
-  list-style: none;
 }
 .sv-modifiche li {
   display: flex;

@@ -1,8 +1,7 @@
-import { randomBytes } from 'node:crypto';
 import { unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { insegnantiPredefiniti, type Insegnante, type SezioneInsegnanti } from '../data/insegnanti';
-import { ensureDir, ordinaPerId, paths, readJson, serialized, writeJson } from './storage';
+import { ensureDir, hex, nuovoId, ordinaPerId, paths, readJson, serialized, writeJson } from './storage';
 import { sniffMime } from './uploads';
 import { controllaLunghezza, mbLen, riga as str, slug, testoRicco, testoSemplice } from './text';
 
@@ -70,7 +69,7 @@ async function salvaFoto(file: File, nome: string): Promise<string> {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(sniffMime(buf) ?? '')) throw new ErroreInsegnanti('La foto deve essere un file JPG, PNG o WebP');
   const sharp = (await import('sharp')).default;
   const out = await sharp(buf).rotate().resize(800, 1000, { fit: 'cover', position: 'attention' }).webp({ quality: 82 }).toBuffer();
-  const file_ = `${slug(nome) || 'insegnante'}-${randomBytes(3).toString('hex')}.webp`;
+  const file_ = `${slug(nome) || 'insegnante'}-${hex(3)}.webp`;
   await ensureDir(paths.fotoInsegnanti);
   await writeFile(percorsoFoto(file_), out);
   return PUBLIC_PREFIX + file_;
@@ -83,7 +82,6 @@ async function rimuoviFoto(foto: string): Promise<void> {
 }
 
 const ID = /^ins_[a-z0-9]+$/;
-const nuovoId = () => 'ins_' + randomBytes(6).toString('hex');
 
 interface InsegnanteInput {
   id?: string;
@@ -129,7 +127,15 @@ export async function salvaInsegnante(input: InsegnanteInput): Promise<Insegnant
     let percorso = esistente?.foto ?? '';
     if (foto) percorso = await salvaFoto(foto, nome);
     else if (input.togliFoto) percorso = '';
-    const insegnante: Insegnante = { id: esistente?.id ?? nuovoId(), nome, ruolo, bio, competenze, foto: percorso, ...(esistente?.demo && { demo: true }) };
+    const insegnante: Insegnante = {
+      id: esistente?.id ?? nuovoId('ins'),
+      nome,
+      ruolo,
+      bio,
+      competenze,
+      foto: percorso,
+      ...(esistente?.demo && { demo: true }),
+    };
 
     if (esistente) {
       dati.insegnanti = dati.insegnanti.map((d) => (d.id === insegnante.id ? insegnante : d));
@@ -153,8 +159,6 @@ export async function eliminaInsegnante(id: string): Promise<void> {
     await rimuoviFoto(insegnante.foto);
   });
 }
-
-export const nuovoIdInsegnante = nuovoId;
 
 export async function aggiungiInsegnanti(nuovi: Insegnante[]): Promise<void> {
   await serialized(async () => {

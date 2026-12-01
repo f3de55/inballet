@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { GITHUB_BRANCH, GITHUB_REPO, GITHUB_TOKEN, RAILWAY_GIT_COMMIT_SHA } from 'astro:env/server';
-import { paths, readJson, writeJson } from '../storage';
+import { paths, readJson, scriviAtomico, writeJson } from '../storage';
 
 export class ErroreSviluppatori extends Error {}
 
@@ -38,7 +38,7 @@ export function percorsoSicuro(percorso: string): string {
   return p;
 }
 
-export function assoluto(percorso: string): string {
+function assoluto(percorso: string): string {
   return path.join(radice(), ...percorsoSicuro(percorso).split('/'));
 }
 
@@ -66,7 +66,7 @@ function git(args: string[], opzioni: { remoto?: boolean; cwd?: string } = {}): 
 }
 
 let coda: Promise<unknown> = Promise.resolve();
-export function inCoda<T>(compito: () => Promise<T>): Promise<T> {
+function inCoda<T>(compito: () => Promise<T>): Promise<T> {
   const r = coda.then(compito, compito);
   coda = r.catch(() => {});
   return r;
@@ -164,11 +164,7 @@ export async function esiste(percorso: string): Promise<boolean> {
 
 export async function scrivi(percorso: string, dati: string | Buffer): Promise<void> {
   const p = percorsoSicuro(percorso);
-  const file = assoluto(p);
-  await mkdir(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  await writeFile(tmp, dati);
-  await rename(tmp, file);
+  await scriviAtomico(assoluto(p), dati);
   await segnaToccato(p);
 }
 

@@ -1,3 +1,4 @@
+import { escapeHtml } from '../lib/text';
 import { isolaSfondo, trattieniFocus } from './focus-modale';
 
 type Tipo = 'usr' | 'bot';
@@ -89,7 +90,7 @@ function addBot(html: string) {
 }
 
 function addUser(text: string) {
-  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const escaped = escapeHtml(text);
   appendMsg('usr', escaped);
   saveMessage('usr', escaped);
 }

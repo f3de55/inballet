@@ -183,7 +183,12 @@
   }
 
   .documento:is(:hover, :focus-visible) .documento-scarica {
+    --icona-secondario: color-mix(in srgb, var(--primary-blue-dark) 65%, var(--dark-navy));
     background: var(--primary-blue);
     color: var(--dark-navy);
+  }
+
+  .documento:is(:hover, :focus-visible) .documento-scarica i {
+    color: inherit;
   }
 }

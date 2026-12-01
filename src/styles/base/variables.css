@@ -217,7 +217,7 @@
 
 @media (max-width: 600px) {
   :root {
-    --section-y: 2rem;
+    --section-y: 2.25rem;
     --spazio-intestazione: 2rem;
   }
 }

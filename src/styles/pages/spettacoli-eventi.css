@@ -169,6 +169,10 @@
   color: var(--text-muted);
 }
 
+.agenda-settimana-intera {
+  display: none;
+}
+
 .agenda-testo {
   display: flex;
   flex-direction: column;
@@ -1000,6 +1004,14 @@ html:has(dialog[open]) {
 
   .agenda-settimana {
     order: -1;
+  }
+
+  .agenda-settimana-breve {
+    display: none;
+  }
+
+  .agenda-settimana-intera {
+    display: inline;
   }
 
   .agenda-testo {

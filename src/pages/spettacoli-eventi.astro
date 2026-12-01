@@ -52,6 +52,7 @@ function voce(e: Evento) {
     e,
     giorno: d,
     settimana: giornoBreve(e.data),
+    settimanaIntera: maiuscola(new Date(`${e.data}T12:00:00Z`).toLocaleDateString('it-IT', { weekday: 'long', timeZone: 'UTC' })),
     vicino: finito ? '' : vicino,
     stato: e.stato === 'pubblicato' ? '' : ETICHETTE_STATO[e.stato],
     ora: e.ora ? `${e.ora}${e.oraFine ? `–${e.oraFine}` : ''}` : '',
@@ -158,7 +159,7 @@ const og = aperto
                                             <a class="agenda-voce" href={urlEvento(v.e)} data-evento={v.e.slug}>
                                                 <div class="agenda-data">
                                                     <p class="agenda-giorno">{v.giorno}</p>
-                                                    <p class="agenda-settimana titoletto">{v.settimana}</p>
+                                                    <p class="agenda-settimana titoletto"><span class="agenda-settimana-breve">{v.settimana}</span><span class="agenda-settimana-intera">{v.settimanaIntera}</span></p>
                                                 </div>
                                                 <div class="agenda-testo">
                                                     {(v.e.tipo || v.vicino || v.stato) && (

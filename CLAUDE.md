@@ -9,7 +9,7 @@ npm run dev        # http://localhost:4321 with hot reload
 npm run build      # production build to dist/
 npm start          # run dist/ reading .env
 npm run check      # TypeScript type check
-npm test           # unit tests (carousel, chatbot search and protections, Google cache, admin rich text, developer area source mapping); test:demo / test:statuto run against the Docker image
+npm test           # unit tests (carousel, chatbot, Google cache, admin rich text, source mapping, icons, image cache, auth); test:demo / test:statuto run against the Docker image
 npm run format     # Prettier (TS, CSS, MJS, JSON; .astro files are formatted by hand)
 npm run icons      # generate the custom InBallet SVG icon set
 ```
@@ -31,6 +31,10 @@ Every new or edited line follows these rules; `npm run verifica:stile`, `npm run
 ## Architecture
 
 **Astro 7** with hybrid rendering. Default output is `static` (prerendered HTML), but pages with `export const prerender = false` are SSR. Currently SSR: `/privacy` (it lists the AI providers configured at runtime), `/login`, `/dashboard`, `/area-sviluppatori` (+ `/area-sviluppatori/file`), `/presentazione` (+ the `/sito-oggi/*` proxy and `/presentazione/chatgpt` / `/presentazione/claude`), `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/documenti`, `/spettacoli-eventi` (+ `/spettacoli-eventi/<slug>/calendario.ics`), and the image asset route. Server islands (`server:defer`, the page stays static): `Banner`, `RecensioniGoogle` (home), `OrariSegreteria` (`/contatti`).
+
+### Shared code and release checks
+
+`src/scripts/focus-modale.ts` manages focus and background isolation for the mobile menu and chatbot. Dashboard document/teacher list actions share `gestisciElenco` in `src/scripts/dashboard/comune.ts`; their types come from the same source as the server. `heroDa()` uses the existing common mobile hero without requesting an unused image variant. The website follows the system `prefers-reduced-motion` setting; there is no separate footer switch. Keep all dynamic asset names, generated classes and test-only exports when checking unused code. Verify dependencies with `npm audit --omit=dev`, run the Docker integration tests before release, and check rendered pages and keyboard interactions separately from type checking.
 
 ### Request flow
 

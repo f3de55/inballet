@@ -201,7 +201,8 @@ function mostraGiorno(tocco: HTMLElement) {
     })
     .join('');
   dialogGiorno.showModal();
-  dialogGiorno.focus();
+  dialogGiorno.scrollTop = 0;
+  dialogGiorno.focus({ preventScroll: true });
   $('giornoOpzioni').querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
 }
 

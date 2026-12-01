@@ -994,6 +994,19 @@ html:has(dialog[open]) {
   }
 }
 
+#giornoDialog {
+  width: min(36rem, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
+  height: auto;
+  max-height: min(48rem, calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  margin: auto;
+  border-radius: var(--radius-card);
+  clip-path: inset(0 round var(--radius-card));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 #giornoDialog .scelta-corpo {
   --giorno-lato: 2rem;
   gap: 1.25rem;

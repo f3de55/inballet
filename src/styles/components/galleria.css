@@ -195,6 +195,10 @@ html.galleria-aperta {
   color: var(--small-color-su-scuro);
 }
 
+.galleria-comandi {
+  display: contents;
+}
+
 .galleria-contatore {
   flex-shrink: 0;
   color: rgb(var(--bianco-rgb) / 0.6);
@@ -225,24 +229,57 @@ html.galleria-aperta {
 
 @media (max-width: 768px) {
   .galleria-dialog {
-    padding: 4.5rem 1rem 6rem;
+    height: 100dvh;
+    padding: 4.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .galleria-dialog[open] {
+    align-items: safe center;
+  }
+
+  .galleria-chiudi {
+    z-index: 2;
+  }
+
+  .galleria-figura {
+    width: 100%;
+    justify-items: center;
   }
 
   .galleria-foto {
-    max-height: calc(100dvh - 14rem);
+    max-height: max(8rem, calc(100dvh - 17rem - env(safe-area-inset-bottom)));
+    object-fit: contain;
+  }
+
+  .galleria-didascalia {
+    display: grid;
+    justify-content: stretch;
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .galleria-didascalia > small {
+    width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .galleria-comandi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
   }
 
   .galleria-nav {
-    top: auto;
-    bottom: 1.25rem;
-    margin-top: 0;
-  }
-
-  .galleria-prev {
-    left: calc(50% - 3.75rem);
-  }
-
-  .galleria-next {
-    right: calc(50% - 3.75rem);
+    position: static;
+    margin: 0;
   }
 }

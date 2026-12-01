@@ -80,15 +80,17 @@ const gallery = await Promise.all(
         <img class="galleria-foto" id="lightbox-image" src="data:," alt="">
         <figcaption class="galleria-didascalia">
             <small id="lightbox-caption"></small>
+            <div class="galleria-comandi">
+                <button type="button" class="btn-icon btn-icon--scuro galleria-nav galleria-prev" id="lightbox-prev" aria-label="Foto precedente">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn-icon btn-icon--scuro galleria-nav galleria-next" id="lightbox-next" aria-label="Foto successiva">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
             <p class="galleria-contatore titoletto" id="lightbox-counter" aria-live="polite"></p>
         </figcaption>
     </figure>
-    <button type="button" class="btn-icon btn-icon--scuro galleria-nav galleria-prev" id="lightbox-prev" aria-label="Foto precedente">
-        <i class="fas fa-chevron-left" aria-hidden="true"></i>
-    </button>
-    <button type="button" class="btn-icon btn-icon--scuro galleria-nav galleria-next" id="lightbox-next" aria-label="Foto successiva">
-        <i class="fas fa-chevron-right" aria-hidden="true"></i>
-    </button>
 </dialog>
 
 <script>

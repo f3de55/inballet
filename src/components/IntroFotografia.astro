@@ -1,0 +1,26 @@
+---
+import Img from './Img.astro';
+import { immaginiPagine } from '../data/immagini-pagine';
+import '../styles/components/intro-split.css';
+
+interface Props {
+  pagina: string;
+  id?: string;
+  etichetta: string;
+}
+const { pagina, id, etichetta } = Astro.props;
+---
+
+<section {id} class="intro-split decoro-onde">
+    <div class="container intro-split-layout">
+        <div class="intro-split-content">
+            <p class="intro-split-label eyebrow">{etichetta}</p>
+            <h2 class="intro-split-title titolo-sezione"><slot name="titolo" /></h2>
+            <div class="intro-split-testo"><slot /></div>
+            {Astro.slots.has('evidenza') && <div class="intro-split-highlight"><slot name="evidenza" /></div>}
+        </div>
+        <div class="intro-split-visual foto-cornice">
+            <Img {...immaginiPagine[pagina]} widths={[480, 800, 1200, 1536]} sizes="(max-width: 900px) 100vw, 1100px" />
+        </div>
+    </div>
+</section>

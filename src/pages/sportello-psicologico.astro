@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Img from '../components/Img.astro';
-import { immaginiPagine } from '../data/immagini-pagine';
+import VociGriglia from '../components/VociGriglia.astro';
+import IntroFotografia from '../components/IntroFotografia.astro';
 import { sfondoCta } from '../lib/images';
 import { heroPagina } from '../lib/hero-pagine';
-import '../styles/components/intro-split.css';
 import SezioneElenco from '../components/SezioneElenco.astro';
 import HeroPagina from '../components/HeroPagina.astro';
 import CtaContatto from '../components/CtaContatto.astro';
@@ -41,24 +40,14 @@ const servizi = [
             <p class="hero-lead">Uno spazio di <strong>ascolto e sostegno</strong> per genitori, bambini e famiglie, con una <strong>psicoterapeuta</strong>.</p>
         </HeroPagina>
 
-        <section id="intro" class="intro-split decoro-onde">
-            <div class="container intro-split-layout">
-                <div class="intro-split-content">
-                    <p class="intro-split-label eyebrow">Il nostro servizio</p>
-                    <h2 class="intro-split-title titolo-sezione">Sostegno alle famiglie <em>attraverso l'ascolto</em></h2>
-                    <div class="intro-split-testo">
-                        <p>Lo Sportello Psicologico di InBallet è uno spazio di ascolto per le famiglie: <strong>su richiesta alla Direzione</strong>, si fissano incontri con una <strong>dottoressa psicoterapeuta</strong>.</p>
-                        <p>Uno spazio per <strong>riconoscere fatiche e bisogni</strong> che bambini e genitori spesso non riescono a esprimere apertamente.</p>
-                    </div>
-                    <div class="intro-split-highlight">
-                        <p>Un <strong>sostegno concreto</strong> nei momenti di difficoltà, nella <strong>massima riservatezza</strong>.</p>
-                    </div>
-                </div>
-                <div class="intro-split-visual foto-cornice">
-                    <Img {...immaginiPagine['sportello-psicologico']} widths={[480, 800, 1200, 1536]} sizes="(max-width: 900px) 100vw, 1100px" />
-                </div>
-            </div>
-        </section>
+        <IntroFotografia pagina="sportello-psicologico" id="intro" etichetta="Il nostro servizio">
+            <Fragment slot="titolo">Sostegno alle famiglie <em>attraverso l'ascolto</em></Fragment>
+            <p>Lo Sportello Psicologico di InBallet è uno spazio di ascolto per le famiglie: <strong>su richiesta alla Direzione</strong>, si fissano incontri con una <strong>dottoressa psicoterapeuta</strong>.</p>
+            <p>Uno spazio per <strong>riconoscere fatiche e bisogni</strong> che bambini e genitori spesso non riescono a esprimere apertamente.</p>
+            <Fragment slot="evidenza">
+                <p>Un <strong>sostegno concreto</strong> nei momenti di difficoltà, nella <strong>massima riservatezza</strong>.</p>
+            </Fragment>
+        </IntroFotografia>
 
         <section class="sport-pilastri-section" aria-labelledby="pilastri-titolo">
             <div class="intro-editoriale">
@@ -67,15 +56,7 @@ const servizi = [
                 <p>Quando <strong>rivolgersi a uno specialista</strong> può aiutare te e la tua famiglia.</p>
             </div>
             <div class="container">
-                <ul class="voci-griglia">
-                    {pilastri.map((p) => (
-                        <li class="voce">
-                            <i class={`fas ${p.icona} voce-icona`} aria-hidden="true"></i>
-                            <h3 class="voce-titolo">{p.nome}</h3>
-                            <p class="voce-testo" set:html={p.testo} />
-                        </li>
-                    ))}
-                </ul>
+                <VociGriglia voci={pilastri} class="voci-griglia" />
             </div>
         </section>
 

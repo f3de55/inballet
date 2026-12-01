@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Img from '../components/Img.astro';
-import { immaginiPagine } from '../data/immagini-pagine';
+import IntroFotografia from '../components/IntroFotografia.astro';
 import SostenitoriSection from '../components/SostenitoriSection.astro';
 import { sfondoCta } from '../lib/images';
 import { heroPagina } from '../lib/hero-pagine';
-import '../styles/components/intro-split.css';
 import SezioneElenco from '../components/SezioneElenco.astro';
 import HeroPagina from '../components/HeroPagina.astro';
 import CtaContatto from '../components/CtaContatto.astro';
@@ -37,21 +35,11 @@ const destinazioni: { nome: string; href?: string }[] = [
             <p class="hero-lead">Donazioni e <strong>volontariato d'impresa</strong> per la danza inclusiva a Lainate e Rho, dal 2013.</p>
         </HeroPagina>
 
-        <section class="intro-split decoro-onde">
-            <div class="container intro-split-layout">
-                <div class="intro-split-content">
-                    <p class="intro-split-label eyebrow">La nostra missione</p>
-                    <h2 class="intro-split-title titolo-sezione">Inclusione <em>attraverso la danza</em></h2>
-                    <div class="intro-split-testo">
-                        <p><strong>Dal 2013</strong> I.N. Ballet diffonde la danza anche come <strong>disciplina educativa e di sostegno</strong> a chi vive una difficoltà.</p>
-                        <p>Ogni anno costruiamo progetti per accogliere in provincia di Milano <strong>giovani e adulti con disabilità</strong>, come il <a href="/progetto-noiconvoi">progetto NoiConVoi</a>, a partire da un momento di conoscenza con le famiglie.</p>
-                    </div>
-                </div>
-                <div class="intro-split-visual foto-cornice">
-                    <Img {...immaginiPagine['sostenitori']} widths={[480, 800, 1200, 1536]} sizes="(max-width: 900px) 100vw, 1100px" />
-                </div>
-            </div>
-        </section>
+        <IntroFotografia pagina="sostenitori" etichetta="La nostra missione">
+            <Fragment slot="titolo">Inclusione <em>attraverso la danza</em></Fragment>
+            <p><strong>Dal 2013</strong> I.N. Ballet diffonde la danza anche come <strong>disciplina educativa e di sostegno</strong> a chi vive una difficoltà.</p>
+            <p>Ogni anno costruiamo progetti per accogliere in provincia di Milano <strong>giovani e adulti con disabilità</strong>, come il <a href="/progetto-noiconvoi">progetto NoiConVoi</a>, a partire da un momento di conoscenza con le famiglie.</p>
+        </IntroFotografia>
 
         <section id="dona" class="sost-dona-section sezione-scura" aria-labelledby="dona-titolo">
             <div class="intro-editoriale">

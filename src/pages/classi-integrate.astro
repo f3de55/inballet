@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Img from '../components/Img.astro';
-import { immaginiPagine } from '../data/immagini-pagine';
+import VociGriglia from '../components/VociGriglia.astro';
+import IntroFotografia from '../components/IntroFotografia.astro';
 import { sfondoCta } from '../lib/images';
 import { heroPagina } from '../lib/hero-pagine';
-import '../styles/components/intro-split.css';
 import SezioneElenco from '../components/SezioneElenco.astro';
 import HeroPagina from '../components/HeroPagina.astro';
 import CtaContatto from '../components/CtaContatto.astro';
@@ -43,24 +42,14 @@ const classi = [
             <p class="hero-lead">Qui c'è posto per tutti: quasi tutti i nostri corsi possono accogliere bambini e ragazzi con <strong>bisogni speciali</strong>.</p>
         </HeroPagina>
 
-        <section id="intro" class="intro-split decoro-onde">
-            <div class="container intro-split-layout">
-                <div class="intro-split-content">
-                    <p class="intro-split-label eyebrow">Il nostro approccio</p>
-                    <h2 class="intro-split-title titolo-sezione">Un ambiente dove tutti <em>sono benvenuti</em></h2>
-                    <div class="intro-split-testo">
-                        <p>Quasi tutte le classi di InBallet hanno la <strong>predisposizione tecnica e professionale</strong> per accogliere bambini e ragazzi con bisogni speciali, nei limiti di ciò che sappiamo seguire con competenza.</p>
-                        <p>Si parte sempre da un <strong>consulto con la Direzione</strong> e da un <strong>colloquio con la famiglia</strong>: ci conosciamo e scegliamo insieme il gruppo classe più adatto.</p>
-                    </div>
-                    <div class="intro-split-highlight">
-                        <p>La danza è capace di creare racconti in tutti i corpi e in tutte le menti: per questo l'<strong>inclusione</strong> è centrale in ogni fascia d'età.</p>
-                    </div>
-                </div>
-                <div class="intro-split-visual foto-cornice">
-                    <Img {...immaginiPagine['classi-integrate']} widths={[480, 800, 1200, 1536]} sizes="(max-width: 900px) 100vw, 1100px" />
-                </div>
-            </div>
-        </section>
+        <IntroFotografia pagina="classi-integrate" id="intro" etichetta="Il nostro approccio">
+            <Fragment slot="titolo">Un ambiente dove tutti <em>sono benvenuti</em></Fragment>
+            <p>Quasi tutte le classi di InBallet hanno la <strong>predisposizione tecnica e professionale</strong> per accogliere bambini e ragazzi con bisogni speciali, nei limiti di ciò che sappiamo seguire con competenza.</p>
+            <p>Si parte sempre da un <strong>consulto con la Direzione</strong> e da un <strong>colloquio con la famiglia</strong>: ci conosciamo e scegliamo insieme il gruppo classe più adatto.</p>
+            <Fragment slot="evidenza">
+                <p>La danza è capace di creare racconti in tutti i corpi e in tutte le menti: per questo l'<strong>inclusione</strong> è centrale in ogni fascia d'età.</p>
+            </Fragment>
+        </IntroFotografia>
 
         <section class="integrate-valori-section" aria-labelledby="valori-titolo">
             <div class="intro-editoriale">
@@ -69,15 +58,7 @@ const classi = [
                 <p>Tre passaggi per costruire un'<strong>accoglienza su misura</strong>, insieme alla famiglia.</p>
             </div>
             <div class="container">
-                <ol class="voci-griglia">
-                    {passi.map((v) => (
-                        <li class="voce">
-                            <i class={`fas ${v.icona} voce-icona`} aria-hidden="true"></i>
-                            <h3 class="voce-titolo">{v.nome}</h3>
-                            <p class="voce-testo" set:html={v.testo} />
-                        </li>
-                    ))}
-                </ol>
+                <VociGriglia voci={passi} class="voci-griglia" ordinato />
             </div>
         </section>
 

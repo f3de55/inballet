@@ -1035,6 +1035,12 @@ recensioni-google {
   }
 }
 
+@media (max-width: 600px) {
+  .hero {
+    padding-bottom: calc(var(--section-y) + var(--onda-h));
+  }
+}
+
 @media (max-width: 480px) {
   .hero-badge {
     margin-bottom: 0.6rem;

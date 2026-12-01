@@ -87,9 +87,14 @@
   }
 }
 
+@media (max-width: 600px) {
+  .chisiamo-hero {
+    padding-block: var(--section-y) calc(var(--section-y) + var(--onda-h));
+  }
+}
+
 @media (max-width: 480px) {
   .chisiamo-hero {
     min-height: calc(320px - var(--header-h));
-    padding-block: 2rem calc(2rem + var(--onda-h));
   }
 }

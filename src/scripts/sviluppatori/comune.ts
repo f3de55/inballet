@@ -79,7 +79,6 @@ export function rimbalzo<A extends unknown[]>(fn: (...a: A) => void, ms = 150): 
   };
 }
 
-
 export function aEsadecimale(colore: string, doc: Document = document): string | null {
   const prova = doc.createElement('span');
   prova.style.color = '';

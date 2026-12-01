@@ -347,7 +347,7 @@ orari-segreteria {
   }
 
   .info {
-    --body-size: var(--text-xl);
+    --body-size: calc(var(--text-base) + 0.0625rem);
     margin-top: 0;
     row-gap: 1rem;
   }

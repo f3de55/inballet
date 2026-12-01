@@ -1,4 +1,4 @@
-export {};
+import { isolaSfondo, trattieniFocus } from './focus-modale';
 
 type Tipo = 'usr' | 'bot';
 interface Messaggio {
@@ -118,20 +118,15 @@ function adattaAllaTastiera() {
 window.visualViewport?.addEventListener('resize', adattaAllaTastiera);
 window.visualViewport?.addEventListener('scroll', adattaAllaTastiera);
 
-const sfondoChat = new Map<HTMLElement, boolean>();
+const sfondoChat = isolaSfondo(box);
 
 function aggiornaModalitaChat() {
   if (!box.hidden && mobile.matches) {
     box.setAttribute('aria-modal', 'true');
-    for (const el of document.body.children) {
-      if (!(el instanceof HTMLElement) || el === box || el.contains(box) || sfondoChat.has(el)) continue;
-      sfondoChat.set(el, el.inert);
-      el.inert = true;
-    }
+    sfondoChat.attiva();
   } else {
     box.removeAttribute('aria-modal');
-    sfondoChat.forEach((inert, el) => (el.inert = inert));
-    sfondoChat.clear();
+    sfondoChat.ripristina();
   }
 }
 
@@ -224,17 +219,5 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     chiudi();
   }
-  if (e.key !== 'Tab' || !mobile.matches) return;
-  const elementi = [...box.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled)')].filter(
-    (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
-  );
-  const primo = elementi[0];
-  const ultimo = elementi.at(-1);
-  if (e.shiftKey && (document.activeElement === primo || document.activeElement === box) && ultimo) {
-    e.preventDefault();
-    ultimo.focus();
-  } else if (!e.shiftKey && document.activeElement === ultimo && primo) {
-    e.preventDefault();
-    primo.focus();
-  }
+  if (mobile.matches) trattieniFocus(e, box);
 });

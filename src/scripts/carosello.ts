@@ -108,7 +108,7 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
       sopra = puntatoreMouse !== null && fila.contains(document.elementFromPoint(puntatoreMouse.x, puntatoreMouse.y));
       ricalcolaHover = false;
     }
-    const movimentoRidotto = ridotto.matches || document.documentElement.classList.contains('riduci-animazioni');
+    const movimentoRidotto = ridotto.matches;
     const focusInterno = fila.contains(document.activeElement);
     if (movimentoRidotto || focusInterno) {
       pos = mod(fila.scrollLeft);

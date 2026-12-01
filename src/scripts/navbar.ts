@@ -1,3 +1,5 @@
+import { isolaSfondo, trattieniFocus } from './focus-modale';
+
 const DESKTOP = window.matchMedia('(min-width: 1201px)');
 const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
 const CHIUSURA_MS = 150;
@@ -113,7 +115,7 @@ function impostaSezione(s: (typeof sezioni)[number], aperta: boolean) {
   s.toggle.setAttribute('aria-expanded', String(aperta));
 }
 
-const sfondoMenu = new Map<HTMLElement, boolean>();
+const sfondoMenu = isolaSfondo(menu, [overlay]);
 
 function impostaMenu(aperto: boolean) {
   if (aperto === menu.classList.contains('active')) return;
@@ -125,15 +127,9 @@ function impostaMenu(aperto: boolean) {
     menu.inert = false;
     menu.removeAttribute('aria-hidden');
     chiudiBtn.focus({ preventScroll: true });
-    const header = menu.parentElement!;
-    for (const el of [...document.body.children, ...header.children]) {
-      if (!(el instanceof HTMLElement) || el === header || el === menu || el === overlay || el.contains(menu)) continue;
-      sfondoMenu.set(el, el.inert);
-      el.inert = true;
-    }
+    sfondoMenu.attiva();
   } else {
-    sfondoMenu.forEach((inert, el) => (el.inert = inert));
-    sfondoMenu.clear();
+    sfondoMenu.ripristina();
     menuBtn.focus({ preventScroll: true });
     menu.inert = true;
     menu.setAttribute('aria-hidden', 'true');
@@ -165,19 +161,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     impostaMenu(false);
   }
-  if (e.key !== 'Tab') return;
-  const elementi = [...menu.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter(
-    (el) => !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
-  );
-  const primo = elementi[0];
-  const ultimo = elementi.at(-1);
-  if (e.shiftKey && document.activeElement === primo && ultimo) {
-    e.preventDefault();
-    ultimo.focus();
-  } else if (!e.shiftKey && document.activeElement === ultimo && primo) {
-    e.preventDefault();
-    primo.focus();
-  }
+  trattieniFocus(e, menu);
 });
 
 DESKTOP.addEventListener('change', (e) => {

@@ -135,7 +135,14 @@ modalEvento.addEventListener('click', (e) => {
 
 async function eliminaEvento(row: HTMLElement) {
   const ev = JSON.parse(row.dataset.modifica!) as Evento;
-  await eliminaRiga(row, `Eliminare «${ev.titolo}»?`, "L'evento sparirà dal calendario del sito. L'operazione non si può annullare.", () => actions.eventi.elimina({ id: ev.id }), 'Evento eliminato', '/spettacoli-eventi');
+  await eliminaRiga(
+    row,
+    `Eliminare «${ev.titolo}»?`,
+    "L'evento sparirà dal calendario del sito. L'operazione non si può annullare.",
+    () => actions.eventi.elimina({ id: ev.id }),
+    'Evento eliminato',
+    '/spettacoli-eventi',
+  );
 }
 
 const cerca = document.getElementById('searchEventi') as HTMLInputElement | null;

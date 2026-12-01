@@ -83,7 +83,12 @@ function apriModal(doc?: Documento) {
   apriModulo(modal, campi.titolo);
 }
 
-const chiudiModal = chiusuraModulo(modal, 'documento', () => modificato, () => inCorso);
+const chiudiModal = chiusuraModulo(
+  modal,
+  'documento',
+  () => modificato,
+  () => inCorso,
+);
 
 function sceltaFile(files: Iterable<File>) {
   const [file] = [...files];
@@ -136,7 +141,14 @@ const sposta = elencoOrdinabile(lista, '.doc', (ids) => actions.documenti.ordina
 
 async function elimina(riga: HTMLElement) {
   const doc = JSON.parse(riga.dataset.modifica!) as Documento;
-  await eliminaRiga(riga, `Eliminare «${doc.titolo}»?`, 'Il documento sparirà dalla pagina e il PDF caricato verrà cancellato. L’operazione non si può annullare.', () => actions.documenti.elimina({ id: doc.id }), 'Documento eliminato', '/documenti');
+  await eliminaRiga(
+    riga,
+    `Eliminare «${doc.titolo}»?`,
+    'Il documento sparirà dalla pagina e il PDF caricato verrà cancellato. L’operazione non si può annullare.',
+    () => actions.documenti.elimina({ id: doc.id }),
+    'Documento eliminato',
+    '/documenti',
+  );
 }
 
 gestisciElenco<Documento>('documento', '.doc', apriModal, chiudiModal, elimina, sposta);

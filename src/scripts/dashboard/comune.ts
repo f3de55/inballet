@@ -135,17 +135,29 @@ export function apriModulo(modal: HTMLElement, campo: HTMLElement) {
 export function chiusuraModulo(modal: HTMLElement, tipo: string, modificato: () => boolean, inCorso = () => false) {
   return async (forza = false) => {
     if (!modal.classList.contains('open') || inCorso()) return;
-    if (!forza && modificato() && !(await conferma({
-      titolo: 'Chiudere senza salvare?',
-      testo: `Le modifiche a questo ${tipo} andranno perse.`,
-      ok: 'Chiudi senza salvare',
-      pericolo: true,
-    }))) return;
+    if (
+      !forza &&
+      modificato() &&
+      !(await conferma({
+        titolo: 'Chiudere senza salvare?',
+        testo: `Le modifiche a questo ${tipo} andranno perse.`,
+        ok: 'Chiudi senza salvare',
+        pericolo: true,
+      }))
+    )
+      return;
     nascondiModal(modal);
   };
 }
 
-export async function eliminaRiga(riga: HTMLElement, titolo: string, testo: string, azione: () => Promise<{ error?: { message: string } }>, successo: string, pagina: string) {
+export async function eliminaRiga(
+  riga: HTMLElement,
+  titolo: string,
+  testo: string,
+  azione: () => Promise<{ error?: { message: string } }>,
+  successo: string,
+  pagina: string,
+) {
   if (!(await conferma({ titolo, testo, ok: 'Elimina', pericolo: true }))) return;
   const { error } = await azione();
   if (error) return toast(error.message || "Errore durante l'eliminazione", 'error');
@@ -156,12 +168,7 @@ export async function eliminaRiga(riga: HTMLElement, titolo: string, testo: stri
 
 export const valoreCampo = (id: string) => $<HTMLInputElement>(id).value.trim();
 
-export function salvaTestiPagina(
-  form: HTMLFormElement,
-  titolo: string,
-  messaggio: string,
-  azione: () => Promise<{ error?: { message: string } }>,
-) {
+export function salvaTestiPagina(form: HTMLFormElement, titolo: string, messaggio: string, azione: () => Promise<{ error?: { message: string } }>) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!valoreCampo(titolo)) {

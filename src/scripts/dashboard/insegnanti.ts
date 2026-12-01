@@ -90,7 +90,12 @@ function apriModal(ins?: Insegnante) {
   apriModulo(modal, campi.nome);
 }
 
-const chiudiModal = chiusuraModulo(modal, 'insegnante', () => modificato, () => inCorso);
+const chiudiModal = chiusuraModulo(
+  modal,
+  'insegnante',
+  () => modificato,
+  () => inCorso,
+);
 
 function sceltaFile(files: Iterable<File>) {
   const [file] = [...files];
@@ -151,7 +156,14 @@ const sposta = elencoOrdinabile(lista, '.ins', (ids) => actions.insegnanti.ordin
 
 async function elimina(riga: HTMLElement) {
   const ins = JSON.parse(riga.dataset.modifica!) as Insegnante;
-  await eliminaRiga(riga, `Eliminare ${ins.nome}?`, 'La scheda sparirà dalla pagina Chi siamo e la foto caricata verrà cancellata. L’operazione non si può annullare.', () => actions.insegnanti.elimina({ id: ins.id }), 'Insegnante eliminato', '/chi-siamo#insegnanti');
+  await eliminaRiga(
+    riga,
+    `Eliminare ${ins.nome}?`,
+    'La scheda sparirà dalla pagina Chi siamo e la foto caricata verrà cancellata. L’operazione non si può annullare.',
+    () => actions.insegnanti.elimina({ id: ins.id }),
+    'Insegnante eliminato',
+    '/chi-siamo#insegnanti',
+  );
 }
 
 gestisciElenco<Insegnante>('insegnante', '.ins', apriModal, chiudiModal, elimina, sposta);

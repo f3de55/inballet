@@ -1,0 +1,22 @@
+name: Smoke test pre-produzione
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run format:check && npm run verifica:stile && npm run check && npm test && npm run build
+      - name: Browser e accessibilità
+        run: |
+          npm install --prefix /tmp/inballet-audit --no-save --package-lock=false playwright axe-core
+          /tmp/inballet-audit/node_modules/.bin/playwright install --with-deps chromium
+          HOST=127.0.0.1 PORT=8080 DATA_DIR=/tmp/inballet-smoke node dist/server/entry.mjs >/tmp/inballet-server.log 2>&1 &
+          node .github/smoke-preprod.mjs

@@ -1,4 +1,4 @@
-name: Validazione refactoring
+name: Validazione finale refactoring
 on:
   pull_request:
     branches: [main]
@@ -9,17 +9,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm ci
-      - name: Formattazione e build
-        run: |
-          npm run format
-          git diff -- src
-          npm run verifica:stile && npm run format:check && npm run check && npm test && npm run build
+      - name: Controlli finali
+        run: npm run verifica:stile && npm run format:check && npm run check && npm test && npm run build
       - name: Docker e integrazione
         run: |
           docker build -t inballet-site .
           npm run test:statuto
           npm run test:demo
+      - name: Confronto browser
+        run: |
+          git worktree add --detach /tmp/inballet-before 843996524d4f26ee81e7ce640a7de3c2f53c07be
+          (cd /tmp/inballet-before && npm ci && npm run build)
+          npm install --prefix /tmp/inballet-audit --no-save --package-lock=false playwright axe-core
+          /tmp/inballet-audit/node_modules/.bin/playwright install --with-deps chromium
+          (cd /tmp/inballet-before && HOST=127.0.0.1 PORT=8081 DATA_DIR=/tmp/inballet-before-data DASHBOARD_PASSWORD=isolated-test-only node dist/server/entry.mjs >/tmp/before.log 2>&1) &
+          HOST=127.0.0.1 PORT=8080 DATA_DIR=/tmp/inballet-after-data DASHBOARD_PASSWORD=isolated-test-only node dist/server/entry.mjs >/tmp/after.log 2>&1 &
+          node .github/confronto-browser.mjs

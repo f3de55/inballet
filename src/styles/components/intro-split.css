@@ -1,8 +1,4 @@
-.intro-split {
-  background: var(--sfondo);
-  padding: var(--section-y) 0;
-}
-
+.intro-split,
 .intro-split-layout {
   align-items: center;
   display: grid;
@@ -87,7 +83,6 @@
 
 .split-section--soft {
   background: var(--bg-soft);
-  padding: var(--section-y) 0;
 }
 
 @media (max-width: 900px) {

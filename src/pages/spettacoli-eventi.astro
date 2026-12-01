@@ -1,4 +1,5 @@
 ---
+import VociGriglia from '../components/VociGriglia.astro';
 import Base from '../layouts/Base.astro';
 import { heroPagina } from '../lib/hero-pagine';
 import { datiStrutturati, ETICHETTE_STATO, eventiPubblici, giornoBreve, inCorso, linkGoogleCalendar, maiuscola, MESI, passato, perMese, quando, sedeDi, srcImmagine, testoDescrizione, trovaEvento, type Evento, urlEvento, urlIcs } from '../lib/eventi';
@@ -220,15 +221,7 @@ const og = aperto
                 <p>La Direzione di I.N. Ballet cura la <strong>parte artistica e organizzativa</strong> di <strong>eventi di ogni tipo</strong>: così allievi e progetti della scuola incontrano il pubblico e nuove collaborazioni.</p>
             </div>
             <div class="container">
-                <ul class="voci-griglia voci-griglia--separate">
-                    {tipiEvento.map((t) => (
-                        <li class="voce">
-                            <i class={`fas ${t.icona} voce-icona`} aria-hidden="true"></i>
-                            <h3 class="voce-titolo">{t.nome}</h3>
-                            <p class="voce-testo" set:html={t.testo} />
-                        </li>
-                    ))}
-                </ul>
+                <VociGriglia voci={tipiEvento} class="voci-griglia voci-griglia--separate" />
             </div>
         </section>
 

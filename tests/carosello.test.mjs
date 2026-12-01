@@ -48,6 +48,15 @@ function setup({ reducedMotion = false } = {}) {
     });
     return row;
   });
+  const classiDocumento = new Set();
+  document.documentElement = {
+    classList: {
+      add: (value) => classiDocumento.add(value),
+      remove: (value) => classiDocumento.delete(value),
+      contains: (value) => classiDocumento.has(value),
+    },
+  };
+  document.activeElement = null;
   document.hidden = false;
   document.querySelectorAll = () => rows;
   document.querySelector = () => dialogs.find((dialog) => dialog.open) ?? null;
@@ -99,7 +108,7 @@ function setup({ reducedMotion = false } = {}) {
   };
   frame();
   frame();
-  return { rows, window, Dialog, frame, timers };
+  return { rows, window, document, Dialog, frame, timers };
 }
 
 const mouse = { pointerType: 'mouse', button: 0, clientX: 200, clientY: 150 };
@@ -210,4 +219,29 @@ test('il movimento ridotto resta rispettato anche dopo una modale', () => {
   new Dialog().close();
   frame();
   assert.deepEqual(positions(rows), before);
+});
+
+test('il controllo di riduzione delle animazioni ferma entrambe le file e permette di riavviarle', () => {
+  const { rows, document, frame } = setup();
+  document.documentElement.classList.add('riduci-animazioni');
+  const before = positions(rows);
+  frame();
+  frame(2000);
+  assert.deepEqual(positions(rows), before);
+  document.documentElement.classList.remove('riduci-animazioni');
+  frame();
+  assertMoving(rows, before);
+});
+
+test('la fila con il focus da tastiera rimane ferma mentre l’altra continua', () => {
+  const { rows, document, frame } = setup();
+  document.activeElement = rows[0];
+  const before = positions(rows);
+  frame();
+  assert.equal(rows[0].scrollLeft, before[0]);
+  assert.ok(rows[1].scrollLeft > before[1]);
+  document.activeElement = null;
+  const after = positions(rows);
+  frame();
+  assertMoving(rows, after);
 });

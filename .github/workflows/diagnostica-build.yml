@@ -1,0 +1,19 @@
+name: Diagnostica build
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: |
+          npm run format
+          git diff -- src scripts tests astro.config.mjs
+      - run: npm run verifica:stile && npm run format:check && npm run check && npm test && npm run build

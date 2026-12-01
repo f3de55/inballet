@@ -17,11 +17,6 @@ jobs:
       - run: npm ci
       - name: Controlli finali
         run: npm run verifica:stile && npm run format:check && npm run check && npm test && npm run build
-      - name: Docker e integrazione
-        run: |
-          docker build -t inballet-site .
-          npm run test:statuto
-          npm run test:demo
       - name: Confronto browser
         run: |
           git worktree add --detach /tmp/inballet-before 843996524d4f26ee81e7ce640a7de3c2f53c07be

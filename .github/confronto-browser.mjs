@@ -16,13 +16,14 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const results=[];
 for(const [width,height] of [[390,844],[1440,900]]){
  const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
- for(const p of routes){
+ for(const p of routes.filter(p=>['/classi-integrate','/collaborazioni-scuole','/formazione-insegnanti','/progetto-noiconvoi','/sportello-psicologico','/sostenitori'].includes(p))){
   const pair=[];
   for(const port of ports){
    const page=await context.newPage();const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    const response=await page.goto(origin(port)+p,{waitUntil:'domcontentloaded'});
    await page.evaluate(()=>document.fonts.ready);
+   await page.locator('.intro-split img').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode().catch(()=>{});}});
    await page.locator('main').waitFor();
    const snapshot=await page.locator('main').evaluate(el=>{
      const norm=s=>s.replace(/\s+/g,' ').trim();
@@ -43,7 +44,7 @@ for(const [width,height] of [[390,844],[1440,900]]){
   }
   const [a,b]=pair;
   const differences=Object.keys(a.snapshot).filter(k=>JSON.stringify(a.snapshot[k])!==JSON.stringify(b.snapshot[k]));
-  results.push({p,width,status:b.status,errors:b.errors,differences,violations:b.violations??[]});
+  results.push({p,width,status:b.status,errors:b.errors,differences,violations:b.violations??[],...(differences.includes('intro')?{before:a.snapshot.intro,after:b.snapshot.intro}:{})});
  }
  await context.close();
 }

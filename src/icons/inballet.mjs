@@ -208,8 +208,8 @@ export const icons = {
   },
   'file-pdf': {
     outline:
-      '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6"/><path d="M7 18v-5h1.2a1.3 1.3 0 0 1 0 2.6H7m4-2.6v5h1a2.5 2.5 0 0 0 0-5Zm5 5v-5h2m-2 2.5h1.7" stroke-width="1.2"/>',
-    accent: '<g opacity=".32"><path d="M14 3v6h6Z"/></g>',
+      '<path d="M13.5 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-11Zm0 0v4.5A1.5 1.5 0 0 0 15 8.5h4.5" stroke-width="1.45"/><path d="M6.9 17.5v-5h1.2a1.35 1.35 0 0 1 0 2.7H6.9m4.2-2.7v5h.85a2.1 2.1 0 0 0 0-5Zm4.8 5v-5h2.1m-2.1 2.5h1.75" stroke-width="1.05"/>',
+    accent: '<path d="M13.5 2.5v4.5A1.5 1.5 0 0 0 15 8.5h4.5Z" opacity=".65"/><rect x="5.6" y="10.8" width="12.8" height="8.2" rx="1.6" opacity=".22"/>',
   },
   lock: {
     outline: '<rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/>',

@@ -164,8 +164,33 @@
     overflow-wrap: anywhere;
   }
 
-  .documenti-lista li:first-child .documento {
-    padding-top: 0;
+  .documenti-lista {
+    --documento-separazione: 1.5rem;
+  }
+
+  .documenti-lista li:not(:last-child) {
+    background: none;
+  }
+
+  .documenti-lista li:not(:last-child)::after {
+    content: '';
+    display: block;
+    height: var(--linea-sp);
+    margin-block: var(--documento-separazione);
+    background: var(--linea);
+    border-radius: var(--radius-pill);
+  }
+
+  .documenti-lista .documento {
+    padding-block: 0;
+  }
+
+  .documenti-lista li:last-child .documento {
+    padding-bottom: 1.25rem;
+  }
+
+  .documenti-lista .documento-icona {
+    margin-top: 0;
   }
 
   .documento-icona {

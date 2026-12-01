@@ -28,6 +28,21 @@
   color: var(--accento);
 }
 
+.documento-icona-sigla {
+  --documento-pdf-size: 0.29em;
+  position: absolute;
+  z-index: 2;
+  top: 62%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-rubik);
+  font-size: var(--documento-pdf-size);
+  font-weight: var(--font-semibold);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
 .documento-testo {
   display: flex;
   flex-direction: column;

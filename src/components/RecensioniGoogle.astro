@@ -67,7 +67,7 @@ Astro.response.headers.set('Cache-Control', recensioni.length ? 'public, max-age
                 </button>
                 <div class="carousel-indicators">
                     {recensioni.map((_, i) => (
-                        <button type="button" class:list={['indicator', { active: i === 0 }]} aria-label={`Recensione ${i + 1} di ${recensioni.length}`}></button>
+                        <button type="button" class:list={['indicator', { active: i === 0 }]} aria-label={`Recensione ${i + 1} di ${recensioni.length}`} aria-current={i === 0 ? 'true' : undefined}></button>
                     ))}
                 </div>
                 <button type="button" class="btn-icon btn-icon--contorno recensioni-nav" data-passo="1" aria-label="Recensione successiva">

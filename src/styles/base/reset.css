@@ -8,7 +8,8 @@ html {
   background: var(--sfondo);
   scrollbar-width: thin;
   scrollbar-color: var(--primary-blue) var(--dark-navy);
-  scroll-padding-top: calc(var(--header-h-scrolled) + var(--banner-height, 0px));
+  scroll-padding-top: calc(var(--header-h) + var(--banner-height, 0px) + 0.5rem);
+  scroll-padding-bottom: 6rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {

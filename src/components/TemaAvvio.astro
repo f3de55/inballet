@@ -12,6 +12,7 @@ const { colore } = Astro.props;
         let tema = null;
         try {
             tema = localStorage.getItem('inballet-tema');
+            document.documentElement.classList.toggle('riduci-animazioni', localStorage.getItem('inballet-riduci-animazioni') === 'true');
         } catch {}
         if (tema !== 'scuro' && tema !== 'chiaro') tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
         document.documentElement.dataset.tema = tema;

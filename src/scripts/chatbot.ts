@@ -118,6 +118,25 @@ function adattaAllaTastiera() {
 window.visualViewport?.addEventListener('resize', adattaAllaTastiera);
 window.visualViewport?.addEventListener('scroll', adattaAllaTastiera);
 
+const sfondoChat = new Map<HTMLElement, boolean>();
+
+function aggiornaModalitaChat() {
+  if (!box.hidden && mobile.matches) {
+    box.setAttribute('aria-modal', 'true');
+    for (const el of document.body.children) {
+      if (!(el instanceof HTMLElement) || el === box || el.contains(box) || sfondoChat.has(el)) continue;
+      sfondoChat.set(el, el.inert);
+      el.inert = true;
+    }
+  } else {
+    box.removeAttribute('aria-modal');
+    sfondoChat.forEach((inert, el) => (el.inert = inert));
+    sfondoChat.clear();
+  }
+}
+
+mobile.addEventListener('change', aggiornaModalitaChat);
+
 function apri() {
   box.hidden = false;
   toggle.setAttribute('aria-expanded', 'true');
@@ -135,10 +154,12 @@ function apri() {
   adattaAllaTastiera();
   if (!mobile.matches) input.focus();
   else box.focus();
+  aggiornaModalitaChat();
 }
 
 function chiudi() {
   box.hidden = true;
+  aggiornaModalitaChat();
   toggle.setAttribute('aria-expanded', 'false');
   document.documentElement.classList.remove('cb-aperto');
   adattaAllaTastiera();
@@ -198,5 +219,22 @@ suggerimenti.addEventListener('click', (e) => {
   if (chip) void send(chip.textContent!.trim());
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !box.hidden) chiudi();
+  if (box.hidden) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    chiudi();
+  }
+  if (e.key !== 'Tab' || !mobile.matches) return;
+  const elementi = [...box.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled)')].filter(
+    (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
+  );
+  const primo = elementi[0];
+  const ultimo = elementi.at(-1);
+  if (e.shiftKey && (document.activeElement === primo || document.activeElement === box) && ultimo) {
+    e.preventDefault();
+    ultimo.focus();
+  } else if (!e.shiftKey && document.activeElement === ultimo && primo) {
+    e.preventDefault();
+    primo.focus();
+  }
 });

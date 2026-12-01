@@ -90,7 +90,9 @@ class CaroselloRecensioni {
     from.style.opacity = '0';
     from.style.transform = `translateX(${-20 * dir}px)`;
     this.indicators[this.current].classList.remove('active');
+    this.indicators[this.current].removeAttribute('aria-current');
     this.indicators[index].classList.add('active');
+    this.indicators[index].setAttribute('aria-current', 'true');
     setTimeout(() => {
       from.classList.remove('active');
       from.style.display = 'none';

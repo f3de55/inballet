@@ -388,7 +388,7 @@ orari-segreteria {
     --info-colore-velo: var(--bg-soft);
   }
 
-  [data-theme='dark'] .info-blocco {
+  :root[data-tema='scuro'] .info-blocco {
     --accento: var(--primary-blue);
   }
 

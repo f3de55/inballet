@@ -18,6 +18,7 @@
   --esito-avviso: #995b00;
   --esito-errore: #c0392b;
   --stelle: #f5b301;
+  --stelle-contorno: #946c00;
   --revisione: var(--primary-blue-dark);
   --sfondo: var(--white);
   --superficie: var(--white);
@@ -182,6 +183,7 @@
   --text-body: #c5cdd5;
   --text-muted: #9ba7b2;
   --accento: var(--primary-blue);
+  --stelle-contorno: var(--stelle);
   --grigio-50: #161a1e;
   --grigio-100: #262c32;
   --grigio-300: #3b434b;

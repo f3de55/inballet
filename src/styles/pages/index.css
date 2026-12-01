@@ -645,11 +645,14 @@ recensioni-google {
 
 .recensioni-carousel .recensione-stelle .far,
 .sintesi-google .sintesi-stelle .far {
-  color: var(--linea);
+  color: var(--text-muted);
+}
+
+:is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::before {
+  background: var(--stelle-contorno);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::before,
   :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::after {
     --stella-luce: color-mix(in srgb, var(--stelle) 25%, var(--white));
     background: linear-gradient(115deg, var(--stelle) 30%, var(--stella-luce) 50%, var(--stelle) 70%);

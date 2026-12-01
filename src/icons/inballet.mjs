@@ -6,23 +6,19 @@ export const icons = {
   },
   desktop: {
     outline: '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".32"><rect x="4.5" y="6" width="15" height="8.5" rx=".8"/></g>',
   },
   laptop: {
     outline: '<rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".32"><rect x="6" y="6.5" width="12" height="7.5" rx=".8"/></g>',
   },
   tablet: {
     outline: '<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".32"><rect x="6" y="4.5" width="12" height="13" rx="1"/></g>',
   },
   code: {
-    outline: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5M13.5 4.5l-3 15"/>',
-    accent: '',
-    monochrome: true,
+    outline: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5"/>',
+    accent: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13.5 4.5l-3 15"/></g>',
   },
   minus: {
     outline: '<path d="M5 12h14"/>',
@@ -158,13 +154,11 @@ export const icons = {
   },
   phone: {
     outline: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4m-3 13.5h2"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".45"><rect x="7.8" y="7" width="8.4" height="9.5" rx="1"/></g>',
   },
   envelope: {
     outline: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m4 6 6.5 5.3a2.4 2.4 0 0 0 3 0L20 6"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".42"><path d="m4.5 6 6 5a2.4 2.4 0 0 0 3 0l6-5Z"/><path d="m4.5 17 6.3-5.3 2.4.1 6.3 5.2Z" opacity=".5"/></g>',
   },
   comments: {
     outline: '<path d="M20.5 11.5A8.5 8.5 0 0 1 8 19l-5 1.5 1.5-5a8.5 8.5 0 1 1 16-4Z"/><path d="M8 10h8m-8 4h5"/>',
@@ -180,8 +174,8 @@ export const icons = {
   },
   'location-dot': {
     outline: '<path d="M20 9.5c0 4.9-5.9 10.7-7.3 11.9a1 1 0 0 1-1.4 0C9.9 20.2 4 14.4 4 9.5a8 8 0 0 1 16 0Z"/><circle cx="12" cy="9.5" r="3"/>',
-    accent: '',
-    monochrome: true,
+    accent:
+      '<path opacity=".42" fill-rule="evenodd" d="M20 9.5c0 4.9-5.9 10.7-7.3 11.9a1 1 0 0 1-1.4 0C9.9 20.2 4 14.4 4 9.5a8 8 0 0 1 16 0ZM15 9.5a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/>',
   },
   'map-location-dot': {
     outline:
@@ -207,7 +201,6 @@ export const icons = {
   download: {
     outline: '<path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
     accent: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/></g>',
-    monochrome: true,
   },
   'cloud-upload-alt': {
     outline: '<path d="M7 17H6a4 4 0 0 1-1-7.9A7 7 0 0 1 18.5 8 4.5 4.5 0 0 1 18 17h-1"/>',
@@ -225,7 +218,6 @@ export const icons = {
   'sign-out-alt': {
     outline: '<path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/>',
     accent: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h11m-4-4 4 4-4 4"/></g>',
-    monochrome: true,
   },
   gear: {
     outline:
@@ -236,13 +228,11 @@ export const icons = {
   pen: {
     outline: '<path d="m14.5 5.5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12Z"/>',
     accent: '<g opacity=".32"><path d="m14.5 5.5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12Z"/></g>',
-    monochrome: true,
   },
   'trash-alt': {
     outline:
       '<path d="M3.5 6.5h17M9 6.5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.5M5.5 6.5l1 13a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5l1-13M10 10.5v6m4-6v6"/>',
     accent: '<g opacity=".32"><path d="M5.5 6.5h13l-1 13a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5Z"/></g>',
-    monochrome: true,
   },
   image: {
     outline: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-7 5 8"/>',
@@ -255,7 +245,6 @@ export const icons = {
   'magnifying-glass': {
     outline: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
     accent: '<g opacity=".32"><circle cx="10.5" cy="10.5" r="6.5"/></g>',
-    monochrome: true,
   },
   eye: {
     outline: '<path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>',
@@ -264,13 +253,11 @@ export const icons = {
   list: {
     outline: '<path d="M9 6h12M9 12h12M9 18h12"/>',
     accent: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h.1M3 12h.1M3 18h.1"/></g>',
-    monochrome: true,
   },
   'list-check': {
     outline: '<path d="M10 6h11M10 12h11M10 18h11"/>',
     accent:
       '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6 1.5 1.5 3-3m-4.5 7.5L4 13.5l3-3m-4.5 7.5L4 19.5l3-3"/></g>',
-    monochrome: true,
   },
   'grip-lines': {
     outline: '<path d="M5 9h14"/>',
@@ -280,12 +267,10 @@ export const icons = {
   bold: {
     outline: '<path d="M7 4h6a4 4 0 0 1 0 8H7m0-8v16h7a4 4 0 0 0 0-8H7"/>',
     accent: '<g opacity=".32"><path d="M7 4h6a4 4 0 0 1 0 8H7Z"/></g>',
-    monochrome: true,
   },
   italic: {
     outline: '<path d="M10 4h9M5 20h9"/>',
     accent: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 9 20"/></g>',
-    monochrome: true,
   },
   flask: {
     outline: '<path d="M9 3h6M10 3v6l-6 10a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2L14 9V3M7 15h10"/>',
@@ -464,20 +449,18 @@ export const icons = {
   instagram: {
     outline:
       '<rect x="3" y="3" width="18" height="18" rx="5.25"/><circle cx="12" cy="12" r="3.75"/><circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".42"><rect x="4" y="4" width="16" height="16" rx="4.25"/><circle cx="12" cy="12" r="3.75" opacity=".5"/></g>',
   },
   facebook: {
     outline:
       '<g transform="translate(7 4) scale(.03125)"><path fill="currentColor" stroke="none" d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></g>',
-    accent: '',
-    monochrome: true,
+    accent:
+      '<g opacity=".55" transform="translate(1 1)"><g transform="translate(7 4) scale(.03125)"><path fill="currentColor" stroke="none" d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></g></g>',
   },
   whatsapp: {
     outline:
       '<path d="M20.5 11.7a8.5 8.5 0 0 1-12.4 7.6L3 20.7l1.4-5.1A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9.1 8.8h1.5l.7 1.8-.9.8a5 5 0 0 0 2.3 2.3l.8-.9 1.8.7v1.4c-3.5.3-6.8-3-6.5-6.5Z" stroke-width="1.4"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".32"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.4 7.6L3 20.7l1.4-5.1A8.5 8.5 0 1 1 20.5 11.7Z"/></g>',
   },
   google: {
     outline: '<path d="M20 7a8.5 8.5 0 1 0 1 5"/>',
@@ -491,8 +474,7 @@ export const icons = {
   paypal: {
     outline:
       '<path d="m6 21 3-18h6.2c4.1 0 6 2.2 5.3 5.7-.7 3.6-3.2 5.8-7.2 5.8h-3L9.2 21Z"/><path d="M11.1 6.5h3.5c1.7 0 2.4.8 2.1 2.2-.3 1.6-1.5 2.3-3.2 2.3h-3.1Z"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".32"><path d="m6 21 3-18h6.2c4.1 0 6 2.2 5.3 5.7-.7 3.6-3.2 5.8-7.2 5.8h-3L9.2 21Z"/></g>',
   },
   'ballet-shoes': {
     outline:
@@ -575,13 +557,11 @@ export const icons = {
   },
   moon: {
     outline: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.75 6.75 0 0 0 10.5 10.5Z"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<g opacity=".5"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.75 6.75 0 0 0 10.5 10.5Z"/></g>',
   },
   sun: {
     outline: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
-    accent: '',
-    monochrome: true,
+    accent: '<circle cx="12" cy="12" r="4" opacity=".55"/>',
   },
 };
 

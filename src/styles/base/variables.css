@@ -173,6 +173,7 @@
 }
 
 :root[data-tema='scuro'] {
+  --icona-secondario: color-mix(in srgb, var(--primary-blue) 60%, var(--primary-blue-dark));
   color-scheme: dark;
   --sfondo: #111417;
   --superficie: #1a1f24;

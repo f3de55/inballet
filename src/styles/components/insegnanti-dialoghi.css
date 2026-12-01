@@ -79,48 +79,161 @@
   margin: 0 0 2rem;
 }
 
+.ins-dialog-navigazione {
+  display: none;
+}
+
 @media (max-width: 900px) {
-  .ins-dialog-corpo {
-    padding: 2.5rem 2rem 2rem;
+  .ins-dialog {
+    scrollbar-width: none;
   }
 
+  .ins-dialog .dialogo-barra .btn-icon--chiudi {
+    width: 36px;
+    height: 36px;
+    margin: 0.85rem 0.85rem 0 0;
+    border-color: var(--linea);
+    background: var(--superficie);
+    box-shadow: 0 2px 10px rgb(var(--nero-rgb) / 0.1);
+    color: var(--testo-forte);
+  }
+
+  .ins-dialog .dialogo-barra .btn-icon--chiudi > i {
+    font-size: var(--icona-stato);
+  }
+
+  .ins-dialog .dialogo-barra .btn-icon--chiudi:hover {
+    border-color: var(--primary-blue);
+    background: var(--primary-blue);
+    color: var(--dark-navy);
+  }
+
+  .ins-dialog-corpo,
   .ins-dialog-corpo.con-foto {
+    --ins-lato: 2rem;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1.5rem;
+    padding: var(--ins-lato);
+  }
+
+  .ins-dialog-testo {
+    display: contents;
+  }
+
+  .ins-dialog-testata {
+    position: relative;
+    isolation: isolate;
+    order: -3;
+    margin: calc(var(--ins-lato) * -1) calc(var(--ins-lato) * -1) 0;
+    padding: 3.5rem var(--ins-lato) calc(var(--onda-h) + 1.25rem);
+    text-align: center;
+  }
+
+  .ins-dialog-testata::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bg-soft);
+    transform: scaleY(-1);
+    -webkit-mask:
+      var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
+      linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
+    mask:
+      var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
+      linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
+  }
+
+  .ins-dialog-testata::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 var(--onda-h);
+    z-index: -1;
+    background: url('../../assets/images/decorazioni/evento-chiffon.png') right center / min(24rem, 85%) auto no-repeat;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .ins-dialog .ins-dialog-nome {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ins-dialog .ins-dialog-ruolo {
+    margin: 0.65rem 0 0;
+    overflow-wrap: anywhere;
   }
 
   .ins-dialog-foto-btn {
     position: relative;
     top: auto;
+    order: -2;
+    justify-self: center;
+    width: min(13rem, 65%);
+    padding: 0;
+    border: 5px solid var(--cornice-foto);
+    background: var(--superficie);
+    box-shadow: 0 12px 30px rgb(var(--nero-rgb) / 0.14);
+    overflow: hidden;
   }
 
   .ins-dialog-foto {
-    aspect-ratio: 16 / 10;
-    object-position: 50% 25%;
+    aspect-ratio: 4 / 5;
+    object-position: center;
+    border-radius: 0;
+  }
+
+  .ins-dialog-navigazione {
+    order: -1;
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+  }
+
+  .ins-dialog-frecce {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .ins-dialog-contatore {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .ins-dialog-bio {
+    margin: 0;
+  }
+
+  .ins-competenze {
+    padding-top: 1.25rem;
+  }
+
+  .ins-competenze-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+  }
+
+  .ins-competenze-lista li {
+    align-items: flex-start;
+    overflow-wrap: anywhere;
   }
 }
 
 @media (max-width: 600px) {
   .ins-dialog-corpo,
   .ins-dialog-corpo.con-foto {
-    gap: 1.75rem;
-    padding: 1.5rem 1.5rem 2rem;
+    --ins-lato: 1.5rem;
+    gap: 1.25rem;
   }
 
-  .ins-dialog-corpo:not(.con-foto) {
-    padding-top: 2rem;
+  .ins-dialog-foto-btn {
+    width: min(10rem, 60%);
   }
 
-  .ins-dialog-testo {
-    order: -1;
-  }
-
-  .ins-dialog-foto {
-    aspect-ratio: 4 / 5;
-  }
-
-  .con-foto .ins-dialog-ruolo,
-  .con-foto .ins-dialog-nome {
-    margin-right: 2.5rem;
+  .ins-competenze-lista {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

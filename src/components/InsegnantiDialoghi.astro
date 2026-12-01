@@ -11,7 +11,7 @@ interface Props {
 const { insegnanti } = Astro.props.dati;
 ---
 
-{insegnanti.map((p) => (
+{insegnanti.map((p, indice) => (
   <dialog tabindex="-1" class="dialogo ins-dialog" id={`insegnante-${p.id}`} aria-labelledby={`insegnante-${p.id}-nome`}>
     <div class="dialogo-barra">
       <button type="button" class="btn-icon btn-icon--chiudi" data-chiudi aria-label="Chiudi"><i class="fas fa-times" aria-hidden="true"></i></button>
@@ -24,8 +24,10 @@ const { insegnanti } = Astro.props.dati;
         </button>
       )}
       <div class="ins-dialog-testo">
-        <h2 class="ins-dialog-nome" id={`insegnante-${p.id}-nome`}>{p.nome}</h2>
-        {p.ruolo && <p class="ins-dialog-ruolo titoletto">{p.ruolo}</p>}
+        <div class="ins-dialog-testata">
+          <h2 class="ins-dialog-nome" id={`insegnante-${p.id}-nome`}>{p.nome}</h2>
+          {p.ruolo && <p class="ins-dialog-ruolo titoletto">{p.ruolo}</p>}
+        </div>
         {p.bio && <p class="ins-dialog-bio" set:html={p.bio} />}
         {p.competenze.length > 0 && (
           <div class="ins-competenze">
@@ -36,6 +38,15 @@ const { insegnanti } = Astro.props.dati;
           </div>
         )}
       </div>
+      {insegnanti.length > 1 && (
+        <div class="ins-dialog-navigazione">
+          <div class="ins-dialog-frecce">
+            <button type="button" class="btn-icon btn-icon--contorno" data-ins-passo="-1" aria-label="Insegnante precedente"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon btn-icon--contorno" data-ins-passo="1" aria-label="Insegnante successivo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+          <p class="ins-dialog-contatore titoletto" aria-label={`Insegnante ${indice + 1} di ${insegnanti.length}`}>{indice + 1} / {insegnanti.length}</p>
+        </div>
+      )}
     </div>
   </dialog>
 ))}
@@ -48,15 +59,46 @@ const { insegnanti } = Astro.props.dati;
 )}
 
 <script>
+  const dialoghiTeam = [...document.querySelectorAll<HTMLDialogElement>('dialog.ins-dialog')];
+  const layoutTeam = matchMedia('(max-width: 900px)');
+  let origineTeam: HTMLElement | null = null;
+
+  function mostraInsegnante(dlg: HTMLDialogElement) {
+    dlg.showModal();
+    dlg.focus({ preventScroll: true });
+    dlg.scrollTop = 0;
+  }
+
+  function cambiaInsegnante(dlg: HTMLDialogElement, passo: number) {
+    const indice = dialoghiTeam.indexOf(dlg);
+    if (!layoutTeam.matches || indice < 0 || dialoghiTeam.length < 2) return;
+    const prossimo = dialoghiTeam[(indice + passo + dialoghiTeam.length) % dialoghiTeam.length];
+    mostraInsegnante(prossimo);
+    dlg.close();
+    prossimo.focus({ preventScroll: true });
+  }
+
+  for (const dlg of dialoghiTeam) {
+    dlg.addEventListener('close', () => {
+      if (dialoghiTeam.some((d) => d.open)) return;
+      origineTeam?.focus({ preventScroll: true });
+      origineTeam = null;
+    });
+    dlg.addEventListener('keydown', (e) => {
+      if (!layoutTeam.matches || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      cambiaInsegnante(dlg, e.key === 'ArrowLeft' ? -1 : 1);
+    });
+  }
+
   document.addEventListener('click', (e) => {
     const t = e.target as Element;
     const apri = t.closest<HTMLElement>('[data-apri-insegnante]');
     if (apri) {
       const dlg = document.getElementById(`insegnante-${apri.dataset.apriInsegnante}`) as HTMLDialogElement | null;
       if (dlg && !dlg.open) {
-        dlg.showModal();
-        dlg.focus();
-        dlg.scrollTop = 0;
+        origineTeam = apri.matches('button') ? apri : apri.querySelector('button');
+        mostraInsegnante(dlg);
       }
       return;
     }
@@ -72,6 +114,11 @@ const { insegnanti } = Astro.props.dati;
     }
     if (zoom && t.closest('#insegnanteFoto')) return zoom.close();
     const dlg = t.closest<HTMLDialogElement>('dialog.ins-dialog');
+    const freccia = t.closest<HTMLButtonElement>('[data-ins-passo]');
+    if (dlg && freccia) {
+      cambiaInsegnante(dlg, Number(freccia.dataset.insPasso));
+      return;
+    }
     if (dlg && (t === dlg || t.closest('[data-chiudi]'))) dlg.close();
   });
 </script>

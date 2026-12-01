@@ -108,7 +108,13 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
       sopra = puntatoreMouse !== null && fila.contains(document.elementFromPoint(puntatoreMouse.x, puntatoreMouse.y));
       ricalcolaHover = false;
     }
-    if (ultimo && !fermo && !sopra && !modaleAperta) {
+    const movimentoRidotto = ridotto.matches || document.documentElement.classList.contains('riduci-animazioni');
+    const focusInterno = fila.contains(document.activeElement);
+    if (movimentoRidotto || focusInterno) {
+      pos = mod(fila.scrollLeft);
+      track.style.transform = '';
+    }
+    if (ultimo && !fermo && !sopra && !modaleAperta && !movimentoRidotto && !focusInterno) {
       pos = mod(pos + (giro() / secondi()) * ((t - ultimo) / 1000));
       mostra();
     }

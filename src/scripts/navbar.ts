@@ -46,7 +46,9 @@ for (const t of tendine) {
   t.item.addEventListener('pointerenter', () => HOVER.matches && apri(t));
   t.item.addEventListener('pointerleave', () => {
     if (!HOVER.matches) return;
-    t.timer = window.setTimeout(() => imposta(t, false), CHIUSURA_MS);
+    t.timer = window.setTimeout(() => {
+      if (!t.pannello.contains(document.activeElement)) imposta(t, false);
+    }, CHIUSURA_MS);
   });
 
   t.trigger.addEventListener('click', (e) => {
@@ -54,6 +56,10 @@ for (const t of tendine) {
     e.preventDefault();
     if (HOVER.matches) return apri(t);
     aperta(t) ? imposta(t, false) : apri(t);
+  });
+
+  t.trigger.addEventListener('focus', () => {
+    if (DESKTOP.matches && t.trigger.matches(':focus-visible')) apri(t);
   });
 
   t.trigger.addEventListener('keydown', (e) => {
@@ -85,8 +91,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const t = tendine.find(aperta);
   if (t) {
-    imposta(t, false);
     t.trigger.focus();
+    imposta(t, false);
   }
 });
 
@@ -107,14 +113,31 @@ function impostaSezione(s: (typeof sezioni)[number], aperta: boolean) {
   s.toggle.setAttribute('aria-expanded', String(aperta));
 }
 
+const sfondoMenu = new Map<HTMLElement, boolean>();
+
 function impostaMenu(aperto: boolean) {
+  if (aperto === menu.classList.contains('active')) return;
   menu.classList.toggle('active', aperto);
   overlay.classList.toggle('active', aperto);
-  menu.inert = !aperto;
-  menu.setAttribute('aria-hidden', String(!aperto));
   menuBtn.setAttribute('aria-expanded', String(aperto));
   root.classList.toggle('menu-aperto', aperto);
-  (aperto ? chiudiBtn : menuBtn).focus({ preventScroll: true });
+  if (aperto) {
+    menu.inert = false;
+    menu.removeAttribute('aria-hidden');
+    chiudiBtn.focus({ preventScroll: true });
+    const header = menu.parentElement!;
+    for (const el of [...document.body.children, ...header.children]) {
+      if (!(el instanceof HTMLElement) || el === header || el === menu || el === overlay || el.contains(menu)) continue;
+      sfondoMenu.set(el, el.inert);
+      el.inert = true;
+    }
+  } else {
+    sfondoMenu.forEach((inert, el) => (el.inert = inert));
+    sfondoMenu.clear();
+    menuBtn.focus({ preventScroll: true });
+    menu.inert = true;
+    menu.setAttribute('aria-hidden', 'true');
+  }
 }
 
 menu.inert = true;
@@ -137,7 +160,24 @@ menu.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && menu.classList.contains('active')) impostaMenu(false);
+  if (!menu.classList.contains('active')) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    impostaMenu(false);
+  }
+  if (e.key !== 'Tab') return;
+  const elementi = [...menu.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter(
+    (el) => !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
+  );
+  const primo = elementi[0];
+  const ultimo = elementi.at(-1);
+  if (e.shiftKey && document.activeElement === primo && ultimo) {
+    e.preventDefault();
+    ultimo.focus();
+  } else if (!e.shiftKey && document.activeElement === ultimo && primo) {
+    e.preventDefault();
+    primo.focus();
+  }
 });
 
 DESKTOP.addEventListener('change', (e) => {
@@ -172,8 +212,9 @@ document.querySelectorAll<HTMLAnchorElement>('.nav-container a[href*="#"], .mobi
     e.preventDefault();
     chiudiTutte();
     if (menu.classList.contains('active')) impostaMenu(false);
-    (document.activeElement as HTMLElement | null)?.blur();
+    if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
     history.pushState(null, '', url.hash);
+    target.focus({ preventScroll: true });
     target.scrollIntoView({ block: 'start' });
   });
 });

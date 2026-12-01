@@ -38,10 +38,32 @@ const anima = (d: HTMLDetailsElement) => {
 
 colonne.forEach((d) =>
   d.querySelector('summary')!.addEventListener('click', (e) => {
-    if (mobile.matches && riduci.matches) return;
+    if (mobile.matches && (riduci.matches || document.documentElement.classList.contains('riduci-animazioni'))) return;
     e.preventDefault();
     if (mobile.matches) anima(d);
   }),
 );
 adatta();
 mobile.addEventListener('change', adatta);
+
+const controlloMovimento = document.querySelector<HTMLButtonElement>('#riduciAnimazioni');
+const preferenzaMovimento = 'inballet-riduci-animazioni';
+const impostaMovimento = (ridotto: boolean) => {
+  document.documentElement.classList.toggle('riduci-animazioni', ridotto);
+  controlloMovimento?.setAttribute('aria-pressed', String(ridotto));
+};
+if (controlloMovimento) {
+  let salvato = false;
+  try {
+    salvato = localStorage.getItem(preferenzaMovimento) === 'true';
+  } catch {}
+  impostaMovimento(salvato);
+  controlloMovimento.hidden = false;
+  controlloMovimento.addEventListener('click', () => {
+    const ridotto = !document.documentElement.classList.contains('riduci-animazioni');
+    impostaMovimento(ridotto);
+    try {
+      localStorage.setItem(preferenzaMovimento, String(ridotto));
+    } catch {}
+  });
+}

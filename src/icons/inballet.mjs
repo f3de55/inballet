@@ -458,8 +458,8 @@ export const icons = {
   },
   instagram: {
     outline:
-      '<rect x="3" y="3" width="18" height="18" rx="5.25"/><circle cx="12" cy="12" r="3.75"/><circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none"/>',
-    accent: '<g opacity=".42"><rect x="4" y="4" width="16" height="16" rx="4.25"/><circle cx="12" cy="12" r="3.75" opacity=".5"/></g>',
+      '<rect x="3" y="3" width="18" height="18" rx="5.25"/><circle cx="12" cy="12" r="3.75"/><circle cx="17.25" cy="6.75" r="0.9" fill="none" stroke-width="1.1"/>',
+    accent: '<circle cx="17.25" cy="6.75" r="1.25" opacity=".65"/>',
   },
   facebook: {
     outline:

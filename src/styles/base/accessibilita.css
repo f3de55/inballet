@@ -6,3 +6,24 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+html.riduci-animazioni,
+html.riduci-animazioni * {
+  scroll-behavior: auto !important;
+}
+
+html.riduci-animazioni *,
+html.riduci-animazioni *::before,
+html.riduci-animazioni *::after,
+html.riduci-animazioni *::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.riduci-animazioni .carosello {
+  scrollbar-width: thin;
+}
+
+html.riduci-animazioni .carosello::-webkit-scrollbar {
+  display: block;
+}

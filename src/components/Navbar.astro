@@ -27,7 +27,7 @@ const menuAttivo = (m: Menu) => (m.href && attiva(m.href)) || m.sezioni.some((s)
                         class:list={['nav-link', { attiva: menuAttivo(m) }]}
                         aria-current={m.href && attiva(m.href) ? 'page' : undefined}
                         aria-expanded="false"
-                        aria-haspopup="true"
+                        aria-controls={`mega-menu-${m.id}`}
                     >{m.label}<i class="fas fa-chevron-down nav-chevron" aria-hidden="true"></i></LinkTag>
                     <div class:list={['mega-menu', { 'mega-menu--compatto': m.compatto }]} id={`mega-menu-${m.id}`} role="region" aria-label={`Menu ${m.label}`}>
                         <div class="mega-menu-content">
@@ -58,7 +58,7 @@ const menuAttivo = (m: Menu) => (m.href && attiva(m.href)) || m.sezioni.some((s)
 </nav>
 
 <div class="mobile-overlay" id="mobileOverlay"></div>
-<div class="mobile-menu sezione-scura" id="mobileMenu" aria-hidden="true">
+<div class="mobile-menu sezione-scura" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu di navigazione" aria-hidden="true" inert>
     <div class="mobile-menu-top">
         <div class="mobile-menu-titolo">
             <p class="eyebrow">Menu</p>

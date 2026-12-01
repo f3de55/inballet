@@ -347,18 +347,49 @@ orari-segreteria {
   }
 
   .info {
+    --body-size: var(--text-xl);
     margin-top: 0;
     row-gap: 1rem;
   }
 
+  .info-corpo {
+    max-width: 100%;
+  }
+
+  .info :is(.recapito, .info-whatsapp, .info-social-link a) {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-block: 0.35rem;
+  }
+
+  .info-social-link {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .orario-item {
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+  }
+
+  .orario-time {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .info-blocco {
     --info-colore-velo: var(--superficie);
+    --accento: color-mix(in srgb, var(--primary-blue-dark) 72%, var(--dark-navy));
     overflow: hidden;
   }
 
   .info-blocco:first-child,
   .info-blocco:last-child {
     --info-colore-velo: var(--bg-soft);
+  }
+
+  [data-theme='dark'] .info-blocco {
+    --accento: var(--primary-blue);
   }
 
   .info-illustrazione {
@@ -383,8 +414,8 @@ orari-segreteria {
       115deg,
       color-mix(in srgb, var(--info-colore-velo) 96%, transparent) 0%,
       color-mix(in srgb, var(--info-colore-velo) 94%, transparent) 45%,
-      color-mix(in srgb, var(--info-colore-velo) 86%, transparent) 72%,
-      color-mix(in srgb, var(--info-colore-velo) 78%, transparent) 100%
+      color-mix(in srgb, var(--info-colore-velo) 94%, transparent) 72%,
+      color-mix(in srgb, var(--info-colore-velo) 92%, transparent) 100%
     );
     pointer-events: none;
   }
@@ -396,6 +427,10 @@ orari-segreteria {
 
   .info-titolo {
     margin-bottom: 1.25rem;
+  }
+
+  .info :is(a, button):focus-visible {
+    outline-offset: -2px;
   }
 }
 

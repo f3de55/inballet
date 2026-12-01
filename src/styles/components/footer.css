@@ -464,3 +464,28 @@
     background: none;
   }
 }
+
+.footer-movimento {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--footer-testo);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-movimento[hidden] {
+  display: none;
+}
+
+.footer-movimento[aria-pressed='true'] {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: var(--dark-navy);
+}
+
+.footer-movimento:focus-visible {
+  outline-color: var(--white);
+}

@@ -53,6 +53,24 @@
   white-space: nowrap;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .documento-scarica .fa-download::after {
+    animation: documento-download 2.4s var(--curva-morbida) infinite;
+  }
+}
+
+@keyframes documento-download {
+  0%,
+  48%,
+  100% {
+    transform: translateY(0);
+  }
+
+  18% {
+    transform: translateY(-0.15em);
+  }
+}
+
 .statuto-section {
   padding: var(--section-y) 0;
   background: var(--bg-soft);
@@ -100,6 +118,13 @@
 
   .documento:hover .documento-scarica i {
     color: var(--accento);
+  }
+
+  .documento:hover .documento-scarica .fa-download {
+    transform: none;
+  }
+
+  .documento:hover .documento-scarica i:not(.fa-download) {
     transform: translateY(3px);
   }
 }

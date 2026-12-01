@@ -19,7 +19,7 @@
 }
 
 @media (min-width: 769px) {
-  .chisiamo-hero.hero-banner {
+  .chisiamo-hero:is(.hero-banner, .corso-hero) {
     min-height: var(--hero-altezza-min);
     aspect-ratio: var(--hero-rapporto);
     width: 100%;
@@ -27,11 +27,11 @@
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
-  .chisiamo-hero.hero-banner {
+  .chisiamo-hero:is(.hero-banner, .corso-hero) {
     aspect-ratio: 8 / 5;
   }
 
-  .hero-banner > .hero-banner-image[style*='--sfondo-lg'][style*='--fuoco-lg'] {
+  .chisiamo-hero:is(.hero-banner, .corso-hero) > .chisiamo-hero-image[style*='--sfondo-lg'][style*='--fuoco-lg'] {
     background-image: var(--sfondo-md);
     background-position: var(--fuoco-md);
   }

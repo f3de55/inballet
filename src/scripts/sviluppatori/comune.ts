@@ -79,7 +79,6 @@ export function rimbalzo<A extends unknown[]>(fn: (...a: A) => void, ms = 150): 
   };
 }
 
-export const COLORE = /^(#[0-9a-f]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\)|[a-z]+)$/i;
 
 export function aEsadecimale(colore: string, doc: Document = document): string | null {
   const prova = doc.createElement('span');

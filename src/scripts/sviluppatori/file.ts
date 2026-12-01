@@ -94,7 +94,7 @@ async function salva() {
   avvisaAnteprima(`Salvato: ${corrente}`);
 }
 
-export async function apri(percorso: string, riga?: number) {
+async function apri(percorso: string, riga?: number) {
   emetti('mostra-vista', 'file');
   if (percorso !== corrente && !(await puoiLasciare())) return;
   const r = await chiama(actions.sviluppatori.leggi({ percorso }), 'File non leggibile');

@@ -35,7 +35,6 @@ let fedele = true;
 export const doc = () => iframe.contentDocument;
 export const win = () => iframe.contentWindow;
 export const elementoAttuale = () => elementoScelto;
-export const temaAttuale = () => tema;
 export const larghezzaAttuale = () => larghezza || Math.round(scena.clientWidth);
 export const percorsoAttuale = () => {
   const w = win();
@@ -275,7 +274,7 @@ export function avvisaAnteprima(testo: string) {
   else toast(`${testo}. L’anteprima mostra il sito pubblicato: questa modifica si vedrà dopo «Pubblica».`, 'warning');
 }
 
-export const radiceImmagine = (indirizzo: string) => {
+const radiceImmagine = (indirizzo: string) => {
   const url = new URL(indirizzo, location.origin);
   const reale = url.pathname === '/_image' ? new URL(url.searchParams.get('href') ?? '', location.origin).pathname : url.pathname;
   return decodeURIComponent(reale.split('/').pop() ?? '')
@@ -355,13 +354,6 @@ export function dimenticaFile(file: string) {
   for (const [k, r] of ritocchi) if (r.file === file) ritocchi.delete(k);
   for (let i = ritocchiTesto.length - 1; i >= 0; i--) if (ritocchiTesto[i].file === file) ritocchiTesto.splice(i, 1);
   for (let i = ritocchiImmagine.length - 1; i >= 0; i--) if (ritocchiImmagine[i].file === file) ritocchiImmagine.splice(i, 1);
-  salva();
-}
-
-export function dimenticaTutto() {
-  ritocchi.clear();
-  ritocchiTesto.length = 0;
-  ritocchiImmagine.length = 0;
   salva();
 }
 

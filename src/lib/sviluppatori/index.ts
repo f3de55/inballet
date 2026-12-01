@@ -20,7 +20,7 @@ const IMMAGINE = /\.(webp|png|jpe?g|avif|gif|svg|ico)$/i;
 const RASTER: Record<string, 'webp' | 'png' | 'jpeg' | 'avif'> = { webp: 'webp', png: 'png', jpg: 'jpeg', jpeg: 'jpeg', avif: 'avif' };
 const MAX_TESTO = 2 * 1024 * 1024;
 
-export const eTestuale = (percorso: string) => TESTUALE.test(percorso);
+const eTestuale = (percorso: string) => TESTUALE.test(percorso);
 
 async function formatta(percorso: string, testo: string): Promise<string> {
   const prettier = await import('prettier');
@@ -121,9 +121,9 @@ async function fileTestuali(filtro: RegExp): Promise<{ percorso: string; testo: 
   return Promise.all(tutti.map(async (percorso) => ({ percorso, testo: await leggiTesto(percorso) })));
 }
 
-export type Candidato = { file: string; inizio: number; riga: number; estratto: string; punti: number };
+type Candidato = { file: string; inizio: number; riga: number; estratto: string; punti: number };
 type Trovato = Candidato & { occ: Occorrenza; src: string };
-export type EsitoTesto =
+type EsitoTesto =
   | { esito: 'fatto'; file: { percorso: string; riga: number }[] }
   | { esito: 'scegli'; candidati: Candidato[] }
   | { esito: 'nessuno' }
@@ -201,7 +201,7 @@ export async function modificaTesto(input: {
   return { esito: 'fatto', file: fatti };
 }
 
-export type Risultato = { percorso: string; riga: number; testo: string };
+type Risultato = { percorso: string; riga: number; testo: string };
 
 export async function cerca(query: string): Promise<Risultato[]> {
   const q = query.toLowerCase();

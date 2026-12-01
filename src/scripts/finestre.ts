@@ -65,7 +65,7 @@ function segnaAperte() {
   document.dispatchEvent(new Event('finestre'));
 }
 
-export function inPrimoPiano(f: HTMLDialogElement) {
+function inPrimoPiano(f: HTMLDialogElement) {
   f.style.zIndex = String(++livello);
 }
 

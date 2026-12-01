@@ -61,7 +61,7 @@ export async function tutte(): Promise<RegolaCss[]> {
   return inCorso;
 }
 
-export function sostituisciFile(file: string, regole: RegolaCss[]) {
+function sostituisciFile(file: string, regole: RegolaCss[]) {
   cache = [...(cache ?? []).filter((r) => r.file !== file), ...regole];
   aggiornaElencoToken();
   emetti('stili', file);

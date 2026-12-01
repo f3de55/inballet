@@ -9,7 +9,7 @@ import { romeIso } from './time';
 
 export class ErroreRevisione extends Error {}
 
-export const PEZZO = 8 * 1024 * 1024;
+const PEZZO = 8 * 1024 * 1024;
 const DURATA_CARICAMENTO = 24 * 60 * 60 * 1000;
 const ATTESA_GOOGLE = 90_000;
 const VERSIONE_SCRIPT = 2;
@@ -38,7 +38,7 @@ interface Caricamento {
   file?: FileDrive;
 }
 
-export interface Proposta {
+interface Proposta {
   id: string;
   data: string;
   pagina: string;

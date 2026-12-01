@@ -110,7 +110,7 @@ async function disegnaStoria(s: Stato) {
   );
 }
 
-export async function carica() {
+async function carica() {
   const s = (await chiama(actions.sviluppatori.stato())) as Stato | undefined;
   if (!s) return;
   disegnaModifiche(s);

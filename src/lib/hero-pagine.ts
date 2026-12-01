@@ -17,13 +17,13 @@ const banner = {
 } as const;
 
 export async function heroDa(sorgenti: Sorgenti, fuoco: Fuoco = {}) {
-  const hero = await sfondo(sorgenti, fuoco);
+  const hero = await sfondo(sorgenti, fuoco, '/assets/images/hero-mobile.webp');
   return {
     ...hero,
     preload: [
       { href: hero.preload[0].href, media: '(min-width: 1025px)' },
       { href: hero.preload[1].href, media: '(min-width: 769px) and (max-width: 1024px)' },
-      { href: '/assets/images/hero-mobile.webp', media: '(max-width: 768px)' },
+      { href: hero.preload[2].href, media: '(max-width: 768px)' },
     ],
   };
 }

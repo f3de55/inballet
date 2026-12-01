@@ -38,11 +38,11 @@ export function varFuoco(fuoco: Fuoco = {}): string {
 
 export type Sorgenti = string | { desktop: string; tablet?: string; mobile?: string };
 
-export async function sfondo(sorgenti: Sorgenti, fuoco: Fuoco = {}) {
+export async function sfondo(sorgenti: Sorgenti, fuoco: Fuoco = {}, mobileFisso?: string) {
   const s = typeof sorgenti === 'string' ? { desktop: sorgenti } : sorgenti;
   const tablet = s.tablet ?? s.desktop;
   const mobile = s.mobile ?? tablet;
-  const [lg, md, sm] = await Promise.all([webp(s.desktop, 2560), webp(tablet, 1600), webp(mobile, 1400)]);
+  const [lg, md, sm] = await Promise.all([webp(s.desktop, 2560), webp(tablet, 1600), mobileFisso ?? webp(mobile, 1400)]);
   return {
     style: `--sfondo-lg:url('${lg}');--sfondo-md:url('${md}');--sfondo-sm:url('${sm}');${varFuoco(fuoco)}`,
     preload: [

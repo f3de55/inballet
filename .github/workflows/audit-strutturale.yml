@@ -1,0 +1,20 @@
+name: Audit strutturale sorgenti
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node .github/analisi-strutturale.mjs
+      - name: Cloni sorgenti
+        run: |
+          npm exec --yes --package=jscpd@4 -- jscpd src --min-lines 6 --min-tokens 45 --format css,typescript,javascript,markup --reporters json --output /tmp/cloni --silent
+          node -e 'const r=require("/tmp/cloni/jscpd-report.json");console.log("CLONI",JSON.stringify(r.duplicates.sort((a,b)=>b.lines-a.lines).slice(0,100).map(d=>({lines:d.lines,a:d.firstFile.name+":"+d.firstFile.start+"-"+d.firstFile.end,b:d.secondFile.name+":"+d.secondFile.start+"-"+d.secondFile.end,fragment:d.fragment.slice(0,500)}))))'

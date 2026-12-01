@@ -997,7 +997,7 @@ html:has(dialog[open]) {
 #giornoDialog {
   width: min(36rem, calc(100% - 2rem));
   max-width: calc(100% - 2rem);
-  height: auto;
+  height: fit-content;
   max-height: min(48rem, calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
   margin: auto;
   border-radius: var(--radius-card);

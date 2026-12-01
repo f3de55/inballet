@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { insegnantiPredefiniti, type Insegnante, type SezioneInsegnanti } from '../data/insegnanti';
-import { ensureDir, paths, readJson, serialized, writeJson } from './storage';
+import { ensureDir, ordinaPerId, paths, readJson, serialized, writeJson } from './storage';
 import { sniffMime } from './uploads';
 import { controllaLunghezza, mbLen, riga as str, slug, testoRicco, testoSemplice } from './text';
 
@@ -179,11 +179,7 @@ export async function rimuoviInsegnantiDemo(): Promise<number> {
 export async function ordinaInsegnanti(ids: string[]): Promise<void> {
   await serialized(async () => {
     const dati = await leggiInsegnanti();
-    const perId = new Map(dati.insegnanti.map((d) => [d.id, d]));
-    if (ids.length !== perId.size || new Set(ids).size !== ids.length || ids.some((i) => !perId.has(i))) {
-      throw new ErroreInsegnanti('Elenco non aggiornato: ricarica la pagina');
-    }
-    dati.insegnanti = ids.map((i) => perId.get(i)!);
+    dati.insegnanti = ordinaPerId(dati.insegnanti, ids, () => new ErroreInsegnanti('Elenco non aggiornato: ricarica la pagina'));
     await writeJson(paths.insegnanti, dati);
   });
 }

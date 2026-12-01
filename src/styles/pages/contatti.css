@@ -18,10 +18,7 @@
   margin-bottom: 1rem;
 }
 
-.contatti-intro .titolo-sezione {
-  margin: 0;
-}
-
+.contatti-intro .titolo-sezione,
 .contatti-intro .intro-sezione {
   margin: 0;
 }
@@ -66,7 +63,7 @@
   height: 10.5rem;
   object-fit: contain;
   transform: translateX(-50%);
-  -webkit-mask-image: linear-gradient(
+  --info-maschera: linear-gradient(
     to bottom,
     rgb(var(--nero-rgb)) 0%,
     rgb(var(--nero-rgb)) 35%,
@@ -74,14 +71,8 @@
     rgb(var(--nero-rgb) / 0.06) 76%,
     rgb(var(--nero-rgb) / 0) 90%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    rgb(var(--nero-rgb)) 0%,
-    rgb(var(--nero-rgb)) 35%,
-    rgb(var(--nero-rgb) / 0.28) 60%,
-    rgb(var(--nero-rgb) / 0.06) 76%,
-    rgb(var(--nero-rgb) / 0) 90%
-  );
+  -webkit-mask-image: var(--info-maschera);
+  mask-image: var(--info-maschera);
   pointer-events: none;
   user-select: none;
 }

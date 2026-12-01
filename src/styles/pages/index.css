@@ -252,10 +252,7 @@
   display: contents;
 }
 
-.corsi-stile-foto .corsi-stile-foto-notte {
-  display: none;
-}
-
+.corsi-stile-foto .corsi-stile-foto-notte,
 .corsi-stile-figura {
   display: none;
 }
@@ -299,10 +296,7 @@
 
 .corsi-stile-link i,
 .corsi-stile-link:hover i,
-.corsi-stile:hover .corsi-stile-link i {
-  color: var(--white);
-}
-
+.corsi-stile:hover .corsi-stile-link i,
 .corsi-stile--grafica .corsi-stile-desc {
   color: var(--white);
 }

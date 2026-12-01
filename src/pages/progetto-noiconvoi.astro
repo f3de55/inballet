@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Img from '../components/Img.astro';
-import { immaginiPagine } from '../data/immagini-pagine';
+import VociGriglia from '../components/VociGriglia.astro';
+import IntroFotografia from '../components/IntroFotografia.astro';
 import { sfondoCta } from '../lib/images';
 import { heroPagina } from '../lib/hero-pagine';
 import { scuola } from '../data/scuola';
@@ -48,25 +48,15 @@ const info = [
             <p class="hero-lead"><strong>Dal 2013</strong> la danza è per tutti: ragazzi con disabilità, volontari e famiglie insieme in sala.</p>
         </HeroPagina>
 
-        <section id="intro" class="intro-split decoro-onde">
-            <div class="container intro-split-layout">
-                <div class="intro-split-content">
-                    <p class="intro-split-label eyebrow">La nostra missione</p>
-                    <h2 class="intro-split-title titolo-sezione">La danza come <em>strumento di inclusione</em></h2>
-                    <div class="intro-split-testo">
-                        <p>NoiConVoi è il <strong>progetto di volontariato</strong> nato nel 2013 da un'idea della Direttrice Artistica {scuola.fondatrice}: la danza è per tutti, e ognuno può portare il proprio <strong>contributo artistico</strong>.</p>
-                        <p>Accoglie <strong>ragazzi con disabilità</strong> in esperienze di danza con <strong>supporto psicomotorio</strong>, insieme a un <strong>team di volontari</strong>. Quasi tutti i corsi della scuola sono anche <a href="/classi-integrate">classi integrate</a>.</p>
-                    </div>
-                    <div class="intro-split-highlight">
-                        <p>La danza è capace di creare racconti in tutti i corpi e in tutte le menti.</p>
-                        <cite>{scuola.fondatrice}</cite>
-                    </div>
-                </div>
-                <div class="intro-split-visual foto-cornice">
-                    <Img {...immaginiPagine['progetto-noiconvoi']} widths={[480, 800, 1200, 1536]} sizes="(max-width: 900px) 100vw, 1100px" />
-                </div>
-            </div>
-        </section>
+        <IntroFotografia pagina="progetto-noiconvoi" id="intro" etichetta="La nostra missione">
+            <Fragment slot="titolo">La danza come <em>strumento di inclusione</em></Fragment>
+            <p>NoiConVoi è il <strong>progetto di volontariato</strong> nato nel 2013 da un'idea della Direttrice Artistica {scuola.fondatrice}: la danza è per tutti, e ognuno può portare il proprio <strong>contributo artistico</strong>.</p>
+            <p>Accoglie <strong>ragazzi con disabilità</strong> in esperienze di danza con <strong>supporto psicomotorio</strong>, insieme a un <strong>team di volontari</strong>. Quasi tutti i corsi della scuola sono anche <a href="/classi-integrate">classi integrate</a>.</p>
+            <Fragment slot="evidenza">
+                <p>La danza è capace di creare racconti in tutti i corpi e in tutte le menti.</p>
+                <cite>{scuola.fondatrice}</cite>
+            </Fragment>
+        </IntroFotografia>
 
         <section class="noi-metodo-section" aria-labelledby="metodo-titolo">
             <div class="intro-editoriale">
@@ -75,15 +65,7 @@ const info = [
                 <p>Ogni lezione del <strong>lunedì sera</strong> si articola in due momenti: prima la <strong>pratica psicomotoria</strong>, poi la <strong>danza</strong>.</p>
             </div>
             <div class="container">
-                <ol class="fasi-lista">
-                    {fasi.map((f) => (
-                        <li class="voce">
-                            <i class={`fas ${f.icona} voce-icona`} aria-hidden="true"></i>
-                            <h3 class="voce-titolo">{f.nome}</h3>
-                            <p class="voce-testo" set:html={f.testo} />
-                        </li>
-                    ))}
-                </ol>
+                <VociGriglia voci={fasi} class="fasi-lista" ordinato />
             </div>
         </section>
 
@@ -109,15 +91,7 @@ const info = [
                 <p>Tutto quello che serve sapere per partecipare al progetto.</p>
             </div>
             <div class="container">
-                <ul class="info-lista">
-                    {info.map((v) => (
-                        <li class="voce">
-                            <i class={`fas ${v.icona} voce-icona`} aria-hidden="true"></i>
-                            <h3 class="voce-titolo">{v.nome}</h3>
-                            <p class="voce-testo" set:html={v.testo} />
-                        </li>
-                    ))}
-                </ul>
+                <VociGriglia voci={info} class="info-lista" />
             </div>
         </section>
 

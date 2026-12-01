@@ -127,10 +127,7 @@ html.menu-aperto {
   color: var(--white);
 }
 
-.nav-link.attiva {
-  color: var(--primary-blue);
-}
-
+.nav-link.attiva,
 .nav-item[data-menu] .nav-link.attiva .nav-chevron {
   color: var(--primary-blue);
 }
@@ -729,10 +726,7 @@ html.menu-aperto {
     padding-block: 0.25rem;
   }
 
-  .mobile-cta {
-    margin-top: 0.25rem;
-  }
-
+  .mobile-cta,
   .mobile-menu-decoro {
     margin-top: 0.25rem;
   }

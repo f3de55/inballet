@@ -60,10 +60,7 @@
   gap: 1.5rem;
 }
 
-.documento-peso {
-  white-space: nowrap;
-}
-
+.documento-peso,
 .documento-scarica {
   white-space: nowrap;
 }

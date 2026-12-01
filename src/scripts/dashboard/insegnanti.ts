@@ -1,17 +1,18 @@
 import { actions } from 'astro:actions';
-import { conferma } from './conferma';
 import { createEditor } from './editor';
 import {
   $,
-  aggiornaAnteprima,
+  salvaTestiPagina,
+  valoreCampo,
   aggiornaContatore,
   attivaContatori,
   dopoModifica,
   elencoOrdinabile,
   gestisciElenco,
   MAX_SIZE,
-  mostraModal,
-  nascondiModal,
+  apriModulo,
+  chiusuraModulo,
+  eliminaRiga,
   zonaCaricamento,
 } from './comune';
 import { toast } from './toast';
@@ -23,35 +24,21 @@ attivaContatori();
 const formTesti = $<HTMLFormElement>('formTestiInsegnanti');
 const intro = createEditor($('intro'));
 const bio = createEditor($('insBio'));
-const valore = (id: string) => $<HTMLInputElement>(id).value.trim();
 
 function aggiornaAnteprimaTitolo() {
-  $('anteprimaTitolo').textContent = [valore('titolo'), valore('accento')].filter(Boolean).join(' ') || '—';
+  $('anteprimaTitolo').textContent = [valoreCampo('titolo'), valoreCampo('accento')].filter(Boolean).join(' ') || '—';
 }
 formTesti.addEventListener('input', aggiornaAnteprimaTitolo);
 aggiornaAnteprimaTitolo();
 
-formTesti.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!valore('titolo')) {
-    $('titolo').focus();
-    return toast('Manca il titolo della sezione', 'error');
-  }
-  const salva = $<HTMLButtonElement>('btnSalvaTesti');
-  salva.disabled = true;
-  salva.textContent = 'Salvataggio…';
-  const { error } = await actions.insegnanti.salvaTesti({
-    eyebrow: valore('eyebrow'),
-    titolo: valore('titolo'),
-    accento: valore('accento'),
+salvaTestiPagina(formTesti, 'titolo', 'Manca il titolo della sezione', () =>
+  actions.insegnanti.salvaTesti({
+    eyebrow: valoreCampo('eyebrow'),
+    titolo: valoreCampo('titolo'),
+    accento: valoreCampo('accento'),
     intro: intro.html,
-  });
-  salva.disabled = false;
-  salva.textContent = 'Salva i testi';
-  if (error) return toast(error.message || 'Errore nel salvataggio', 'error');
-  toast('Testi salvati', 'success');
-  aggiornaAnteprima();
-});
+  }),
+);
 
 const modal = $('modalInsegnante');
 const form = $<HTMLFormElement>('formInsegnante');
@@ -100,26 +87,15 @@ function apriModal(ins?: Insegnante) {
   mostraFoto();
   modificato = false;
 
-  mostraModal(modal);
-  modal.querySelector('.modal-body')!.scrollTop = 0;
-  if (matchMedia('(hover: hover)').matches) campi.nome.focus();
+  apriModulo(modal, campi.nome);
 }
 
-async function chiudiModal(forza = false) {
-  if (!modal.classList.contains('open') || inCorso) return;
-  if (
-    !forza &&
-    modificato &&
-    !(await conferma({
-      titolo: 'Chiudere senza salvare?',
-      testo: 'Le modifiche a questo insegnante andranno perse.',
-      ok: 'Chiudi senza salvare',
-      pericolo: true,
-    }))
-  )
-    return;
-  nascondiModal(modal);
-}
+const chiudiModal = chiusuraModulo(
+  modal,
+  'insegnante',
+  () => modificato,
+  () => inCorso,
+);
 
 function sceltaFile(files: Iterable<File>) {
   const [file] = [...files];
@@ -180,21 +156,14 @@ const sposta = elencoOrdinabile(lista, '.ins', (ids) => actions.insegnanti.ordin
 
 async function elimina(riga: HTMLElement) {
   const ins = JSON.parse(riga.dataset.modifica!) as Insegnante;
-  if (
-    !(await conferma({
-      titolo: `Eliminare ${ins.nome}?`,
-      testo: 'La scheda sparirà dalla pagina Chi siamo e la foto caricata verrà cancellata. L’operazione non si può annullare.',
-      ok: 'Elimina',
-      pericolo: true,
-    }))
-  )
-    return;
-  const { error } = await actions.insegnanti.elimina({ id: ins.id });
-  if (error) return toast(error.message || "Errore durante l'eliminazione", 'error');
-
-  toast('Insegnante eliminato', 'success');
-  riga.classList.add('in-uscita');
-  dopoModifica('/chi-siamo#insegnanti');
+  await eliminaRiga(
+    riga,
+    `Eliminare ${ins.nome}?`,
+    'La scheda sparirà dalla pagina Chi siamo e la foto caricata verrà cancellata. L’operazione non si può annullare.',
+    () => actions.insegnanti.elimina({ id: ins.id }),
+    'Insegnante eliminato',
+    '/chi-siamo#insegnanti',
+  );
 }
 
 gestisciElenco<Insegnante>('insegnante', '.ins', apriModal, chiudiModal, elimina, sposta);

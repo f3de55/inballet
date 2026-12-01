@@ -1,0 +1,18 @@
+---
+interface Props {
+  voci: { nome: string; icona: string; testo: string }[];
+  class: string;
+  ordinato?: boolean;
+}
+const { voci, class: className, ordinato = false } = Astro.props;
+const Lista = ordinato ? 'ol' : 'ul';
+---
+<Lista class={className}>
+    {voci.map((v) => (
+        <li class="voce">
+            <i class={`fas ${v.icona} voce-icona`} aria-hidden="true"></i>
+            <h3 class="voce-titolo">{v.nome}</h3>
+            <p class="voce-testo" set:html={v.testo} />
+        </li>
+    ))}
+</Lista>

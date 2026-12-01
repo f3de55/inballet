@@ -1,5 +1,4 @@
 import { actions } from 'astro:actions';
-import { conferma } from './conferma';
 import { createEditor } from './editor';
 import {
   $,
@@ -10,8 +9,9 @@ import {
   elencoOrdinabile,
   gestisciElenco,
   MAX_SIZE,
-  mostraModal,
-  nascondiModal,
+  apriModulo,
+  chiusuraModulo,
+  eliminaRiga,
   zonaCaricamento,
 } from './comune';
 import { toast } from './toast';
@@ -94,26 +94,10 @@ function apriModal(doc?: Documento) {
   mostraFile(doc);
   modificato = false;
 
-  mostraModal(modal);
-  modal.querySelector('.modal-body')!.scrollTop = 0;
-  if (matchMedia('(hover: hover)').matches) campi.titolo.focus();
+  apriModulo(modal, campi.titolo);
 }
 
-async function chiudiModal(forza = false) {
-  if (!modal.classList.contains('open') || inCorso) return;
-  if (
-    !forza &&
-    modificato &&
-    !(await conferma({
-      titolo: 'Chiudere senza salvare?',
-      testo: 'Le modifiche a questo documento andranno perse.',
-      ok: 'Chiudi senza salvare',
-      pericolo: true,
-    }))
-  )
-    return;
-  nascondiModal(modal);
-}
+const chiudiModal = chiusuraModulo(modal, 'documento', () => modificato, () => inCorso);
 
 function sceltaFile(files: Iterable<File>) {
   const [file] = [...files];
@@ -166,21 +150,7 @@ const sposta = elencoOrdinabile(lista, '.doc', (ids) => actions.documenti.ordina
 
 async function elimina(riga: HTMLElement) {
   const doc = JSON.parse(riga.dataset.modifica!) as Documento;
-  if (
-    !(await conferma({
-      titolo: `Eliminare «${doc.titolo}»?`,
-      testo: 'Il documento sparirà dalla pagina e il PDF caricato verrà cancellato. L’operazione non si può annullare.',
-      ok: 'Elimina',
-      pericolo: true,
-    }))
-  )
-    return;
-  const { error } = await actions.documenti.elimina({ id: doc.id });
-  if (error) return toast(error.message || "Errore durante l'eliminazione", 'error');
-
-  toast('Documento eliminato', 'success');
-  riga.classList.add('in-uscita');
-  dopoModifica('/documenti');
+  await eliminaRiga(riga, `Eliminare «${doc.titolo}»?`, 'Il documento sparirà dalla pagina e il PDF caricato verrà cancellato. L’operazione non si può annullare.', () => actions.documenti.elimina({ id: doc.id }), 'Documento eliminato', '/documenti');
 }
 
 gestisciElenco<Documento>('documento', '.doc', apriModal, chiudiModal, elimina, sposta);

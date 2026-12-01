@@ -1,7 +1,7 @@
 import { actions, isInputError } from 'astro:actions';
 import { createEditor } from './editor';
 import { conferma } from './conferma';
-import { $, aggiornaContatore, dopoModifica, MAX_SIZE, mostraModal, nascondiModal, zonaCaricamento } from './comune';
+import { $, aggiornaContatore, apriModulo, chiusuraModulo, dopoModifica, eliminaRiga, MAX_SIZE, mostraModal, nascondiModal, zonaCaricamento } from './comune';
 import { toast } from './toast';
 
 import type { Evento } from '../../lib/eventi';
@@ -79,22 +79,11 @@ function apriModal(ev?: Evento) {
   aggiornaContatore($('descrizione'));
   modificato = false;
 
-  mostraModal(modalEvento);
-  modalEvento.querySelector('.modal-body')!.scrollTop = 0;
-  if (matchMedia('(hover: hover)').matches) campi.titolo.focus();
+  apriModulo(modalEvento, campi.titolo);
   void caricaImmagini();
 }
 
-async function chiudiModal(forza = false) {
-  if (!modalEvento.classList.contains('open')) return;
-  if (
-    !forza &&
-    modificato &&
-    !(await conferma({ titolo: 'Chiudere senza salvare?', testo: 'Le modifiche a questo evento andranno perse.', ok: 'Chiudi senza salvare', pericolo: true }))
-  )
-    return;
-  nascondiModal(modalEvento);
-}
+const chiudiModal = chiusuraModulo(modalEvento, 'evento', () => modificato);
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -146,21 +135,7 @@ modalEvento.addEventListener('click', (e) => {
 
 async function eliminaEvento(row: HTMLElement) {
   const ev = JSON.parse(row.dataset.modifica!) as Evento;
-  if (
-    !(await conferma({
-      titolo: `Eliminare «${ev.titolo}»?`,
-      testo: "L'evento sparirà dal calendario del sito. L'operazione non si può annullare.",
-      ok: 'Elimina',
-      pericolo: true,
-    }))
-  )
-    return;
-  const { error } = await actions.eventi.elimina({ id: ev.id });
-  if (error) return toast(error.message || "Errore durante l'eliminazione", 'error');
-
-  toast('Evento eliminato', 'success');
-  row.classList.add('in-uscita');
-  dopoModifica('/spettacoli-eventi');
+  await eliminaRiga(row, `Eliminare «${ev.titolo}»?`, "L'evento sparirà dal calendario del sito. L'operazione non si può annullare.", () => actions.eventi.elimina({ id: ev.id }), 'Evento eliminato', '/spettacoli-eventi');
 }
 
 const cerca = document.getElementById('searchEventi') as HTMLInputElement | null;

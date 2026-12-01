@@ -1,0 +1,19 @@
+---
+interface Props {
+  nome: string;
+  indice: number;
+  totale: number;
+  anteprima?: string;
+}
+const { nome, indice, totale, anteprima } = Astro.props;
+---
+<div class="ev-azioni">
+    {anteprima && <button type="button" data-anteprima={anteprima} aria-label={`Mostra ${nome} nel sito`} title="Mostra nel sito"><i class="fas fa-eye" aria-hidden="true"></i></button>}
+    {[
+        { azione: 'su', titolo: 'Sposta in alto', icona: 'fa-arrow-up', disabled: indice === 0 },
+        { azione: 'giu', titolo: 'Sposta in basso', icona: 'fa-arrow-down', disabled: indice === totale - 1 },
+        { azione: 'elimina', titolo: 'Elimina', icona: 'fa-trash-alt', disabled: false },
+    ].map(({ azione, titolo, icona, disabled }) => (
+        <button type="button" class={azione === 'elimina' ? 'elimina' : undefined} data-azione={azione} aria-label={`${titolo} ${nome}`} title={titolo} {disabled}><i class={`fas ${icona}`} aria-hidden="true"></i></button>
+    ))}
+</div>

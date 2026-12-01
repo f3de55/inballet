@@ -1,5 +1,4 @@
 import { actions } from 'astro:actions';
-import { conferma } from './conferma';
 import { createEditor } from './editor';
 import {
   $,
@@ -10,8 +9,9 @@ import {
   elencoOrdinabile,
   gestisciElenco,
   MAX_SIZE,
-  mostraModal,
-  nascondiModal,
+  apriModulo,
+  chiusuraModulo,
+  eliminaRiga,
   zonaCaricamento,
 } from './comune';
 import { toast } from './toast';
@@ -100,26 +100,10 @@ function apriModal(ins?: Insegnante) {
   mostraFoto();
   modificato = false;
 
-  mostraModal(modal);
-  modal.querySelector('.modal-body')!.scrollTop = 0;
-  if (matchMedia('(hover: hover)').matches) campi.nome.focus();
+  apriModulo(modal, campi.nome);
 }
 
-async function chiudiModal(forza = false) {
-  if (!modal.classList.contains('open') || inCorso) return;
-  if (
-    !forza &&
-    modificato &&
-    !(await conferma({
-      titolo: 'Chiudere senza salvare?',
-      testo: 'Le modifiche a questo insegnante andranno perse.',
-      ok: 'Chiudi senza salvare',
-      pericolo: true,
-    }))
-  )
-    return;
-  nascondiModal(modal);
-}
+const chiudiModal = chiusuraModulo(modal, 'insegnante', () => modificato, () => inCorso);
 
 function sceltaFile(files: Iterable<File>) {
   const [file] = [...files];
@@ -180,21 +164,7 @@ const sposta = elencoOrdinabile(lista, '.ins', (ids) => actions.insegnanti.ordin
 
 async function elimina(riga: HTMLElement) {
   const ins = JSON.parse(riga.dataset.modifica!) as Insegnante;
-  if (
-    !(await conferma({
-      titolo: `Eliminare ${ins.nome}?`,
-      testo: 'La scheda sparirà dalla pagina Chi siamo e la foto caricata verrà cancellata. L’operazione non si può annullare.',
-      ok: 'Elimina',
-      pericolo: true,
-    }))
-  )
-    return;
-  const { error } = await actions.insegnanti.elimina({ id: ins.id });
-  if (error) return toast(error.message || "Errore durante l'eliminazione", 'error');
-
-  toast('Insegnante eliminato', 'success');
-  riga.classList.add('in-uscita');
-  dopoModifica('/chi-siamo#insegnanti');
+  await eliminaRiga(riga, `Eliminare ${ins.nome}?`, 'La scheda sparirà dalla pagina Chi siamo e la foto caricata verrà cancellata. L’operazione non si può annullare.', () => actions.insegnanti.elimina({ id: ins.id }), 'Insegnante eliminato', '/chi-siamo#insegnanti');
 }
 
 gestisciElenco<Insegnante>('insegnante', '.ins', apriModal, chiudiModal, elimina, sposta);

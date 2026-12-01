@@ -1,4 +1,6 @@
 ---
+import AzioniElenco from './AzioniElenco.astro';
+import CampoTesto from './CampoTesto.astro';
 import { leggiDocumenti } from '../../lib/documenti';
 import EditorTesto from './EditorTesto.astro';
 
@@ -19,11 +21,7 @@ const n = documenti.length;
                         <span class="ev-meta">{[d.categoria === 'statuto' ? 'Statuto' : '', d.nota, d.peso].filter(Boolean).join(' · ')}</span>
                     </span>
                 </button>
-                <div class="ev-azioni">
-                    <button type="button" data-azione="su" aria-label={`Sposta in alto ${d.titolo}`} title="Sposta in alto" disabled={i === 0}><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
-                    <button type="button" data-azione="giu" aria-label={`Sposta in basso ${d.titolo}`} title="Sposta in basso" disabled={i === n - 1}><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
-                    <button type="button" class="elimina" data-azione="elimina" aria-label={`Elimina ${d.titolo}`} title="Elimina"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>
-                </div>
+                <AzioniElenco nome={d.titolo} indice={i} totale={n} />
             </li>
         ))}
     </ul>
@@ -37,11 +35,7 @@ const n = documenti.length;
 <details class="pannello pannello-apribile doc-testi">
     <summary><h3>Testi della pagina</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
     <form id="formTesti" novalidate>
-        <div class="campo">
-            <label for="heroTitolo">Titolo</label>
-            <input type="text" id="heroTitolo" name="heroTitolo" value={hero.titolo} maxlength="80" data-counter="80" required autocomplete="off">
-            <small class="contatore" id="heroTitolo-counter"></small>
-        </div>
+        <CampoTesto id="heroTitolo" etichetta="Titolo" max={80} name="heroTitolo" value={hero.titolo} required />
         <EditorTesto id="heroTesto" etichetta="Testo sotto il titolo" valore={hero.testo} max={250} />
         <div class="doc-testi-azioni">
             <button type="submit" class="btn btn-primary" id="btnSalvaTesti">Salva i testi</button>

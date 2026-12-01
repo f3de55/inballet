@@ -68,12 +68,24 @@
   }
 }
 
+.trova-popup .scelta-opzioni {
+  margin-inline: -0.75rem;
+}
+
+.trova-popup .scelta-opzione-testo {
+  min-width: 0;
+}
+
+.trova-popup .scelta-opzione-nome {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 600px) {
-  .trova-popup .scelta-opzione-testo {
-    display: contents;
+  .trova-popup .scelta-opzione {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .trova-popup .scelta-opzione-testo > .testo-piccolo {
-    white-space: nowrap;
+  .trova-popup .scelta-opzione > i {
+    display: block;
   }
 }

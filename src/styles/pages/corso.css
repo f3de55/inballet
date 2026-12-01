@@ -285,15 +285,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .impara-simbolo::after {
-    animation: impara-respiro 3.6s var(--curva) infinite alternate paused;
-  }
-
-  .impara-competenza:nth-child(3n + 2) .impara-simbolo::after {
-    animation-delay: -1.2s;
-  }
-
-  .impara-competenza:nth-child(3n) .impara-simbolo::after {
-    animation-delay: -2.4s;
+    animation: impara-respiro 1.8s var(--curva) infinite alternate paused;
   }
 
   .corso-impara-list.in-vista .impara-simbolo::after {

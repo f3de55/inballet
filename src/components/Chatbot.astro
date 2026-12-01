@@ -1,5 +1,4 @@
 ---
-import { GIORNI_CONSERVAZIONE } from '../lib/chatbot/conversazioni';
 import { scuola } from '../data/scuola';
 import Img from './Img.astro';
 import '../styles/components/chatbot.css';
@@ -42,7 +41,7 @@ const domande = ['Corsi per bambini', 'Sedi e orari', 'Come contattarvi', 'Come 
             <i class="fas fa-paper-plane" aria-hidden="true"></i>
         </button>
     </form>
-    <small class="cb-nota">Risposte generate dall'intelligenza artificiale: possono contenere errori. Non scrivere dati personali; sotto i 14 anni usa la chat con un genitore. Chat conservate {GIORNI_CONSERVAZIONE} giorni · <a href="/privacy#chatbot">Privacy</a></small>
+    <small class="cb-nota">Consulta la <a href="/privacy#chatbot">privacy policy</a> prima di usare la chat.</small>
 </section>
 
 <script>

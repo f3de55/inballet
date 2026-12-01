@@ -1,4 +1,17 @@
 import { escapeHtml } from '../text';
+import { altrePagine, menu } from '../../data/navigazione';
+
+const nomiPagine = new Map<string, string>(Object.entries(altrePagine));
+for (const voce of menu) {
+  if (voce.href) nomiPagine.set(voce.href, voce.label);
+  for (const sezione of voce.sezioni) {
+    if (sezione.href) nomiPagine.set(sezione.href, sezione.titolo);
+    for (const pagina of sezione.voci) nomiPagine.set(pagina.href, pagina.nome);
+  }
+}
+nomiPagine.set('/', 'Home');
+
+const nomePagina = (url: string) => escapeHtml(nomiPagine.get(url) ?? url.slice(1).replace(/[-/]+/g, ' '));
 
 const SITI_ESTERNI = /^https:\/\/(?:www\.)?(?:inballet\.it|wa\.me|instagram\.com|facebook\.com|google\.[a-z.]+\/maps)(?:[/?#]|$)/i;
 
@@ -34,12 +47,12 @@ export function formatta(testo: string): string {
     .replace(LINK_RE, (m, mdTesto, mdUrl, url, email, tel, pagina) => {
       if (mdTesto) {
         const href = hrefSicuro(mdUrl);
-        return href ? a(href, mdTesto) : mdTesto;
+        return href ? a(href, href.startsWith('/') && mdTesto.startsWith('/') ? nomePagina(href) : mdTesto) : mdTesto;
       }
       if (url) return hrefSicuro(url) ? a(url, url) : url;
       if (email) return a(`mailto:${email}`, email);
       if (tel) return a(`tel:${tel.replace(/[\s-]/g, '')}`, tel);
-      if (pagina) return a(pagina, pagina);
+      if (pagina) return a(pagina, nomePagina(pagina));
       return m;
     })
     .replace(/\n{3,}/g, '\n\n')

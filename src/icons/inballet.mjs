@@ -192,6 +192,14 @@ export const icons = {
     outline: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/>',
     accent: '<g opacity=".32"><circle cx="12" cy="12" r="9"/></g>',
   },
+  'clock-check': {
+    outline: '<path d="M12 5.5V10l3 2M21 10a9 9 0 1 0-10 11"/><circle cx="18" cy="18" r="4.5"/><path d="m15.9 18 1.5 1.5 2.8-3"/>',
+    accent: '<g opacity=".32"><path d="M20.9 10A9 9 0 1 0 11 21V18a7 7 0 0 1 7-7h2.9Z"/></g><circle cx="18" cy="18" r="4.5" opacity=".55"/>',
+  },
+  'clock-xmark': {
+    outline: '<path d="M12 5.5V10l3 2M21 10a9 9 0 1 0-10 11"/><circle cx="18" cy="18" r="4.5"/><path d="m16.4 16.4 3.2 3.2m0-3.2-3.2 3.2"/>',
+    accent: '<g opacity=".32"><path d="M20.9 10A9 9 0 1 0 11 21V18a7 7 0 0 1 7-7h2.9Z"/></g><circle cx="18" cy="18" r="4.5" opacity=".55"/>',
+  },
   'calendar-days': {
     outline: '<rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5m9-5v5m-13 3h17"/><path d="M7.5 14.5h1m3 0h1m3 0h1m-9 3h1m3 0h1"/>',
     accent: '<g opacity=".32"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/></g>',

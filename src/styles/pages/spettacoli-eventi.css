@@ -993,3 +993,77 @@ html:has(dialog[open]) {
     padding: 0.35rem 0;
   }
 }
+
+#giornoDialog .scelta-corpo {
+  --giorno-lato: 2rem;
+  gap: 1.25rem;
+  padding: var(--giorno-lato);
+  isolation: isolate;
+}
+
+#giornoDialog .giorno-testata {
+  position: relative;
+  isolation: isolate;
+  margin: calc(var(--giorno-lato) * -1) calc(var(--giorno-lato) * -1) 0;
+  padding: 3.5rem var(--giorno-lato) calc(var(--onda-h) + 1.25rem);
+}
+
+#giornoDialog .giorno-testata::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-soft);
+  transform: scaleY(-1);
+  -webkit-mask:
+    var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
+    linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
+  mask:
+    var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
+    linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
+}
+
+#giornoDialog .scelta-intro {
+  margin-bottom: 0;
+}
+
+#giornoDialog .scelta-opzioni {
+  position: relative;
+  isolation: isolate;
+}
+
+#giornoDialog .scelta-opzioni::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--giorno-lato) * -1) calc(var(--giorno-lato) * -1);
+  background: url('../../assets/images/decorazioni/evento-chiffon.png') center bottom / 120% auto no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+#giornoDialog .dialogo-barra .btn-icon--chiudi {
+  width: 36px;
+  height: 36px;
+  margin: 0.85rem 0.85rem 0 0;
+  border-color: var(--linea);
+  background: var(--superficie);
+  box-shadow: 0 2px 10px rgb(var(--nero-rgb) / 0.1);
+  color: var(--testo-forte);
+}
+
+#giornoDialog .dialogo-barra .btn-icon--chiudi > i {
+  font-size: var(--icona-stato);
+}
+
+#giornoDialog .dialogo-barra .btn-icon--chiudi:hover {
+  border-color: var(--primary-blue);
+  background: var(--primary-blue);
+  color: var(--dark-navy);
+}
+
+@media (max-width: 600px) {
+  #giornoDialog .scelta-corpo {
+    --giorno-lato: 1.5rem;
+  }
+}

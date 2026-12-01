@@ -215,13 +215,8 @@ orari-segreteria {
 }
 
 .orari-indicatore {
-  display: inline-block;
   flex-shrink: 0;
-  width: var(--icona-stato);
-  height: var(--icona-stato);
-  border: var(--linea-sp) solid currentColor;
-  border-radius: var(--radius-full);
-  background: none;
+  font-size: var(--icona-in-testo);
 }
 
 .orari-status.aperto .orari-indicatore,

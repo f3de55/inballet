@@ -23,8 +23,12 @@ const hrefValido = (href: string) => /^\/_astro\/[^/\\?#]+$/.test(href) && !href
 function chiaveDi(p: URLSearchParams): string | null {
   const lato = (k: string) => !p.has(k) || (/^[1-9]\d{0,3}$/.test(p.get(k)!) && Number(p.get(k)) <= LATO_MASSIMO);
   const valida =
-    [...p.keys()].every((k) => PARAMETRI.includes(k)) && lato('w') && lato('h') && FORMATI.includes(p.get('f') ?? '') && (p.get('fit') ?? 'cover') === 'cover';
-  return valida ? PARAMETRI.map((k) => `${k}=${p.get(k) ?? ''}`).join('&') : null;
+    [...p.keys()].every((k) => PARAMETRI.includes(k) && p.getAll(k).length === 1) &&
+    lato('w') &&
+    lato('h') &&
+    FORMATI.includes(p.get('f') ?? '') &&
+    (p.get('fit') ?? 'cover') === 'cover';
+  return valida ? new URLSearchParams(PARAMETRI.map((k) => [k, p.get(k) ?? ''])).toString() : null;
 }
 
 function nuovaAmmessa(): boolean {
@@ -71,6 +75,11 @@ export async function immagineOttimizzata(request: Request, url: URL, genera: ()
     let lavoro = inCorso.get(chiave);
     if (!lavoro) {
       if (!nuovaAmmessa()) return originale();
+      if (request.method === 'HEAD') {
+        return genera()
+          .then((res) => new Response(null, { status: res.status, headers: res.headers }))
+          .catch(() => nonTrovato());
+      }
       lavoro = crea(chiave, genera)
         .catch(() => null)
         .finally(() => inCorso.delete(chiave));
@@ -82,5 +91,7 @@ export async function immagineOttimizzata(request: Request, url: URL, genera: ()
 
   const intestazioni = { 'Content-Type': voce.tipo, 'Cache-Control': 'public, max-age=31536000, immutable', ETag: voce.etag };
   if (request.headers.get('if-none-match') === voce.etag) return new Response(null, { status: 304, headers: intestazioni });
-  return new Response(voce.corpo, { headers: intestazioni });
+  return new Response(request.method === 'HEAD' ? null : voce.corpo, {
+    headers: { ...intestazioni, 'Content-Length': String(voce.corpo.byteLength) },
+  });
 }

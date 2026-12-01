@@ -8,6 +8,7 @@ import {
   attivaContatori,
   dopoModifica,
   elencoOrdinabile,
+  gestisciElenco,
   MAX_SIZE,
   mostraModal,
   nascondiModal,
@@ -58,8 +59,6 @@ let modificato = false;
 let inCorso = false;
 
 form.addEventListener('input', () => (modificato = true));
-campi.titolo.addEventListener('input', () => aggiornaContatore(campi.titolo));
-campi.nota.addEventListener('input', () => aggiornaContatore(campi.nota));
 campi.categoria.addEventListener('change', () => {
   if (campi.categoria.value === 'statuto' && !campi.titolo.value.trim()) {
     campi.titolo.value = "Statuto dell'associazione";
@@ -184,21 +183,4 @@ async function elimina(riga: HTMLElement) {
   dopoModifica('/documenti');
 }
 
-document.addEventListener('click', (e) => {
-  const t = e.target as Element;
-  if (t.closest('[data-nuovo-documento]')) return apriModal();
-  if (t.closest('[data-chiudi-documento]')) return void chiudiModal();
-
-  const azione = t.closest<HTMLElement>('[data-azione]');
-  const riga = azione?.closest<HTMLElement>('.doc');
-  if (!azione || !riga) return;
-  const quale = azione.dataset.azione;
-  if (quale === 'elimina') return void elimina(riga);
-  if (quale === 'su' || quale === 'giu') return void sposta(riga, quale);
-  apriModal(JSON.parse(riga.dataset.modifica!));
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
-  void chiudiModal();
-});
+gestisciElenco<Documento>('documento', '.doc', apriModal, chiudiModal, elimina, sposta);

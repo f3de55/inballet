@@ -4,23 +4,8 @@ import { conferma } from './conferma';
 import { $, aggiornaContatore, dopoModifica, MAX_SIZE, mostraModal, nascondiModal, zonaCaricamento } from './comune';
 import { toast } from './toast';
 
-interface Evento {
-  id: string;
-  slug: string;
-  titolo: string;
-  data: string;
-  ora: string;
-  dataFine: string;
-  oraFine: string;
-  stato: 'pubblicato' | 'bozza' | 'annullato' | 'esaurito';
-  tipo: string;
-  luogo: string;
-  descrizione: string;
-  immagine: string;
-  destinatari: string;
-  costo: string;
-  prenotazione: string;
-}
+import type { Evento } from '../../lib/eventi';
+
 interface Immagine {
   nome: string;
   path: string;

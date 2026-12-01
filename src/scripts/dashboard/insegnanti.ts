@@ -8,6 +8,7 @@ import {
   attivaContatori,
   dopoModifica,
   elencoOrdinabile,
+  gestisciElenco,
   MAX_SIZE,
   mostraModal,
   nascondiModal,
@@ -15,14 +16,7 @@ import {
 } from './comune';
 import { toast } from './toast';
 
-interface Insegnante {
-  id: string;
-  nome: string;
-  ruolo: string;
-  bio: string;
-  competenze: string[];
-  foto: string;
-}
+import type { Insegnante } from '../../data/insegnanti';
 
 attivaContatori();
 
@@ -203,21 +197,4 @@ async function elimina(riga: HTMLElement) {
   dopoModifica('/chi-siamo#insegnanti');
 }
 
-document.addEventListener('click', (e) => {
-  const t = e.target as Element;
-  if (t.closest('[data-nuovo-insegnante]')) return apriModal();
-  if (t.closest('[data-chiudi-insegnante]')) return void chiudiModal();
-
-  const azione = t.closest<HTMLElement>('[data-azione]');
-  const riga = azione?.closest<HTMLElement>('.ins');
-  if (!azione || !riga) return;
-  const quale = azione.dataset.azione;
-  if (quale === 'elimina') return void elimina(riga);
-  if (quale === 'su' || quale === 'giu') return void sposta(riga, quale);
-  apriModal(JSON.parse(riga.dataset.modifica!));
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
-  void chiudiModal();
-});
+gestisciElenco<Insegnante>('insegnante', '.ins', apriModal, chiudiModal, elimina, sposta);

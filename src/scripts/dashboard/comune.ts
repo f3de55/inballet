@@ -98,3 +98,29 @@ export function nascondiModal(modal: HTMLElement) {
   modal.classList.remove('open');
   if (!document.querySelector('.modal.open')) document.documentElement.classList.remove('modal-aperta');
 }
+
+export function gestisciElenco<T>(
+  nome: string,
+  selettore: string,
+  apri: (dati?: T) => void,
+  chiudi: () => Promise<void>,
+  elimina: (riga: HTMLElement) => Promise<void>,
+  sposta: (riga: HTMLElement, verso: 'su' | 'giu') => Promise<void>,
+) {
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t.closest(`[data-nuovo-${nome}]`)) return apri();
+    if (t.closest(`[data-chiudi-${nome}]`)) return void chiudi();
+    const azione = t.closest<HTMLElement>('[data-azione]');
+    const riga = azione?.closest<HTMLElement>(selettore);
+    if (!azione || !riga) return;
+    const quale = azione.dataset.azione;
+    if (quale === 'elimina') return void elimina(riga);
+    if (quale === 'su' || quale === 'giu') return void sposta(riga, quale);
+    apri(JSON.parse(riga.dataset.modifica!));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    void chiudi();
+  });
+}

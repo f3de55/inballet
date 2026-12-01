@@ -48,7 +48,7 @@ export async function login(session: AstroSession | undefined, ruolo: Ruolo): Pr
   if (!session) return;
   await session.regenerate();
   session.set('dashboard_logged_in', true);
-  if (ruolo === 'sviluppatore') session.set('sviluppatore', true);
+  session.set('sviluppatore', ruolo === 'sviluppatore');
 }
 
 export function logout(session: AstroSession | undefined): void {

@@ -20,7 +20,8 @@ export function isolaSfondo(pannello: HTMLElement, esclusi: HTMLElement[] = []) 
 export function trattieniFocus(evento: KeyboardEvent, pannello: HTMLElement) {
   if (evento.key !== 'Tab') return;
   const elementi = [...pannello.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]')].filter(
-    (el) => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
+    (el) =>
+      el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
   );
   const primo = elementi[0];
   const ultimo = elementi.at(-1);

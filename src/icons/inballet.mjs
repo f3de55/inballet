@@ -301,6 +301,12 @@ export const icons = {
       '<path d="M2.5 14.5h3l3-2c.5-.4 1.2-.6 1.8-.6h3.2c1.2 0 2 1 2 2v.6l3.6-1.9c1.3-.7 2.7.7 1.8 1.9l-4.7 5.2c-.5.6-1.3.9-2.1.9H2.5Zm3 0v6.1m4-4.6h4a2 2 0 0 0 2-2"/><path d="M13 9.5 9.5 6A2.3 2.3 0 0 1 13 3a2.3 2.3 0 0 1 3.5 3Z"/>',
     accent: '<g opacity=".32"><path d="M13 9.5 9.5 6A2.3 2.3 0 0 1 13 3a2.3 2.3 0 0 1 3.5 3Z"/></g>',
   },
+  'hand-holding-heart-volo': {
+    outline:
+      '<path d="M2.5 14.5h3l3-2c.5-.4 1.2-.6 1.8-.6h3.2c1.2 0 2 1 2 2v.6l3.6-1.9c1.3-.7 2.7.7 1.8 1.9l-4.7 5.2c-.5.6-1.3.9-2.1.9H2.5Zm3 0v6.1m4-4.6h4a2 2 0 0 0 2-2"/>',
+    accent:
+      '<g fill="currentColor" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M13 9.5 9.5 6A2.3 2.3 0 0 1 13 3a2.3 2.3 0 0 1 3.5 3Z"/></g>',
+  },
   'hands-holding': {
     outline: '<path d="M3 10v7l5 4h8l5-4v-7M7 9v6l3 2m7-8v6l-3 2M3 10a2 2 0 0 1 4 0m10 0a2 2 0 0 1 4 0M10 17h4"/><path d="m9 7 3-4 3 4"/>',
     accent: '<g opacity=".32"><path d="m9 7 3-4 3 4-3 4Z"/></g>',

@@ -263,3 +263,104 @@ a .fa-arrow-up-right-from-square {
   font-size: var(--icona-mini);
   vertical-align: middle;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  main .btn-primary .fa-hand-holding-heart-volo::after {
+    background: color-mix(in srgb, currentColor 75%, var(--icona-secondario));
+    transform-origin: 54% 26%;
+    animation: icona-cuore-volo 2.4s var(--curva-morbida) infinite;
+  }
+
+  main .btn-primary .fa-comments {
+    animation: icona-dialogo 3.4s var(--curva-morbida) infinite;
+  }
+
+  :is(.btn-primary, .btn-secondary, .evento-azione):is(:hover, :focus-visible) :is(.fa-calendar-days, .fa-calendar-alt),
+  :is(.btn-primary, .btn-secondary, .evento-azione, .btn-icon):is(:hover, :focus-visible) .fa-share-alt {
+    animation: icona-invito 0.65s var(--curva-morbida);
+  }
+
+  .recapito:is(:hover, :focus-visible) .fa-phone {
+    animation: icona-telefono 0.6s var(--curva-morbida);
+  }
+
+  .recapito:is(:hover, :focus-visible) .fa-envelope,
+  .info-whatsapp:is(:hover, :focus-visible) .fa-whatsapp {
+    animation: icona-dialogo 0.8s var(--curva-morbida);
+  }
+
+  #cb-send:not(:disabled):is(:hover, :focus-visible) .fa-paper-plane {
+    animation: icona-invio 0.55s var(--curva-morbida);
+  }
+}
+
+@keyframes icona-cuore-volo {
+  0%,
+  48%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  22% {
+    transform: translateY(-0.15em) scale(1.12);
+  }
+}
+
+@keyframes icona-dialogo {
+  0%,
+  36%,
+  100% {
+    transform: scale(1);
+  }
+
+  12%,
+  24% {
+    transform: scale(1.09);
+  }
+
+  18% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes icona-invito {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  35% {
+    transform: rotate(-7deg);
+  }
+
+  65% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes icona-telefono {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25%,
+  75% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes icona-invio {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+
+  45% {
+    transform: translate(0.13em, -0.13em);
+  }
+}

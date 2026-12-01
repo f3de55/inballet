@@ -497,12 +497,10 @@ html:has(dialog[open]) {
   z-index: -1;
   background: var(--bg-soft);
   transform: scaleY(-1);
-  -webkit-mask:
-    var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
+  --maschera-onda: var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
     linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
-  mask:
-    var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
-    linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
+  -webkit-mask: var(--maschera-onda);
+  mask: var(--maschera-onda);
 }
 
 .evento-locandina {
@@ -826,12 +824,10 @@ html:has(dialog[open]) {
     inset: 0;
     z-index: -1;
     background: var(--bg-soft);
-    -webkit-mask:
-      var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
+    --maschera-onda: var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
       linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
-    mask:
-      var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
-      linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
+    -webkit-mask: var(--maschera-onda);
+    mask: var(--maschera-onda);
   }
 
   .evento-fondo-locandina::after {
@@ -1108,12 +1104,10 @@ html:has(dialog[open]) {
   z-index: -1;
   background: var(--bg-soft);
   transform: scaleY(-1);
-  -webkit-mask:
-    var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
+  --maschera-onda: var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
     linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
-  mask:
-    var(--onda-svg) 0 0 / var(--onda-w) var(--onda-h) repeat-x,
-    linear-gradient(var(--black) 0 0) 0 calc(var(--onda-h) - 1px) / 100% 100% no-repeat;
+  -webkit-mask: var(--maschera-onda);
+  mask: var(--maschera-onda);
 }
 
 #giornoDialog .scelta-intro {

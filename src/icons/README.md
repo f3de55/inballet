@@ -32,4 +32,4 @@ I comandi restano compatti: chiusura 18 px, menu 28 px, altri comandi 24 px; l�
 
 ## Marchio Facebook
 
-Il simbolo `facebook` usa il disegno riconoscibile `facebook-f` di Font Awesome Free 7.3.1, © 2026 Fonticons, Inc., [licenza CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Sorgente originale](https://github.com/FortAwesome/Font-Awesome/blob/7.x/svgs/brands/facebook-f.svg). Il tracciato principale è invariato; sono adattati scala e posizione nella griglia 24 × 24 e viene aggiunto un leggero accento di sfondo duotone. Il marchio resta del rispettivo titolare. Non viene caricato il font né la libreria Font Awesome.
+Il simbolo `facebook` è disegnato come `instagram`: stesso quadrato arrotondato e stesso tratto, con una «f» al tratto la cui asta scende fino al bordo inferiore e un alone azzurro sotto la barra orizzontale come accento, come il punto di Instagram. Il marchio resta del rispettivo titolare.

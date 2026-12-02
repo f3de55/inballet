@@ -462,10 +462,8 @@ export const icons = {
     accent: '<circle cx="17.25" cy="6.75" r="1.25" opacity=".65"/>',
   },
   facebook: {
-    outline:
-      '<g transform="translate(7 4) scale(.03125)"><path fill="currentColor" stroke="none" d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></g>',
-    accent:
-      '<g opacity=".55" transform="translate(1 1)"><g transform="translate(7 4) scale(.03125)"><path fill="currentColor" stroke="none" d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></g></g>',
+    outline: '<rect x="3" y="3" width="18" height="18" rx="5.25"/><path d="M16.25 7.75h-1.5a2.75 2.75 0 0 0-2.75 2.75V21M9.25 12.75h6"/>',
+    accent: '<g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".65"><path d="M9.25 12.75h6"/></g>',
   },
   whatsapp: {
     outline:

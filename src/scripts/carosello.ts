@@ -15,6 +15,7 @@ window.addEventListener('pointerout', (event) => {
 });
 
 const modaleAperta = () => !!document.querySelector('dialog[open]');
+const tastiera = (el: Element) => !!el.querySelector(':focus-visible');
 
 document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
   const track = fila.querySelector<HTMLElement>('.carosello-track');
@@ -101,13 +102,14 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
     const p = posizione();
     anim.cancel();
     anim = null;
+    velocita = 0;
     fila.scrollLeft = p;
   };
 
   const riparti = () => {
     clearTimeout(ripresa);
     ripresa = window.setTimeout(function ripresaTimer() {
-      if (trascinando || modaleAperta() || fila.contains(document.activeElement)) return;
+      if (trascinando || modaleAperta() || tastiera(fila)) return;
       if (performance.now() - ultimoScroll < 250) {
         ripresa = window.setTimeout(ripresaTimer, 300);
         return;
@@ -136,7 +138,7 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
       spostato = false;
       fila.classList.remove('trascinando');
       sopra = puntatoreMouse !== null && fila.contains(document.elementFromPoint(puntatoreMouse.x, puntatoreMouse.y));
-      if (fermo && !fila.contains(document.activeElement)) {
+      if (fermo && !tastiera(fila)) {
         clearTimeout(ripresa);
         fermo = false;
         parti(fila.scrollLeft);
@@ -146,7 +148,7 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
     true,
   );
 
-  fila.addEventListener('focusin', ferma);
+  fila.addEventListener('focusin', () => tastiera(fila) && ferma());
   fila.addEventListener('focusout', (e) => {
     if (!fila.contains(e.relatedTarget as Node | null)) riparti();
   });
@@ -181,7 +183,6 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
   fila.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     sopra = true;
-    velocita = 0;
     ferma();
     trascinando = true;
     spostato = false;
@@ -221,11 +222,7 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
     true,
   );
 
-  const tocco = () => {
-    velocita = 0;
-    ferma();
-  };
-  fila.addEventListener('touchstart', tocco, { passive: true });
+  fila.addEventListener('touchstart', ferma, { passive: true });
   fila.addEventListener('touchend', riparti, { passive: true });
   fila.addEventListener('touchcancel', riparti, { passive: true });
   fila.addEventListener(

@@ -104,7 +104,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .documento-scarica .fa-download::after {
-    animation: documento-download 2.4s var(--curva-morbida) infinite;
+    animation: documento-download 1.6s var(--curva-morbida) infinite;
   }
 }
 

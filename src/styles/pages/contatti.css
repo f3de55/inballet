@@ -24,8 +24,8 @@
 }
 
 .info {
-  font-size: var(--body-size);
-  line-height: var(--body-lh);
+  font-size: var(--dato-size);
+  line-height: var(--dato-lh);
   margin-top: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -161,10 +161,6 @@
 
 .info-valore {
   margin: 0;
-  font-size: inherit;
-  line-height: var(--body-lh);
-  font-weight: var(--font-semibold);
-  color: var(--testo-forte);
   overflow-wrap: anywhere;
 }
 
@@ -220,8 +216,6 @@ orari-segreteria {
   width: 100%;
   margin: 0 auto;
   padding: 0;
-  font-size: var(--body-size);
-  line-height: var(--body-lh);
 }
 
 .orario-item {

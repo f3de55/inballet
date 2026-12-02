@@ -87,6 +87,8 @@
   --body-size: var(--text-base);
   --body-weight: var(--font-normal);
   --body-lh: 1.7;
+  --dato-size: var(--text-xl);
+  --dato-lh: 1.5;
   --body-color: var(--text-body);
   --small-size: var(--text-sm);
   --small-lh: 1.5;
@@ -149,6 +151,7 @@
   --shadow-sm: 0 2px 8px rgb(var(--nero-rgb) / 0.05);
   --shadow-blue: 0 4px 15px rgb(var(--blu-rgb) / 0.3);
   --shadow-card: 0 4px 20px rgb(var(--nero-rgb) / 0.05);
+  --shadow-logo: 0 2px 14px rgb(var(--blu-rgb) / 0.3);
 
   --section-y: clamp(3.75rem, 3rem + 3.3333vw, 6rem);
   --spazio-intestazione: 3.5rem;
@@ -195,6 +198,7 @@
   --shadow-sm: 0 2px 8px rgb(var(--nero-rgb) / 0.4);
   --shadow-card: 0 4px 20px rgb(var(--nero-rgb) / 0.35);
   --shadow-blue: 0 4px 15px rgb(var(--blu-rgb) / 0.16);
+  --shadow-logo: 0 2px 14px rgb(var(--blu-rgb) / 0.14);
   --banner-sfondo: linear-gradient(135deg, #1f4a66 0%, #142c3d 100%);
   --cornice-foto: #e4e9ed;
   --decoro-onde: url('../../assets/images/decorazioni/onde-destra-scuro.webp');

@@ -263,11 +263,15 @@ a .fa-arrow-up-right-from-square {
   main .btn-primary .fa-hand-holding-heart-volo::after {
     background: color-mix(in srgb, currentColor 75%, var(--icona-secondario));
     transform-origin: 54% 26%;
-    animation: icona-cuore-volo 2.4s var(--curva-morbida) infinite;
+    animation: icona-cuore-volo 1.6s var(--curva-morbida) infinite;
   }
 
   main .btn-primary .fa-comments {
-    animation: icona-dialogo 3.4s var(--curva-morbida) infinite;
+    animation: icona-dialogo 1.8s var(--curva-morbida) infinite;
+  }
+
+  .link-cta .fa-arrow-right {
+    animation: freccia-avanti 1.6s var(--curva) infinite;
   }
 
   :is(.btn-primary, .btn-secondary, .evento-azione):is(:hover, :focus-visible) :is(.fa-calendar-days, .fa-calendar-alt),
@@ -286,6 +290,29 @@ a .fa-arrow-up-right-from-square {
 
   #cb-send:not(:disabled):is(:hover, :focus-visible) .fa-paper-plane {
     animation: icona-invio 0.55s var(--curva-morbida);
+  }
+}
+
+@keyframes freccia-avanti {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  32% {
+    transform: translateX(0.4em);
+    opacity: 0;
+  }
+
+  33% {
+    transform: translateX(-0.4em);
+    opacity: 0;
+  }
+
+  62% {
+    transform: translateX(0);
+    opacity: 1;
   }
 }
 

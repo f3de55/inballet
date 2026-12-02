@@ -647,13 +647,49 @@ recensioni-google {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star {
+    animation: recensione-stella-brilla 2.2s var(--curva-morbida) var(--stella-ritardo, 0s) infinite;
+  }
+
   :is(.sintesi-stelle, .recensione-stelle) .fas.fa-star::after {
-    --stella-luce: color-mix(in srgb, var(--stelle) 25%, var(--white));
+    --stella-luce: color-mix(in srgb, var(--stelle) 15%, var(--white));
     background: linear-gradient(115deg, var(--stelle) 30%, var(--stella-luce) 50%, var(--stelle) 70%);
     background-size: 300% 100%;
     background-position: 100% center;
     background-repeat: no-repeat;
-    animation: recensione-stella-riflesso 1.6s linear infinite;
+    animation: recensione-stella-riflesso 2.2s linear var(--stella-ritardo, 0s) infinite;
+  }
+
+  :is(.sintesi-stelle, .recensione-stelle) .fa-star:nth-child(2) {
+    --stella-ritardo: 0.12s;
+  }
+
+  :is(.sintesi-stelle, .recensione-stelle) .fa-star:nth-child(3) {
+    --stella-ritardo: 0.24s;
+  }
+
+  :is(.sintesi-stelle, .recensione-stelle) .fa-star:nth-child(4) {
+    --stella-ritardo: 0.36s;
+  }
+
+  :is(.sintesi-stelle, .recensione-stelle) .fa-star:nth-child(5) {
+    --stella-ritardo: 0.48s;
+  }
+}
+
+@keyframes recensione-stella-brilla {
+  0%,
+  44%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+
+  14% {
+    transform: scale(1.25) rotate(-10deg);
+  }
+
+  28% {
+    transform: scale(0.96) rotate(4deg);
   }
 }
 
@@ -662,7 +698,7 @@ recensioni-google {
     background-position: 100% center;
   }
 
-  75%,
+  40%,
   100% {
     background-position: 0% center;
   }

@@ -21,9 +21,10 @@
   display: flex;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--linea);
+  border: 1px solid rgb(var(--blu-rgb) / 0.3);
   border-radius: var(--radius-card);
   background: var(--superficie);
+  box-shadow: var(--shadow-logo);
 }
 
 .sostenitori-loghi a {

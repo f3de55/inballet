@@ -132,10 +132,10 @@ function setup({ reducedMotion = false } = {}) {
     frames = [];
     pending.forEach((callback) => callback(now));
   };
-  const frames_ = (n, elapsed = 16) => {
+  const avanza = (n, elapsed = 16) => {
     for (let i = 0; i < n; i++) frame(elapsed);
   };
-  return { rows, window, document, Dialog, frame, frames: frames_ };
+  return { rows, window, document, Dialog, frame, frames: avanza };
 }
 
 const mouse = { pointerType: 'mouse', button: 0, clientX: 200, clientY: 150 };

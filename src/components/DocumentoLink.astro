@@ -1,0 +1,26 @@
+---
+interface Props {
+    href: string;
+    titolo: string;
+    nota?: string;
+    peso?: string;
+    azione: string;
+    icona: string;
+    download?: boolean;
+    class?: string;
+}
+
+const { href, titolo, nota, peso, azione, icona, download = false, class: classe } = Astro.props;
+const nuovaScheda = !download && !href.startsWith('mailto:');
+---
+
+<a class:list={['documento', classe]} href={href} download={download || undefined} target={nuovaScheda ? '_blank' : undefined} rel={nuovaScheda ? 'noopener' : undefined}>
+    <i class="fas fa-file-pdf-sheet documento-icona" aria-hidden="true"><span class="documento-icona-sigla">PDF</span></i>
+    <div class="documento-testo">
+        <h3 class="documento-nome">{titolo}</h3>
+        {peso && <small class="documento-peso testo-piccolo">{peso}</small>}
+        {nota && <p class="documento-nota">{nota}</p>}
+    </div>
+    <span class="documento-scarica"><i class={`fas ${icona}`} aria-hidden="true"></i>{azione}</span>
+    {nuovaScheda && <span class="sr-only"> (si apre in una nuova scheda)</span>}
+</a>

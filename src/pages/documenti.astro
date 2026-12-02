@@ -5,6 +5,7 @@ import { leggiDocumenti } from '../lib/documenti';
 import { scuola } from '../data/scuola';
 import { testoSemplice } from '../lib/text';
 import HeroPagina from '../components/HeroPagina.astro';
+import DocumentoLink from '../components/DocumentoLink.astro';
 import '../styles/pages/documenti.css';
 
 export const prerender = false;
@@ -39,19 +40,7 @@ const description = base.length + luogo.length <= 160 ? base + luogo : base;
             <ul class="documenti-lista">
                 {moduli.map((d) => (
                     <li>
-                        <a class="documento" href={d.file} target="_blank" rel="noopener">
-                            <i class="fas fa-file-pdf-sheet documento-icona" aria-hidden="true"><span class="documento-icona-sigla">PDF</span></i>
-                            <div class="documento-testo">
-                                <h3 class="documento-nome">{d.titolo}</h3>
-                                {d.nota && <p class="documento-nota">{d.nota}</p>}
-                            </div>
-                            <div class="documento-azione">
-                                <small class="documento-peso testo-piccolo">{d.peso}</small>
-                                <span class="link-cta documento-scarica">
-                                    Scarica <i class="fas fa-download" aria-hidden="true"></i>
-                                </span>
-                            </div>
-                        <span class="sr-only"> (si apre in una nuova scheda)</span></a>
+                        <DocumentoLink href={d.file} titolo={d.titolo} nota={d.nota} peso={d.peso} azione="Scarica" icona="fa-download" />
                     </li>
                 ))}
             </ul>
@@ -67,28 +56,16 @@ const description = base.length + luogo.length <= 160 ? base + luogo : base;
                 <p>Il documento che definisce finalità, organizzazione e regole di partecipazione dell'<strong>{scuola.ragioneSociale}</strong>.</p>
             </header>
             {statuto ? (
-                <a class="documento statuto-documento" href={statuto.file} download>
-                    <i class="fas fa-file-pdf-sheet documento-icona" aria-hidden="true"><span class="documento-icona-sigla">PDF</span></i>
-                    <div class="documento-testo">
-                        <h3 class="documento-nome">{statuto.titolo}</h3>
-                        {statuto.nota && <p class="documento-nota">{statuto.nota}</p>}
-                    </div>
-                    <div class="documento-azione">
-                        <small class="documento-peso testo-piccolo">{statuto.peso}</small>
-                        <span class="link-cta documento-scarica">Scarica PDF <i class="fas fa-download" aria-hidden="true"></i></span>
-                    </div>
-                </a>
+                <DocumentoLink class="statuto-documento" href={statuto.file} titolo={statuto.titolo} nota={statuto.nota} peso={statuto.peso} azione="Scarica" icona="fa-download" download />
             ) : (
-                <a class="documento statuto-documento" href={`mailto:${scuola.email}?subject=${encodeURIComponent('Richiesta statuto I.N. Ballet')}`}>
-                    <i class="fas fa-file-pdf-sheet documento-icona" aria-hidden="true"><span class="documento-icona-sigla">PDF</span></i>
-                    <div class="documento-testo">
-                        <h3 class="documento-nome">Statuto dell'associazione</h3>
-                        <p class="documento-nota">Per consultare lo statuto, contatta la segreteria.</p>
-                    </div>
-                    <div class="documento-azione">
-                        <span class="link-cta documento-scarica">Richiedi lo statuto <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </div>
-                </a>
+                <DocumentoLink
+                    class="statuto-documento"
+                    href={`mailto:${scuola.email}?subject=${encodeURIComponent('Richiesta statuto I.N. Ballet')}`}
+                    titolo="Statuto dell'associazione"
+                    nota="Per consultare lo statuto, contatta la segreteria."
+                    azione="Richiedi lo statuto"
+                    icona="fa-envelope"
+                />
             )}
         </div>
     </section>

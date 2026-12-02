@@ -1,6 +1,8 @@
 const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)');
-const SOGLIA_TRASCINAMENTO = 6;
 const mobile = window.matchMedia('(max-width: 768px)');
+const SOGLIA_TRASCINAMENTO = 6;
+const RAMPA = 500;
+const RIPRESA = 2000;
 
 let puntatoreMouse: { x: number; y: number } | null = null;
 const aggiornaPuntatore = (event: PointerEvent) => {
@@ -12,11 +14,11 @@ window.addEventListener('pointerout', (event) => {
   if (event.pointerType === 'mouse' && !event.relatedTarget) puntatoreMouse = null;
 });
 
+const modaleAperta = () => !!document.querySelector('dialog[open]');
+
 document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
   const track = fila.querySelector<HTMLElement>('.carosello-track');
   if (!track) return;
-  const secondi = () => Number((mobile.matches && fila.dataset.giroMobile) || fila.dataset.giro) || 60;
-  const giro = () => track.scrollWidth / 2;
 
   const foto = [...track.querySelectorAll<HTMLImageElement>('img')];
   const ricarica = (img: HTMLImageElement) => {
@@ -34,104 +36,120 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
 
   if (ridotto.matches) return;
 
-  let pos = 0;
-  let ultimo = 0;
-  let fermo = false;
-  let sopra = false;
-  let ricalcolaHover = false;
-  let visibile = false;
-  let ripresa = 0;
-  let ultimoScroll = 0;
-  let trascinando = false;
-  let spostato = false;
-  let attivo = false;
-
+  const secondi = () => Number((mobile.matches && fila.dataset.giroMobile) || fila.dataset.giro) || 60;
+  const giro = () => track.scrollWidth / 2;
   const mod = (x: number) => {
     const g = giro();
     return g ? ((x % g) + g) % g : 0;
   };
-  const mostra = () => {
-    fila.scrollLeft = pos;
-    track.style.transform = `translate3d(${fila.scrollLeft - pos}px, 0, 0)`;
+
+  let anim: Animation | null = null;
+  let velocita = 1;
+  let rampa = 0;
+  let tRampa = 0;
+  let sopra = false;
+  let visibile = false;
+  let fermo = false;
+  let ripresa = 0;
+  let ultimoScroll = 0;
+  let trascinando = false;
+  let spostato = false;
+
+  const obiettivo = () => (sopra || modaleAperta() ? 0 : 1);
+  const posizione = () => (anim ? mod((Number(anim.currentTime) / (secondi() * 1000)) * giro()) : mod(fila.scrollLeft));
+
+  const passo = (t: number) => {
+    rampa = 0;
+    if (!anim) return;
+    const meta = obiettivo();
+    const dt = tRampa ? t - tRampa : 16;
+    tRampa = t;
+    velocita = meta > velocita ? Math.min(meta, velocita + dt / RAMPA) : Math.max(meta, velocita - dt / RAMPA);
+    anim.updatePlaybackRate(velocita);
+    if (velocita !== meta) rampa = requestAnimationFrame(passo);
+  };
+
+  const regola = () => {
+    if (!anim) return;
+    if (!visibile || document.hidden) {
+      if (anim.playState !== 'paused') anim.pause();
+      return;
+    }
+    if (anim.playState === 'paused') anim.play();
+    if (!rampa && velocita !== obiettivo()) {
+      tRampa = 0;
+      rampa = requestAnimationFrame(passo);
+    }
+  };
+
+  const parti = (da: number) => {
+    const g = giro();
+    if (!g) return;
+    const durata = secondi() * 1000;
+    anim?.cancel();
+    fila.scrollLeft = 0;
+    anim = track.animate([{ transform: 'translate3d(0, 0, 0)' }, { transform: `translate3d(${-g}px, 0, 0)` }], { duration: durata, iterations: Infinity });
+    anim.currentTime = (mod(da) / g) * durata;
+    anim.playbackRate = velocita;
+    regola();
   };
 
   const ferma = () => {
     fermo = true;
     clearTimeout(ripresa);
-    track.style.transform = '';
+    if (!anim) return;
+    const p = posizione();
+    anim.cancel();
+    anim = null;
+    fila.scrollLeft = p;
   };
+
   const riparti = () => {
     clearTimeout(ripresa);
     ripresa = window.setTimeout(function ripresaTimer() {
-      if (trascinando) return;
+      if (trascinando || modaleAperta() || fila.contains(document.activeElement)) return;
       if (performance.now() - ultimoScroll < 250) {
         ripresa = window.setTimeout(ripresaTimer, 300);
         return;
       }
-      pos = mod(fila.scrollLeft);
       fermo = false;
-    }, 2000);
+      parti(fila.scrollLeft);
+    }, RIPRESA);
   };
+
+  parti(giro() / 2);
+  window.addEventListener('load', () => !fermo && parti(posizione()), { once: true });
+  window.addEventListener('resize', () => !fermo && parti(posizione()), { passive: true });
+
+  new IntersectionObserver(([e]) => {
+    visibile = e.isIntersecting;
+    regola();
+  }).observe(fila);
+  document.addEventListener('visibilitychange', regola);
+  new MutationObserver(regola).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
 
   document.addEventListener(
     'close',
     (event) => {
-      if (!(event.target instanceof HTMLDialogElement) || document.querySelector('dialog[open]')) return;
-      clearTimeout(ripresa);
+      if (!(event.target instanceof HTMLDialogElement) || modaleAperta()) return;
       trascinando = false;
       spostato = false;
       fila.classList.remove('trascinando');
-      ricalcolaHover = true;
-      pos = mod(fila.scrollLeft);
-      ultimo = performance.now();
-      fermo = false;
+      sopra = puntatoreMouse !== null && fila.contains(document.elementFromPoint(puntatoreMouse.x, puntatoreMouse.y));
+      if (fermo && !fila.contains(document.activeElement)) {
+        clearTimeout(ripresa);
+        fermo = false;
+        parti(fila.scrollLeft);
+      }
+      regola();
     },
     true,
   );
 
-  const inizia = () => {
-    if (fermo) return;
-    pos = mod(giro() / 2);
-    mostra();
-  };
-  inizia();
-  window.addEventListener('load', inizia, { once: true });
-
-  const passo = (t: number) => {
-    if (!visibile || document.hidden) {
-      attivo = false;
-      ultimo = 0;
-      return;
-    }
-    const modaleAperta = !!document.querySelector('dialog[open]');
-    if (ricalcolaHover && !modaleAperta) {
-      sopra = puntatoreMouse !== null && fila.contains(document.elementFromPoint(puntatoreMouse.x, puntatoreMouse.y));
-      ricalcolaHover = false;
-    }
-    const movimentoRidotto = ridotto.matches;
-    const focusInterno = fila.contains(document.activeElement);
-    if (movimentoRidotto || focusInterno) {
-      pos = mod(fila.scrollLeft);
-      track.style.transform = '';
-    }
-    if (ultimo && !fermo && !sopra && !modaleAperta && !movimentoRidotto && !focusInterno) {
-      pos = mod(pos + (giro() / secondi()) * ((t - ultimo) / 1000));
-      mostra();
-    }
-    ultimo = t;
-    requestAnimationFrame(passo);
-  };
-  const avvia = () => {
-    if (attivo || !visibile || document.hidden) return;
-    attivo = true;
-    requestAnimationFrame(passo);
-  };
-
-  new IntersectionObserver(([e]) => {
-    visibile = e.isIntersecting;
-    avvia();
-  }).observe(fila);
-  document.addEventListener('visibilitychange', avvia);
+  fila.addEventListener('focusin', ferma);
+  fila.addEventListener('focusout', (e) => {
+    if (!fila.contains(e.relatedTarget as Node | null)) riparti();
+  });
 
   fila.addEventListener(
     'scroll',
@@ -150,16 +168,20 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
     if (e.pointerType !== 'mouse') return;
     aggiornaPuntatore(e);
     sopra = true;
+    regola();
   });
   fila.addEventListener('pointerleave', (e) => {
     if (e.pointerType !== 'mouse') return;
     sopra = false;
+    regola();
   });
+
   let xPrec = 0;
   let totale = 0;
   fila.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     sopra = true;
+    velocita = 0;
     ferma();
     trascinando = true;
     spostato = false;
@@ -199,7 +221,11 @@ document.querySelectorAll<HTMLElement>('.carosello').forEach((fila) => {
     true,
   );
 
-  fila.addEventListener('touchstart', ferma, { passive: true });
+  const tocco = () => {
+    velocita = 0;
+    ferma();
+  };
+  fila.addEventListener('touchstart', tocco, { passive: true });
   fila.addEventListener('touchend', riparti, { passive: true });
   fila.addEventListener('touchcancel', riparti, { passive: true });
   fila.addEventListener(

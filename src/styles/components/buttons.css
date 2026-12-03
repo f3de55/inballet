@@ -254,7 +254,7 @@ a:is(:hover, :focus-visible) .link-cta i {
 }
 
 a .fa-arrow-up-right-from-square {
-  margin-inline-start: 0.1em;
+  margin-inline-start: 0.35em;
   font-size: var(--icona-mini);
   vertical-align: middle;
 }
@@ -271,7 +271,7 @@ a .fa-arrow-up-right-from-square {
   }
 
   .link-cta .fa-arrow-right {
-    animation: freccia-avanti 1.6s var(--curva) infinite;
+    animation: freccia-avanti 1.6s var(--curva-morbida) infinite;
   }
 
   :is(.btn-primary, .btn-secondary, .evento-azione):is(:hover, :focus-visible) :is(.fa-calendar-days, .fa-calendar-alt),
@@ -279,13 +279,9 @@ a .fa-arrow-up-right-from-square {
     animation: icona-invito 0.65s var(--curva-morbida);
   }
 
-  .recapito:is(:hover, :focus-visible) .fa-phone {
-    animation: icona-telefono 0.6s var(--curva-morbida);
-  }
-
-  .recapito:is(:hover, :focus-visible) .fa-envelope,
+  .recapito:is(:hover, :focus-visible) :is(.fa-phone, .fa-envelope),
   .info-whatsapp:is(:hover, :focus-visible) .fa-whatsapp {
-    animation: icona-dialogo 0.8s var(--curva-morbida);
+    animation: icona-telefono 0.6s var(--curva-morbida);
   }
 
   #cb-send:not(:disabled):is(:hover, :focus-visible) .fa-paper-plane {
@@ -295,24 +291,13 @@ a .fa-arrow-up-right-from-square {
 
 @keyframes freccia-avanti {
   0%,
+  70%,
   100% {
     transform: translateX(0);
-    opacity: 1;
   }
 
-  32% {
-    transform: translateX(0.4em);
-    opacity: 0;
-  }
-
-  33% {
-    transform: translateX(-0.4em);
-    opacity: 0;
-  }
-
-  62% {
-    transform: translateX(0);
-    opacity: 1;
+  35% {
+    transform: translateX(0.3em);
   }
 }
 

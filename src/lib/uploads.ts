@@ -49,6 +49,18 @@ export function originaleDemo(nome: string): string | null {
   return m ? `${m[1]}.jpg` : null;
 }
 
+export async function miniatura(immagine: string): Promise<string> {
+  const src = srcImmagine(immagine);
+  const cartella = `/${PUBLIC_PREFIX}`;
+  if (!src.startsWith(cartella)) return src;
+  const nome = src.slice(cartella.length);
+  if (originaleDemo(nome)) return cartella + nomeMini(nome);
+  return stat(filePath(nomeMini(nome))).then(
+    () => cartella + nomeMini(nome),
+    () => src,
+  );
+}
+
 const sharp = async () => (await import('sharp')).default;
 
 async function ottimizza(buf: Uint8Array, mime: string): Promise<Buffer> {

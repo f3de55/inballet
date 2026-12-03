@@ -34,7 +34,7 @@ const sponsors = [
     </div>
 
     <div class="container">
-        <ul class="sostenitori-loghi">
+        <ul class="sostenitori-loghi" data-in-vista="una-volta">
             {sponsors.map((s) => (
                 <li>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Visita il sito di ${s.alt} (si apre in una nuova scheda)`}>
@@ -46,3 +46,7 @@ const sponsors = [
         </ul>
     </div>
 </section>
+
+<script>
+    import '../scripts/in-vista';
+</script>

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { heroPagina } from '../lib/hero-pagine';
 import { datiStrutturati, ETICHETTE_STATO, eventiPubblici, giornoBreve, inCorso, linkGoogleCalendar, maiuscola, MESI, passato, perMese, quando, sedeDi, srcImmagine, testoDescrizione, trovaEvento, type Evento, urlEvento, urlIcs } from '../lib/eventi';
 import { romeDate } from '../lib/time';
+import { miniatura } from '../lib/uploads';
 import HeroPagina from '../components/HeroPagina.astro';
 import Img from '../components/Img.astro';
 import '../styles/components/dialogo.css';
@@ -39,6 +40,7 @@ const domani = romeDate(adesso + 86_400_000);
 const eventi = await eventiPubblici();
 const prossimi = eventi.filter((e) => !passato(e, adesso));
 const passati = eventi.filter((e) => passato(e, adesso)).reverse();
+const miniature = new Map(await Promise.all(eventi.filter((e) => e.immagine).map(async (e) => [e.id, await miniatura(e.immagine)] as const)));
 
 function voce(e: Evento) {
   const [, m, d] = e.data.split('-').map(Number);
@@ -59,6 +61,7 @@ function voce(e: Evento) {
     ora: e.ora ? `${e.ora}${e.oraFine ? `–${e.oraFine}` : ''}` : '',
     fino,
     finito,
+    locandina: miniature.get(e.id) ?? '',
   };
 }
 
@@ -178,8 +181,9 @@ const og = aperto
                                                             {v.e.luogo && <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{v.e.luogo}</p>}
                                                         </div>
                                                     )}
+                                                    <span class="link-cta agenda-cta" aria-hidden="true">Vedi dettagli <i class="fas fa-arrow-right"></i></span>
                                                 </div>
-                                                <span class="link-cta agenda-cta" aria-hidden="true">Vedi dettagli <i class="fas fa-arrow-right"></i></span>
+                                                {v.locandina && <img class="agenda-locandina" src={v.locandina} alt="" width="160" height="200" loading="lazy" decoding="async" />}
                                             </a>
                                         </li>
                                     ))}

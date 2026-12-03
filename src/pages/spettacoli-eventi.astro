@@ -54,8 +54,8 @@ function voce(e: Evento) {
   return {
     e,
     giorno: d,
-    settimana: giornoBreve(e.data),
-    settimanaIntera: maiuscola(new Date(`${e.data}T12:00:00Z`).toLocaleDateString('it-IT', { weekday: 'long', timeZone: 'UTC' })),
+    mese: MESI[m - 1].slice(0, 3),
+    quando: `${new Date(`${e.data}T12:00:00Z`).toLocaleDateString('it-IT', { weekday: 'long', timeZone: 'UTC' })} ${d} ${MESI[m - 1]}`,
     vicino: finito ? '' : vicino,
     stato: e.stato === 'pubblicato' ? '' : ETICHETTE_STATO[e.stato],
     ora: e.ora ? `${e.ora}${e.oraFine ? `–${e.oraFine}` : ''}` : '',
@@ -161,18 +161,21 @@ const og = aperto
                                     {mese.eventi.map(voce).map((v) => (
                                         <li class:list={{ passato: v.finito, annullato: v.e.stato === 'annullato' }}>
                                             <a class="agenda-voce" href={urlEvento(v.e)} data-evento={v.e.slug}>
-                                                <div class="agenda-data">
-                                                    <p class="agenda-giorno">{v.giorno}</p>
-                                                    <p class="agenda-settimana titoletto"><span class="agenda-settimana-breve">{v.settimana}</span><span class="agenda-settimana-intera">{v.settimanaIntera}</span></p>
-                                                </div>
+                                                {v.locandina ? (
+                                                    <img class="agenda-locandina" src={v.locandina} alt="" width="160" height="200" loading="lazy" decoding="async" />
+                                                ) : (
+                                                    <span class="agenda-segnaposto" aria-hidden="true">
+                                                        <span class="agenda-segnaposto-giorno numero-medio">{v.giorno}</span>
+                                                        <span class="titoletto">{v.mese}</span>
+                                                    </span>
+                                                )}
                                                 <div class="agenda-testo">
-                                                    {(v.e.tipo || v.vicino || v.stato) && (
-                                                        <div class="agenda-sopra">
-                                                            {v.vicino && <p class="agenda-vicino">{v.vicino}</p>}
-                                                            {v.stato && <p class="agenda-stato">{v.stato}</p>}
-                                                            {v.e.tipo && <p class="agenda-tipo titoletto">{v.e.tipo}</p>}
-                                                        </div>
-                                                    )}
+                                                    <div class="agenda-sopra">
+                                                        {v.vicino && <p class="agenda-vicino">{v.vicino}</p>}
+                                                        {v.stato && <p class="agenda-stato">{v.stato}</p>}
+                                                        <p class="agenda-quando titoletto">{v.quando}</p>
+                                                        {v.e.tipo && <p class="agenda-tipo titoletto">{v.e.tipo}</p>}
+                                                    </div>
                                                     <h4 class="agenda-titolo">{v.e.titolo}</h4>
                                                     {(v.fino || v.ora || v.e.luogo) && (
                                                         <div class="agenda-meta testo-piccolo">
@@ -183,7 +186,6 @@ const og = aperto
                                                     )}
                                                     <span class="link-cta agenda-cta" aria-hidden="true">Vedi dettagli <i class="fas fa-arrow-right"></i></span>
                                                 </div>
-                                                {v.locandina && <img class="agenda-locandina" src={v.locandina} alt="" width="160" height="200" loading="lazy" decoding="async" />}
                                             </a>
                                         </li>
                                     ))}

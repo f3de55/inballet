@@ -35,6 +35,12 @@ dialog h2 {
   letter-spacing: var(--h3-ls);
 }
 
+dialog h2.evento-dialog-titolo {
+  font-size: var(--h2-dialogo-size);
+  line-height: var(--h2-lh);
+  letter-spacing: var(--h2-ls);
+}
+
 h4,
 .valore,
 .titolo-card {

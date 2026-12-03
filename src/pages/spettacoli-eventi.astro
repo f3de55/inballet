@@ -156,7 +156,7 @@ const og = aperto
                     {[{ gruppi: gruppiProssimi, passati: false }, { gruppi: gruppiPassati, passati: true }].map(({ gruppi, passati: sonoPassati }) => {
                         const elenco = gruppi.map((mese) => (
                             <div class="agenda-gruppo">
-                                <h3 class="agenda-mese titoletto">{mese.titolo}</h3>
+                                <h3 class="agenda-mese">{mese.titolo} <small class="agenda-quanti testo-piccolo">{mese.eventi.length === 1 ? '1 evento' : `${mese.eventi.length} eventi`}</small></h3>
                                 <ul class="agenda">
                                     {mese.eventi.map(voce).map((v) => (
                                         <li class:list={{ passato: v.finito, annullato: v.e.stato === 'annullato' }}>

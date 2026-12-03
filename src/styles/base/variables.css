@@ -78,6 +78,7 @@
   --h2-lh: 1.15;
   --h2-ls: -0.02em;
   --h3-size: var(--text-2xl);
+  --h2-dialogo-size: var(--text-3xl);
   --h3-lh: 1.25;
   --h3-ls: -0.01em;
   --h3-size-scheda: clamp(1.625rem, 1.25rem + 1.67vw, 1.875rem);
@@ -152,6 +153,8 @@
   --shadow-blue: 0 4px 15px rgb(var(--blu-rgb) / 0.3);
   --shadow-card: 0 4px 20px rgb(var(--nero-rgb) / 0.05);
   --shadow-logo: 0 2px 14px rgb(var(--blu-rgb) / 0.3);
+  --shadow-scheda: 0 6px 22px rgb(var(--navy-rgb) / 0.1);
+  --shadow-scheda-su: 0 14px 34px rgb(var(--navy-rgb) / 0.16);
 
   --section-y: clamp(3.75rem, 3rem + 3.3333vw, 6rem);
   --spazio-intestazione: 3.5rem;
@@ -199,6 +202,8 @@
   --shadow-card: 0 4px 20px rgb(var(--nero-rgb) / 0.35);
   --shadow-blue: 0 4px 15px rgb(var(--blu-rgb) / 0.16);
   --shadow-logo: 0 2px 14px rgb(var(--blu-rgb) / 0.14);
+  --shadow-scheda: 0 6px 22px rgb(var(--nero-rgb) / 0.45);
+  --shadow-scheda-su: 0 14px 34px rgb(var(--nero-rgb) / 0.6);
   --banner-sfondo: linear-gradient(135deg, #1f4a66 0%, #142c3d 100%);
   --cornice-foto: #e4e9ed;
   --decoro-onde: url('../../assets/images/decorazioni/onde-destra-scuro.webp');

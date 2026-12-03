@@ -110,23 +110,29 @@
 }
 
 .agenda-gruppo {
-  max-width: 52rem;
+  max-width: 54rem;
   margin-inline: auto;
+  padding: 2rem 1.75rem 1.75rem;
+  border-radius: var(--radius-card);
+  background: var(--bg-soft);
 }
 
 .agenda-gruppo + .agenda-gruppo {
-  margin-top: 3rem;
+  margin-top: 2rem;
 }
 
 .agenda-mese {
-  margin: 0 0 1.25rem;
-  color: var(--accento);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0 1.5rem;
   text-align: center;
 }
 
 .agenda {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -138,13 +144,16 @@
   align-items: center;
   gap: 2rem;
   padding: 1.25rem 1.75rem 1.25rem 1.25rem;
-  border: 1px solid var(--linea);
+  border: 1px solid transparent;
   border-radius: var(--radius-card);
   background: var(--superficie);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-scheda);
   color: inherit;
   text-decoration: none;
-  transition: border-color var(--durata-breve) ease;
+  transition:
+    border-color var(--durata-breve) ease,
+    box-shadow var(--durata) var(--curva),
+    transform var(--durata) var(--curva);
 }
 
 .agenda-locandina,
@@ -266,6 +275,8 @@
 @media (hover: hover) and (pointer: fine) {
   .agenda-voce:hover {
     border-color: var(--accento);
+    box-shadow: var(--shadow-scheda-su);
+    transform: translateY(-2px);
   }
 
   .agenda-voce:hover .agenda-titolo {
@@ -278,7 +289,7 @@
 }
 
 .agenda-passati {
-  max-width: 52rem;
+  max-width: 54rem;
   margin: 3.5rem auto 0;
 }
 
@@ -760,8 +771,8 @@ html:has(dialog[open]) {
   }
 
   .evento-dialog-corpo.con-locandina {
-    grid-template-columns: minmax(0, 1fr) 10rem;
-    column-gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    column-gap: 3.5rem;
   }
 
   .con-locandina .evento-testata {
@@ -769,15 +780,18 @@ html:has(dialog[open]) {
     flex-direction: column;
     justify-content: center;
     grid-area: 1 / 1 / 2 / -1;
-    padding-right: calc(var(--corpo-lato) + 12.5rem);
-    padding-bottom: calc(var(--onda-h) + 2rem);
+    padding: 3.5rem calc(var(--corpo-lato) + 15.5rem) calc(var(--onda-h) + 2.25rem) var(--corpo-lato);
+  }
+
+  .con-locandina .evento-testata > * {
+    max-width: 28rem;
   }
 
   .con-locandina .evento-locandina {
     grid-area: 1 / 2;
     align-self: center;
     width: auto;
-    margin: 1.75rem 0 calc(var(--onda-h) + 2rem);
+    margin: 3.5rem 0 calc(var(--onda-h) + 2.25rem);
   }
 
   .con-locandina .evento-dettagli {
@@ -991,8 +1005,12 @@ html:has(dialog[open]) {
     justify-content: center;
   }
 
+  .agenda-gruppo {
+    padding: 1.5rem 0.75rem 0.75rem;
+  }
+
   .agenda-gruppo + .agenda-gruppo {
-    margin-top: 2.25rem;
+    margin-top: 1.5rem;
   }
 
   .agenda {

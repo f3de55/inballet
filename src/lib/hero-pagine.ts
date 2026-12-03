@@ -28,7 +28,7 @@ export async function heroDa(sorgenti: Sorgenti, fuoco: Fuoco = {}) {
   };
 }
 
-export function heroPagina(pagina: keyof typeof banner) {
+export function heroPagina(pagina: keyof typeof banner, fuoco: Fuoco = { desktop: '100% 50%', tablet: '100% 50%' }) {
   const base = banner[pagina];
-  return heroDa({ desktop: `${base}-desktop.webp`, tablet: `${base}-tablet.webp` }, { desktop: '100% 50%', tablet: '100% 50%' });
+  return heroDa({ desktop: `${base}-desktop.webp`, tablet: `${base}-tablet.webp` }, fuoco);
 }

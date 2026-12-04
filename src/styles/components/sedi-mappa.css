@@ -365,6 +365,16 @@
     margin: 0;
   }
 
+  .sedi-mappa-popup p span {
+    text-decoration: underline;
+    text-decoration-color: var(--accento);
+    text-underline-offset: 0.2em;
+  }
+
+  .sedi-mappa-popup .fa-arrow-up-right-from-square {
+    color: var(--accento);
+  }
+
   .sedi-mappa-popup:hover,
   .sedi-mappa-popup:focus-visible {
     border-color: var(--accento);

@@ -6,6 +6,7 @@
 .ins-dialog-foto-btn {
   position: sticky;
   top: 3rem;
+  order: -1;
   display: block;
   padding: 0;
   border: none;
@@ -227,8 +228,34 @@
     gap: 1.25rem;
   }
 
+  .ins-dialog-testata {
+    padding-bottom: calc(var(--onda-h) + 0.7rem);
+  }
+
+  .ins-dialog-navigazione {
+    order: -2;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: -0.5rem;
+  }
+
+  .ins-dialog-frecce {
+    display: contents;
+  }
+
+  .ins-dialog-contatore {
+    grid-area: 1 / 2;
+  }
+
   .ins-dialog-foto-btn {
+    order: 1;
     width: min(10rem, 60%);
+  }
+
+  .ins-competenze {
+    order: 2;
   }
 
   .ins-competenze-lista {

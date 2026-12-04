@@ -17,17 +17,20 @@ const { insegnanti } = Astro.props.dati;
       <button type="button" class="btn-icon btn-icon--chiudi" data-chiudi aria-label="Chiudi"><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
     <div class:list={['dialogo-corpo', 'ins-dialog-corpo', { 'con-foto': p.foto }]}>
-      {p.foto && (
-        <button type="button" class="ins-dialog-foto-btn" data-zoom-foto={p.foto} aria-label={`Ingrandisci la foto di ${p.nome}`}>
-          <img class="ins-dialog-foto" src={p.foto} alt={p.nome} width="800" height="1000" loading="lazy" decoding="async" />
-          <span class="zoom-icona" aria-hidden="true"><i class="fas fa-expand"></i></span>
-        </button>
-      )}
       <div class="ins-dialog-testo">
         <div class="ins-dialog-testata">
           <h2 class="ins-dialog-nome" id={`insegnante-${p.id}-nome`}>{p.nome}</h2>
           {p.ruolo && <p class="ins-dialog-ruolo titoletto">{p.ruolo}</p>}
         </div>
+        {insegnanti.length > 1 && (
+          <div class="ins-dialog-navigazione">
+            <div class="ins-dialog-frecce">
+              <button type="button" class="btn-icon btn-icon--contorno" data-ins-passo="-1" aria-label="Insegnante precedente"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+              <button type="button" class="btn-icon btn-icon--contorno" data-ins-passo="1" aria-label="Insegnante successivo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <p class="ins-dialog-contatore titoletto" aria-label={`Insegnante ${indice + 1} di ${insegnanti.length}`}>{indice + 1} / {insegnanti.length}</p>
+          </div>
+        )}
         {p.bio && <p class="ins-dialog-bio" set:html={p.bio} />}
         {p.competenze.length > 0 && (
           <div class="ins-competenze">
@@ -38,14 +41,11 @@ const { insegnanti } = Astro.props.dati;
           </div>
         )}
       </div>
-      {insegnanti.length > 1 && (
-        <div class="ins-dialog-navigazione">
-          <div class="ins-dialog-frecce">
-            <button type="button" class="btn-icon btn-icon--contorno" data-ins-passo="-1" aria-label="Insegnante precedente"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon btn-icon--contorno" data-ins-passo="1" aria-label="Insegnante successivo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-          </div>
-          <p class="ins-dialog-contatore titoletto" aria-label={`Insegnante ${indice + 1} di ${insegnanti.length}`}>{indice + 1} / {insegnanti.length}</p>
-        </div>
+      {p.foto && (
+        <button type="button" class="ins-dialog-foto-btn" data-zoom-foto={p.foto} aria-label={`Ingrandisci la foto di ${p.nome}`}>
+          <img class="ins-dialog-foto" src={p.foto} alt={p.nome} width="800" height="1000" loading="lazy" decoding="async" />
+          <span class="zoom-icona" aria-hidden="true"><i class="fas fa-expand"></i></span>
+        </button>
       )}
     </div>
   </dialog>

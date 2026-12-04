@@ -11,6 +11,7 @@ import { leggiInsegnanti } from '../lib/insegnanti';
 import HeroPagina from '../components/HeroPagina.astro';
 import CtaContatto from '../components/CtaContatto.astro';
 import '../styles/pages/chi-siamo.css';
+import '../styles/components/numero-rullo.css';
 
 export const prerender = false;
 
@@ -129,7 +130,10 @@ const numeri = [
                     {numeri.map((n) => (
                         <div class="numero">
                             <dt class="numero-etichetta titoletto">{n.etichetta}</dt>
-                            <dd class="numero-valore numero-grande"><span class="numero-value" data-target={n.valore}>{n.valore}</span></dd>
+                            <dd class="numero-valore numero-grande">
+                                <span class="sr-only">{n.valore}</span>
+                                <span class="numero-value" data-numero-rullo aria-hidden="true">{n.valore}</span>
+                            </dd>
                             <dd class="numero-nota testo-piccolo">{n.nota}</dd>
                         </div>
                     ))}

@@ -423,8 +423,8 @@
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 88%;
-    align-items: stretch;
-    gap: 1.5rem;
+    grid-template-rows: repeat(3, auto);
+    gap: 0 1.5rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -435,6 +435,9 @@
   }
 
   .corsi-indice li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     min-width: 0;
     border-right: 0;
     padding-right: 0;
@@ -442,10 +445,13 @@
   }
 
   .corsi-stile {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 0;
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 0.75rem;
+    align-items: start;
+    justify-content: stretch;
     min-height: 0;
     padding: 1.25rem 1.25rem 1.35rem;
     overflow: hidden;
@@ -487,17 +493,14 @@
   }
 
   .corsi-stile-testo {
+    display: contents;
+    text-shadow: none;
+  }
+
+  .corsi-stile-testo > * {
     position: relative;
     z-index: 1;
-    display: grid;
-    flex: 1;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
-    gap: 0.75rem;
-    min-width: 0;
-    max-width: none;
-    justify-items: start;
-    text-shadow: none;
+    justify-self: start;
   }
 
   .corsi-stile-nome {
@@ -513,8 +516,8 @@
   }
 
   .corsi-indice .corsi-stile .corsi-stile-link {
+    align-self: end;
     margin: 0.25rem 0 0;
-    justify-self: start;
     padding: 0 0 calc(var(--link-segno-h) + 0.15rem);
     border: 0;
     background: none;

@@ -19,8 +19,7 @@
   --scheda-gap-y: 4rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: var(--scheda-gap-y) var(--scheda-gap-x);
+  gap: 0 var(--scheda-gap-x);
   list-style: none;
   padding: 0;
   margin: 0;
@@ -29,6 +28,17 @@
 .corsi-scheda {
   position: relative;
   min-width: 0;
+}
+
+:is(.corsi-scheda, .corsi-scheda-link) {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0.5rem;
+}
+
+.corsi-scheda:nth-child(n + 4) {
+  margin-top: var(--scheda-gap-y);
 }
 
 .corsi-scheda::before,
@@ -64,12 +74,8 @@
 }
 
 .corsi-scheda-link {
-  display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 1rem;
   width: 100%;
-  height: 100%;
   color: inherit;
   text-decoration: none;
 }
@@ -81,6 +87,7 @@
 
 .corsi-scheda-visual {
   overflow: hidden;
+  margin-bottom: 0.5rem;
   aspect-ratio: 3 / 2;
   border-radius: var(--radius-img);
   background: var(--bg-soft);
@@ -95,12 +102,7 @@
 }
 
 .corsi-scheda-corpo {
-  --scheda-label-height: calc(var(--label-size) * var(--label-lh));
-  display: grid;
-  grid-template-rows: var(--scheda-label-height) auto auto;
-  align-content: start;
-  gap: 0.5rem;
-  min-width: 0;
+  display: contents;
 }
 
 .corsi-scheda-corpo h3 {
@@ -109,12 +111,12 @@
 }
 
 .corsi-scheda-eta {
-  align-self: end;
   margin: 0;
 }
 
 .corsi-scheda-fondo {
   display: flex;
+  align-self: start;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -175,6 +177,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .corsi-scheda:nth-child(3) {
+    margin-top: var(--scheda-gap-y);
+  }
+
   .corsi-stile-elenco > .corsi-scheda::before {
     content: none;
   }
@@ -213,19 +219,12 @@
     scroll-snap-align: start;
   }
 
+  .corsi-stile-elenco > .corsi-scheda {
+    margin-top: 0;
+  }
+
   :is(.corsi-scheda, .corsi-scheda-link) {
-    display: grid;
     grid-row: span 5;
-    grid-template-rows: subgrid;
-    row-gap: 0.5rem;
-  }
-
-  .corsi-scheda .corsi-scheda-visual {
-    margin-bottom: 0.5rem;
-  }
-
-  .corsi-scheda .corsi-scheda-corpo {
-    display: contents;
   }
 
   .corsi-scheda .corsi-scheda-fondo {

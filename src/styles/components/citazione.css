@@ -36,8 +36,20 @@
 }
 
 .superficie-citazione--velata::after {
-  background: linear-gradient(138deg, rgb(var(--blu-rgb) / 0.27), rgb(var(--blu-rgb) / 0.13) 65%, rgb(var(--blu-rgb) / 0.19));
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1.5 26C1.5 11 4.5 5.5 12 4.5C34 1.5 75 5 88 2.5C95 1.5 98.5 5 98.5 14V74C98.5 85 95 92 88 94C69 98 33 97 14 98C5 98 1.5 93 1.5 84Z'/%3E%3Cpath fill-opacity='.16' d='M99 77C99 93 95 97 85 98C70 100 43 99.5 23 99C53 98 72 98 85 96C94 95 97.5 91 99 77Z'/%3E%3C/svg%3E");
+  border-radius: var(--forma-velata);
+  background: linear-gradient(150deg, rgb(var(--blu-rgb) / 0.26), rgb(var(--blu-rgb) / 0.1) 60%, rgb(var(--blu-rgb) / 0.17));
+  mask: none;
+}
+
+.superficie-citazione--velata::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1.5px solid rgb(var(--blu-rgb) / 0.5);
+  border-radius: var(--forma-velata);
+  transform: translate(0.5rem, 0.5rem);
+  pointer-events: none;
 }
 
 .intro-editoriale > [class*='-highlight']::before,
@@ -108,7 +120,8 @@
 }
 
 @media (min-width: 601px) {
-  .superficie-citazione--mobile::after {
+  .superficie-citazione--mobile::after,
+  .superficie-citazione--mobile::before {
     content: none;
   }
 }

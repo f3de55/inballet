@@ -995,6 +995,14 @@ html:has(dialog[open]) {
 }
 
 @media (max-width: 600px) {
+  .eventi-header {
+    margin-bottom: 0.9rem;
+  }
+
+  .eventi-section:has(.vista-calendario) .eventi-vuoto {
+    margin-bottom: 1.25rem;
+  }
+
   .vista-switch {
     display: flex;
     width: 100%;
@@ -1006,7 +1014,7 @@ html:has(dialog[open]) {
   }
 
   .agenda-gruppo {
-    padding: 1.5rem 0.75rem 0.75rem;
+    padding: 1rem clamp(0.9rem, 5vw, 1.4rem) 1.25rem;
   }
 
   .agenda-gruppo + .agenda-gruppo {
@@ -1014,29 +1022,33 @@ html:has(dialog[open]) {
   }
 
   .agenda {
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
   .agenda-voce {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    align-items: start;
-    gap: 1rem;
-    padding: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem clamp(0.95rem, 4.5vw, 1.35rem);
   }
 
   .agenda-locandina,
   .agenda-segnaposto {
-    border-width: 3px;
+    display: none;
   }
 
   .agenda-testo {
-    gap: 0.4rem;
+    gap: 0.75rem;
+  }
+
+  .agenda-titolo {
+    font-size: var(--h3-size);
+    line-height: 1.25;
+    text-wrap: pretty;
   }
 
   .agenda-sopra {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.2rem;
+    gap: 0.35rem;
   }
 
   .agenda-quando + .agenda-tipo::before {
@@ -1045,7 +1057,7 @@ html:has(dialog[open]) {
 
   .agenda-meta {
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.45rem;
   }
 
   .agenda-passati {

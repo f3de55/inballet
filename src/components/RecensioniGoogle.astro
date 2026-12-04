@@ -28,7 +28,7 @@ Astro.response.headers.set('Cache-Control', recensioni.length ? 'public, max-age
         </a>
     </div>
 
-    <div class="recensioni-carousel testimonials-carousel">
+    <div class="recensioni-carousel testimonials-carousel superficie-citazione superficie-citazione--mobile">
         <div class="testimonials-track" aria-live="polite">
             {recensioni.length ? recensioni.map((r, i) => (
                 <figure class:list={['testimonials-slide', { active: i === 0 }]} data-completo={r.testo.length > LIMITE ? r.testo : undefined}>

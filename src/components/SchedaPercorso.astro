@@ -11,14 +11,14 @@ interface Props {
   immagine: { src: string; alt?: string; fuoco?: Fuoco };
   iconaDettaglio?: string;
   righe?: string[];
-  linkInFondo?: boolean;
+  azioneInFondo?: string;
 }
 
-const { href, nome, idTitolo, etichetta, dettaglio, immagine, iconaDettaglio, righe, linkInFondo = false } = Astro.props;
+const { href, nome, idTitolo, etichetta, dettaglio, immagine, iconaDettaglio, righe, azioneInFondo } = Astro.props;
 ---
 
-<li class="corsi-scheda">
-  <a href={href} class="corsi-scheda-link" aria-labelledby={linkInFondo ? idTitolo : undefined}>
+<li class:list={['corsi-scheda', { 'corsi-scheda--azione': azioneInFondo }]}>
+  <a href={href} class="corsi-scheda-link" aria-labelledby={azioneInFondo ? idTitolo : undefined}>
     <div class="corsi-scheda-visual">
       <Img class="corsi-scheda-foto" src={immagine.src} alt={immagine.alt ?? ''} fuoco={immagine.fuoco} width={1536} height={1024} loading="lazy" decoding="async" widths={[320, 480, 800]} sizes="(min-width: 1200px) 352px, (min-width: 901px) 33vw, (min-width: 601px) 50vw, 80vw" />
     </div>
@@ -27,9 +27,9 @@ const { href, nome, idTitolo, etichetta, dettaglio, immagine, iconaDettaglio, ri
       <h3 id={idTitolo}>{righe ? righe.map((r, i) => <>{i > 0 && <br />}{r}</>) : nome}</h3>
       <div class="corsi-scheda-fondo">
         <p class="corsi-scheda-frequenza">{iconaDettaglio && <i class={iconaDettaglio} aria-hidden="true"></i>} <span><Fragment set:html={dettaglio} /></span></p>
-        {!linkInFondo && <span class="corsi-scheda-freccia" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>}
+        {!azioneInFondo && <span class="corsi-scheda-freccia" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>}
       </div>
-      {linkInFondo && <span class="link-cta oltre-scheda-cta">Scopri di più</span>}
+      {azioneInFondo && <span class="link-cta corsi-scheda-cta">{azioneInFondo}</span>}
     </div>
   </a>
 </li>

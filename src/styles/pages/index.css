@@ -843,28 +843,19 @@ recensioni-google {
 
 @media (max-width: 600px) {
   .recensioni-carousel {
-    position: relative;
-    border-color: color-mix(in srgb, var(--accento) 16%, var(--linea));
-    border-radius: 2.3rem 1.65rem 2.85rem 1.8rem / 1.8rem 2.4rem 1.65rem 2.4rem;
-    background: linear-gradient(155deg, var(--bg-soft) 24%, color-mix(in srgb, var(--bg-soft) 90%, var(--primary-blue)));
+    padding: 1.65rem 1.4rem 1.4rem;
+    border: 0;
+    background: none;
   }
 
-  .recensioni-carousel:has(.recensione-stelle)::before {
-    content: '';
-    position: absolute;
-    top: 1.55rem;
-    right: 1.3rem;
-    width: calc(2 * var(--ondina-periodo));
-    height: var(--ondina-h);
-    background: var(--accento);
-    opacity: 0.66;
-    mask: var(--ondina-svg) left center / var(--ondina-periodo) var(--ondina-h) repeat-x;
-    pointer-events: none;
+  .recensioni-carousel .recensione-testo {
+    background: none;
+    font-style: italic;
   }
 
   .recensioni-carousel .recensione-testo,
   .recensioni-carousel .recensione-autore {
-    padding-left: 1.1rem;
+    padding-left: 0;
   }
 }
 
@@ -1003,35 +994,6 @@ recensioni-google {
   .oltre-mobile {
     display: block;
     margin-top: var(--spazio-intestazione);
-  }
-
-  .oltre-mobile .corsi-stile-elenco {
-    grid-template-rows: repeat(5, auto);
-  }
-
-  .oltre-mobile :is(.corsi-scheda, .corsi-scheda-link) {
-    display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
-    row-gap: 0.5rem;
-  }
-
-  .oltre-mobile .corsi-scheda-visual {
-    margin-bottom: 0.5rem;
-  }
-
-  .oltre-mobile .corsi-scheda-corpo {
-    display: contents;
-  }
-
-  .oltre-mobile .corsi-scheda-fondo {
-    display: block;
-  }
-
-  .oltre-mobile .oltre-scheda-cta {
-    align-self: end;
-    justify-self: start;
-    color: var(--accento);
   }
 }
 
@@ -1281,38 +1243,5 @@ recensioni-google {
 @media (max-width: 480px) {
   .chi-siamo-header .section-tagline {
     margin-bottom: 0.8rem;
-  }
-}
-
-@media (max-width: 600px) {
-  :is(.corsi-home-comandi, .oltre-mobile .corsi-stile-comandi) [data-corsi-direzione='1']:enabled {
-    border-width: 2px;
-    border-color: var(--accento);
-    background: color-mix(in srgb, var(--superficie) 80%, var(--primary-blue));
-    color: var(--accento);
-  }
-
-  :is(.corsi-home-comandi, .oltre-mobile .corsi-stile-comandi) [data-corsi-direzione='1']:enabled:is(:hover, :focus-visible) {
-    background: var(--primary-blue);
-    color: var(--dark-navy);
-  }
-}
-
-@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-  [data-corsi-suggerimento]:not(:disabled) > i {
-    animation: corsi-avanti-invito 1.15s var(--curva-morbida) 4;
-  }
-}
-
-@keyframes corsi-avanti-invito {
-  0%,
-  20%,
-  70%,
-  100% {
-    translate: 0;
-  }
-
-  45% {
-    translate: 4px;
   }
 }

@@ -2,8 +2,6 @@
 .intro-split-highlight,
 .story-quote,
 .fondatrice-citazione {
-  position: relative;
-  isolation: isolate;
   max-width: 34rem;
   margin: 2.25rem 0 0;
   padding: 2.1rem 1.5rem 1.25rem;
@@ -13,6 +11,16 @@
   text-align: left;
 }
 
+.superficie-citazione,
+.intro-editoriale > [class*='-highlight'],
+.intro-split-highlight,
+.story-quote,
+.fondatrice-citazione {
+  position: relative;
+  isolation: isolate;
+}
+
+.superficie-citazione::after,
 .intro-editoriale > [class*='-highlight']::after,
 .intro-split-highlight::after,
 .story-quote::after,
@@ -91,5 +99,11 @@
   .intro-editoriale > [class*='-highlight']::before {
     left: 1.25rem;
     margin-left: 0;
+  }
+}
+
+@media (min-width: 601px) {
+  .superficie-citazione--mobile::after {
+    content: none;
   }
 }

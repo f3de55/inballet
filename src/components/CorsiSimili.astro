@@ -58,7 +58,7 @@ const altri = (categoria?.corsi ?? [])
 
     <ElencoPercorsi class="container simili-mobile" id="simili-corsi" titolo="simili-titolo" nome={categoria.nome}>
       {altri.map((c) => (
-        <SchedaPercorso href={c.href} nome={c.nome} idTitolo={`simili-${c.href.slice(1)}-nome`} etichetta={c.eta} dettaglio={c.frequenza} immagine={c.immagine} iconaDettaglio="far fa-clock" />
+        <SchedaPercorso href={c.href} nome={c.nome} idTitolo={`simili-${c.href.slice(1)}-nome`} etichetta={c.eta} dettaglio={c.frequenza} immagine={c.immagine} iconaDettaglio="far fa-clock" azioneInFondo="Scopri il corso" />
       ))}
     </ElencoPercorsi>
   </section>

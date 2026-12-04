@@ -209,6 +209,35 @@
     scroll-snap-align: start;
   }
 
+  .corsi-stile-elenco:has(> .corsi-scheda--azione) {
+    grid-template-rows: repeat(5, auto);
+  }
+
+  :is(.corsi-scheda--azione, .corsi-scheda--azione .corsi-scheda-link) {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0.5rem;
+  }
+
+  .corsi-scheda--azione .corsi-scheda-visual {
+    margin-bottom: 0.5rem;
+  }
+
+  .corsi-scheda--azione .corsi-scheda-corpo {
+    display: contents;
+  }
+
+  .corsi-scheda--azione .corsi-scheda-fondo {
+    display: block;
+  }
+
+  .corsi-scheda--azione .corsi-scheda-cta {
+    align-self: end;
+    justify-self: start;
+    color: var(--accento);
+  }
+
   .corsi-stile-elenco > .corsi-scheda::before {
     content: '';
   }
@@ -222,4 +251,37 @@
 .corsi-stile-elenco:focus-visible {
   outline: 2px solid var(--accento);
   outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  :is(.corsi-home-comandi, .oltre-mobile .corsi-stile-comandi, .simili-mobile .corsi-stile-comandi) [data-corsi-direzione='1']:enabled {
+    border-width: 2px;
+    border-color: var(--accento);
+    background: color-mix(in srgb, var(--superficie) 80%, var(--primary-blue));
+    color: var(--accento);
+  }
+
+  :is(.corsi-home-comandi, .oltre-mobile .corsi-stile-comandi, .simili-mobile .corsi-stile-comandi)
+    [data-corsi-direzione='1']:enabled:is(:hover, :focus-visible) {
+    background: var(--primary-blue);
+    color: var(--dark-navy);
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  [data-corsi-suggerimento] [data-corsi-direzione='1']:enabled > i {
+    animation: corsi-avanti-invito 1.15s var(--curva-morbida) 4;
+  }
+}
+
+@keyframes corsi-avanti-invito {
+  0%,
+  70%,
+  100% {
+    translate: 0;
+  }
+
+  35% {
+    translate: 4px;
+  }
 }

@@ -350,9 +350,10 @@
   }
 
   .footer-main {
+    --footer-spazio-nav: 0.75rem;
     grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding: 0 1.5rem 0.75rem;
+    gap: var(--footer-spazio-nav);
+    padding: 0 1.5rem var(--footer-spazio-nav);
   }
 
   .footer-brand {

@@ -19,6 +19,7 @@ const { insegnanti } = Astro.props.dati;
     <div class:list={['dialogo-corpo', 'ins-dialog-corpo', { 'con-foto': p.foto }]}>
       <div class="ins-dialog-testo">
         <div class="ins-dialog-intestazione">
+          {p.foto && <img class="ins-dialog-sfondo" src={p.foto} alt="" width="800" height="1000" loading="lazy" decoding="async" />}
           <div class="ins-dialog-testata">
             <h2 class="ins-dialog-nome" id={`insegnante-${p.id}-nome`}>{p.nome}</h2>
             {p.ruolo && <p class="ins-dialog-ruolo titoletto">{p.ruolo}</p>}

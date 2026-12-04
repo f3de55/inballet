@@ -84,7 +84,8 @@
   margin: 0 0 2rem;
 }
 
-.ins-dialog-navigazione {
+.ins-dialog-navigazione,
+.ins-dialog-sfondo {
   display: none;
 }
 
@@ -126,19 +127,14 @@
   }
 
   .ins-dialog-intestazione {
-    display: contents;
-  }
-
-  :is(.ins-dialog-intestazione, .ins-dialog-testata) {
     position: relative;
     isolation: isolate;
-    order: -3;
     margin: calc(var(--ins-lato) * -1) calc(var(--ins-lato) * -1) 0;
     padding: 3.5rem var(--ins-lato) calc(var(--onda-h) + 1.25rem);
     text-align: center;
   }
 
-  :is(.ins-dialog-intestazione, .ins-dialog-testata)::before {
+  .ins-dialog-intestazione::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -151,19 +147,41 @@
     mask: var(--maschera-onda);
   }
 
-  :is(.ins-dialog-intestazione, .ins-dialog-testata)::after {
+  .ins-dialog-intestazione::after {
     content: '';
     position: absolute;
     inset: 0 0 var(--onda-h);
     z-index: -1;
     background: url('../../assets/images/decorazioni/evento-chiffon.png') right center / min(24rem, 85%) auto no-repeat;
-    opacity: 0.3;
+    opacity: 0.18;
     pointer-events: none;
   }
 
-  .ins-dialog-intestazione::before,
-  .ins-dialog-intestazione::after {
+  .con-foto .ins-dialog-intestazione::after {
     content: none;
+  }
+
+  .ins-dialog-sfondo {
+    display: block;
+    position: absolute;
+    top: 3rem;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: min(100%, 30rem);
+    height: calc(100% - 3rem);
+    object-fit: cover;
+    object-position: center 25%;
+    opacity: 0.38;
+    transform: translateX(-50%);
+    -webkit-mask: linear-gradient(transparent, var(--black) 18% 80%, transparent), linear-gradient(90deg, transparent, var(--black) 22% 78%, transparent);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(transparent, var(--black) 18% 80%, transparent), linear-gradient(90deg, transparent, var(--black) 22% 78%, transparent);
+    mask-composite: intersect;
+  }
+
+  .ins-dialog-foto-fondo {
+    display: none;
   }
 
   .ins-dialog .ins-dialog-nome {
@@ -176,40 +194,21 @@
     overflow-wrap: anywhere;
   }
 
-  .ins-dialog-foto-btn {
-    position: relative;
-    top: auto;
-    order: -2;
-    justify-self: center;
-    width: min(13rem, 65%);
-    padding: 0;
-    border: 5px solid var(--cornice-foto);
-    background: var(--superficie);
-    box-shadow: 0 12px 30px rgb(var(--nero-rgb) / 0.14);
-    overflow: hidden;
-  }
-
-  .ins-dialog-foto {
-    aspect-ratio: 4 / 5;
-    object-position: center;
-    border-radius: 0;
-  }
-
   .ins-dialog-navigazione {
-    order: -1;
     display: grid;
-    justify-items: center;
-    gap: 0.65rem;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
   }
 
   .ins-dialog-frecce {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
+    display: contents;
   }
 
   .ins-dialog-contatore {
+    grid-area: 1 / 2;
     margin: 0;
     color: var(--text-muted);
   }
@@ -242,63 +241,7 @@
   }
 
   .ins-dialog-intestazione {
-    display: block;
     padding-bottom: calc(var(--onda-h) + 1rem);
-  }
-
-  .ins-dialog-testata {
-    display: contents;
-  }
-
-  .ins-dialog-intestazione::before,
-  .ins-dialog-intestazione::after {
-    content: '';
-  }
-
-  .ins-dialog-testata::before,
-  .ins-dialog-testata::after {
-    content: none;
-  }
-
-  .ins-dialog-navigazione {
-    grid-template-columns: repeat(3, auto);
-    justify-content: center;
-    align-items: center;
-    gap: 0.8rem;
-    margin-top: 0.8rem;
-  }
-
-  .ins-dialog-frecce {
-    display: contents;
-  }
-
-  .ins-dialog-contatore {
-    grid-area: 1 / 2;
-  }
-
-  .ins-dialog-foto-fondo {
-    --ins-foto-fondo: 1.2rem;
-    display: grid;
-    justify-items: center;
-    order: 1;
-    margin-inline: calc(var(--ins-lato) * -1);
-    margin-block-end: calc(var(--ins-lato) * -1);
-    padding: 1rem var(--ins-lato) var(--ins-foto-fondo);
-    background:
-      linear-gradient(transparent 8%, rgb(var(--blu-rgb) / 0.13) 38%, transparent calc(100% - var(--ins-foto-fondo))),
-      linear-gradient(var(--superficie), var(--bg-soft) 28% 50%, var(--superficie) calc(100% - var(--ins-foto-fondo)));
-  }
-
-  .ins-dialog-foto-btn {
-    order: 0;
-    width: min(8.75rem, 56%);
-    border-width: 4px;
-    box-shadow: 0 5px 16px rgb(var(--nero-rgb) / 0.12);
-  }
-
-  .ins-dialog-foto {
-    aspect-ratio: 5 / 6;
-    object-position: center 45%;
   }
 
   .ins-competenze-lista {

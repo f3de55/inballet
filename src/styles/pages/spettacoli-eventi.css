@@ -838,7 +838,7 @@ html:has(dialog[open]) {
     width: min(65%, 16rem);
     height: 100%;
     background: var(--primary-blue);
-    opacity: 0.23;
+    opacity: 0.14;
     pointer-events: none;
     --nastro-evento: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 220'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath stroke-width='2' d='M280 -18C136 6 223 69 159 93S80 126 115 163s100 12 145 54'/%3E%3Cpath stroke-width='1' d='M284 -4C152 19 237 78 173 105S98 130 130 164s91 13 136 43'/%3E%3C/g%3E%3C/svg%3E");
     -webkit-mask: var(--nastro-evento) right top / contain no-repeat;
@@ -884,7 +884,7 @@ html:has(dialog[open]) {
     inset: var(--onda-h) 0 0;
     z-index: 0;
     background: url('../../assets/images/decorazioni/evento-chiffon.png') center bottom / 125% auto no-repeat;
-    opacity: 0.7;
+    opacity: 0.45;
     pointer-events: none;
   }
 
@@ -1156,7 +1156,7 @@ html:has(dialog[open]) {
   z-index: -1;
   inset: 0 0 calc(var(--giorno-lato) * -1);
   background: url('../../assets/images/decorazioni/evento-chiffon.png') center bottom / 120% auto no-repeat;
-  opacity: 0.25;
+  opacity: 0.16;
   pointer-events: none;
 }
 

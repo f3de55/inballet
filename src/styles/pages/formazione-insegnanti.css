@@ -82,9 +82,10 @@ img.ente-logo-notte,
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: 0 auto 0 -0.3rem;
+  width: min(81%, 22rem);
   pointer-events: none;
-  background: linear-gradient(125deg, rgb(var(--blu-rgb) / 0.21), rgb(var(--blu-rgb) / 0.08));
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 22C1 9 8 3 21 5C43 9 61 14 81 6C95 0 100 7 99 23L97 67C96 81 91 89 78 89C57 89 41 98 22 98C8 98 2 91 2 79Z'/%3E%3C/svg%3E")
+  background: linear-gradient(90deg, rgb(var(--blu-rgb) / 0.92), rgb(var(--blu-rgb) / 0.45) 52%, rgb(var(--blu-rgb) / 0.06));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M8 5C5 15 3 28 3 45C3 64 3 81 7 89C14 105 35 99 55 95C71 92 85 89 99 93C85 87 70 89 54 92C35 95 18 98 11 88C7 82 6 65 6 45C5 29 6 15 8 5Z'/%3E%3C/svg%3E")
     center / 100% 100% no-repeat;
 }

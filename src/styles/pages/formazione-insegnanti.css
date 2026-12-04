@@ -71,3 +71,20 @@ img.ente-logo-notte,
     height: 7.5rem;
   }
 }
+
+/* Un fondale a nastro per la citazione introduttiva, senza una cornice a scheda. */
+#intro .intro-split-highlight {
+  isolation: isolate;
+  background: none;
+  border-radius: 0;
+}
+
+#intro .intro-split-highlight::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgb(var(--blu-rgb) / 0.21), rgb(var(--blu-rgb) / 0.08));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 22C1 9 8 3 21 5C43 9 61 14 81 6C95 0 100 7 99 23L97 67C96 81 91 89 78 89C57 89 41 98 22 98C8 98 2 91 2 79Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}

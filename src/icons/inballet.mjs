@@ -463,7 +463,7 @@ export const icons = {
   },
   facebook: {
     outline: '<rect x="3" y="3" width="18" height="18" rx="5.25"/><path d="M16.25 7.75h-1.5a2.75 2.75 0 0 0-2.75 2.75V21M9.25 12.75h6"/>',
-    accent: '<g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".65"><path d="M9.25 12.75h6"/></g>',
+    accent: '<g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".48"><path d="M15.75 3a5.25 5.25 0 0 1 5.25 5.25"/></g>',
   },
   whatsapp: {
     outline:

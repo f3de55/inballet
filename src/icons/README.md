@@ -32,4 +32,4 @@ I comandi restano compatti: chiusura 18 px, menu 28 px, altri comandi 24 px; l�
 
 ## Marchio Facebook
 
-Il simbolo `facebook` è disegnato come `instagram`: stesso quadrato arrotondato e stesso tratto, con una «f» al tratto la cui asta scende fino al bordo inferiore e un alone azzurro sotto la barra orizzontale come accento, come il punto di Instagram. Il marchio resta del rispettivo titolare.
+Il simbolo `facebook` è disegnato come `instagram`: stesso quadrato arrotondato e stesso tratto, con una «f» al tratto la cui asta scende fino al bordo inferiore e un accento azzurro discreto sulla curva in alto a destra della cornice, non sulla lettera. Il marchio resta del rispettivo titolare.

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import HeroPagina from '../components/HeroPagina.astro';
 import ElencoPercorsi from '../components/ElencoPercorsi.astro';
 import SchedaPercorso from '../components/SchedaPercorso.astro';
-import Img from '../components/Img.astro';
+import DecoroRiquadro from '../components/DecoroRiquadro.astro';
 import { heroPagina } from '../lib/hero-pagine';
 import { categorieCorsi } from '../data/scuola';
 import { enfatizza, etichettaEta, nomeBreve } from '../lib/text';
@@ -71,11 +71,8 @@ const hero = await heroPagina('corsi');
 
     <section class="corsi-chiusura" aria-labelledby="corsi-fine-titolo">
         <div class="container">
-            <div class="corsi-fine">
-                <div class="corsi-fine-illustrazioni" aria-hidden="true">
-                    <Img class="corsi-fine-classica" src="grafica-corsi/scelta-classica.webp" alt="" width="480" height="720" loading="lazy" decoding="async" widths={[320, 480, 720]} sizes="(max-width: 768px) 200px, 320px" />
-                    <Img class="corsi-fine-urban" src="grafica-corsi/scelta-urban.webp" alt="" width="640" height="640" loading="lazy" decoding="async" widths={[320, 480, 640]} sizes="(max-width: 768px) 240px, 360px" />
-                </div>
+            <div class="corsi-fine riquadro-decorato">
+                <DecoroRiquadro tipo="orientamento" />
                 <div class="corsi-fine-testo">
                     <h3 class="corsi-fine-titolo" id="corsi-fine-titolo">Non sai quale corso scegliere?</h3>
                     <p>Raccontaci <strong>età, esperienza</strong> e cosa ti piacerebbe provare: lo troviamo insieme.</p>

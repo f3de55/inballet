@@ -1,4 +1,6 @@
 ---
+import DecoroRiquadro from './DecoroRiquadro.astro';
+
 interface Props {
     href: string;
     titolo: string;
@@ -8,13 +10,15 @@ interface Props {
     icona: string;
     download?: boolean;
     class?: string;
+    decoro?: 'statuto';
 }
 
-const { href, titolo, nota, peso, azione, icona, download = false, class: classe } = Astro.props;
+const { href, titolo, nota, peso, azione, icona, download = false, class: classe, decoro } = Astro.props;
 const nuovaScheda = !download && !href.startsWith('mailto:');
 ---
 
-<a class:list={['documento', classe]} href={href} download={download || undefined} target={nuovaScheda ? '_blank' : undefined} rel={nuovaScheda ? 'noopener' : undefined}>
+<a class:list={['documento', classe, { 'riquadro-decorato': decoro }]} href={href} download={download || undefined} target={nuovaScheda ? '_blank' : undefined} rel={nuovaScheda ? 'noopener' : undefined}>
+    {decoro && <DecoroRiquadro tipo={decoro} />}
     <i class="fas fa-file-pdf-sheet documento-icona" aria-hidden="true"><span class="documento-icona-sigla">PDF</span></i>
     <div class="documento-testo">
         <h3 class="documento-nome">{titolo}</h3>

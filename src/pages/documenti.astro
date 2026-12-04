@@ -56,10 +56,11 @@ const description = base.length + luogo.length <= 160 ? base + luogo : base;
                 <p>Il documento che definisce finalità, organizzazione e regole di partecipazione dell'<strong>{scuola.ragioneSociale}</strong>.</p>
             </header>
             {statuto ? (
-                <DocumentoLink class="statuto-documento" href={statuto.file} titolo={statuto.titolo} nota={statuto.nota} peso={statuto.peso} azione="Scarica" icona="fa-download" download />
+                <DocumentoLink class="statuto-documento" decoro="statuto" href={statuto.file} titolo={statuto.titolo} nota={statuto.nota} peso={statuto.peso} azione="Scarica" icona="fa-download" download />
             ) : (
                 <DocumentoLink
                     class="statuto-documento"
+                    decoro="statuto"
                     href={`mailto:${scuola.email}?subject=${encodeURIComponent('Richiesta statuto I.N. Ballet')}`}
                     titolo="Statuto dell'associazione"
                     nota="Per consultare lo statuto, contatta la segreteria."

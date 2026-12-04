@@ -38,56 +38,16 @@
 }
 
 .corsi-fine {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: 22rem;
-  padding: 2.5rem 3rem;
+  padding: 3rem;
   border-radius: var(--radius-card);
   background: var(--superficie);
 }
 
-.corsi-fine-testo {
-  position: relative;
-  z-index: 1;
-  width: 54%;
-}
-
-.corsi-fine-illustrazioni {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 50%;
-  pointer-events: none;
-  user-select: none;
-}
-
-.corsi-fine-illustrazioni img {
-  position: absolute;
-  bottom: -2rem;
-  object-fit: contain;
-  object-position: right bottom;
-}
-
-.corsi-fine-classica {
-  right: 28%;
-  width: 64%;
-  height: 108%;
-  transform: rotate(-15deg);
-  opacity: 0.6;
-}
-
-.corsi-fine-urban {
-  right: -5%;
-  width: 75%;
-  height: 78%;
-  transform: rotate(-12deg);
-  opacity: 0.8;
-}
-
 .corsi-fine-titolo {
   margin: 0 0 0.5rem;
+  scroll-margin-block: 3rem;
 }
 
 .corsi-fine p {
@@ -102,22 +62,7 @@
 @media (max-width: 768px) {
   .corsi-fine {
     align-items: flex-start;
-    min-height: 31rem;
-    padding: 2rem 1.5rem;
-  }
-
-  .corsi-fine-testo {
-    width: 100%;
-  }
-
-  .corsi-fine-illustrazioni {
-    top: auto;
-    width: 85%;
-    height: 17rem;
-  }
-
-  .corsi-fine-illustrazioni img {
-    mask-image: linear-gradient(to bottom, transparent, rgb(var(--nero-rgb)) 35%);
+    padding: 2.5rem 1.5rem;
   }
 }
 

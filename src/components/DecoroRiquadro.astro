@@ -1,0 +1,17 @@
+---
+import Statuto from '../assets/decorazioni/statuto.svg';
+import Img from './Img.astro';
+import '../styles/components/decoro-riquadro.css';
+
+interface Props {
+    tipo: 'orientamento' | 'statuto';
+}
+
+const { tipo } = Astro.props;
+---
+
+{tipo === 'statuto' ? (
+    <Statuto class="riquadro-decoro riquadro-decoro--statuto" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false" />
+) : (
+    <Img class="riquadro-decoro riquadro-decoro--orientamento" src="decorazioni/orientamento-corsi.webp" alt="" aria-hidden="true" width="640" height="640" loading="lazy" decoding="async" widths={[240, 400, 640]} sizes="(max-width: 600px) 220px, 400px" />
+)}

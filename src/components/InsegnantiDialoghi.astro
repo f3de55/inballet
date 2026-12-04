@@ -44,10 +44,12 @@ const { insegnanti } = Astro.props.dati;
         )}
       </div>
       {p.foto && (
-        <button type="button" class="ins-dialog-foto-btn" data-zoom-foto={p.foto} aria-label={`Ingrandisci la foto di ${p.nome}`}>
-          <img class="ins-dialog-foto" src={p.foto} alt={p.nome} width="800" height="1000" loading="lazy" decoding="async" />
-          <span class="zoom-icona" aria-hidden="true"><i class="fas fa-expand"></i></span>
-        </button>
+        <div class="ins-dialog-foto-fondo">
+          <button type="button" class="ins-dialog-foto-btn" data-zoom-foto={p.foto} aria-label={`Ingrandisci la foto di ${p.nome}`}>
+            <img class="ins-dialog-foto" src={p.foto} alt={p.nome} width="800" height="1000" loading="lazy" decoding="async" />
+            <span class="zoom-icona" aria-hidden="true"><i class="fas fa-expand"></i></span>
+          </button>
+        </div>
       )}
     </div>
   </dialog>

@@ -853,6 +853,16 @@ recensioni-google {
     font-style: italic;
   }
 
+  .recensioni-layout :is(.recensioni-sintesi .link-cta, .read-more-btn) {
+    padding-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .recensioni-layout :is(.recensioni-sintesi .link-cta, .read-more-btn)::after {
+    content: none;
+  }
+
   .recensioni-carousel .recensione-testo,
   .recensioni-carousel .recensione-autore {
     padding-left: 0;

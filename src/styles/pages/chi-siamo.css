@@ -204,6 +204,32 @@
   }
 }
 
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .timeline .voce {
+    animation-name: none;
+  }
+
+  .timeline .voce:not(:last-child)::after {
+    background: var(--primary-blue);
+    animation: none;
+  }
+
+  .timeline .voce:last-child::after {
+    animation: none;
+  }
+
+  .timeline .voce.in-vista::before {
+    animation: timeline-tappa 580ms var(--curva-morbida);
+  }
+}
+
+@keyframes timeline-tappa {
+  45% {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 5px rgb(var(--blu-rgb) / 0.26);
+  }
+}
+
 @keyframes timeline-flusso {
   from {
     background-position: 0 100%;
@@ -231,15 +257,16 @@
 .numeri-lista {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
   margin: calc(var(--spazio-intestazione) - 0.5rem) 0 0;
   text-align: center;
 }
 
 .numero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: start;
+  justify-items: center;
   padding: 0.5rem 1.5rem;
   --lc: var(--linea-su-scuro);
 }
@@ -281,7 +308,6 @@
 
   .numero,
   .numero + .numero {
-    justify-content: center;
     padding: 2rem 1rem;
     background: none;
   }

@@ -121,7 +121,11 @@
     display: contents;
   }
 
-  .ins-dialog-testata {
+  .ins-dialog-intestazione {
+    display: contents;
+  }
+
+  :is(.ins-dialog-intestazione, .ins-dialog-testata) {
     position: relative;
     isolation: isolate;
     order: -3;
@@ -130,7 +134,7 @@
     text-align: center;
   }
 
-  .ins-dialog-testata::before {
+  :is(.ins-dialog-intestazione, .ins-dialog-testata)::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -143,7 +147,7 @@
     mask: var(--maschera-onda);
   }
 
-  .ins-dialog-testata::after {
+  :is(.ins-dialog-intestazione, .ins-dialog-testata)::after {
     content: '';
     position: absolute;
     inset: 0 0 var(--onda-h);
@@ -151,6 +155,11 @@
     background: url('../../assets/images/decorazioni/evento-chiffon.png') right center / min(24rem, 85%) auto no-repeat;
     opacity: 0.3;
     pointer-events: none;
+  }
+
+  .ins-dialog-intestazione::before,
+  .ins-dialog-intestazione::after {
+    content: none;
   }
 
   .ins-dialog .ins-dialog-nome {
@@ -228,17 +237,31 @@
     gap: 1.25rem;
   }
 
+  .ins-dialog-intestazione {
+    display: block;
+    padding-bottom: calc(var(--onda-h) + 1rem);
+  }
+
   .ins-dialog-testata {
-    padding-bottom: calc(var(--onda-h) + 0.7rem);
+    display: contents;
+  }
+
+  .ins-dialog-intestazione::before,
+  .ins-dialog-intestazione::after {
+    content: '';
+  }
+
+  .ins-dialog-testata::before,
+  .ins-dialog-testata::after {
+    content: none;
   }
 
   .ins-dialog-navigazione {
-    order: -2;
     grid-template-columns: repeat(3, auto);
     justify-content: center;
     align-items: center;
     gap: 0.8rem;
-    margin-top: -0.5rem;
+    margin-top: 0.8rem;
   }
 
   .ins-dialog-frecce {
@@ -252,10 +275,6 @@
   .ins-dialog-foto-btn {
     order: 1;
     width: min(10rem, 60%);
-  }
-
-  .ins-competenze {
-    order: 2;
   }
 
   .ins-competenze-lista {

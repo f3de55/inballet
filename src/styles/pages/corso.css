@@ -391,6 +391,64 @@
   }
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+  .corso-metodo-list {
+    gap: 3rem;
+  }
+
+  .corso-metodo-item.voce {
+    grid-row: auto;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 2rem;
+  }
+
+  .corso-metodo-foto {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .corso-metodo-item.voce > .voce-titolo {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .corso-metodo-item.voce::before {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .corso-metodo-item.voce > .voce-testo {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .corso-impara-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+  }
+
+  .impara-competenza:nth-child(even)::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: -1.5rem;
+    width: var(--ls);
+    background: var(--linea-sx);
+  }
+
+  .impara-competenza + .impara-competenza::after {
+    content: none;
+  }
+
+  .impara-competenza:nth-child(n + 3)::after {
+    content: '';
+  }
+}
+
 @media (max-width: 768px) {
   .corso-metodo-wrapper,
   .corso-impara-wrapper {

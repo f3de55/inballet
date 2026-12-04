@@ -822,10 +822,7 @@ recensioni-google {
     display: flex;
     flex-direction: column;
     margin-top: 0.5rem;
-    padding: 1.5rem 1.25rem 1.25rem;
-    border: 1px solid var(--linea);
-    border-radius: var(--radius-card);
-    background: var(--bg-soft);
+    padding: 2rem 2rem 1.75rem;
   }
 
   .recensioni-carousel .author-avatar {
@@ -851,8 +848,6 @@ recensioni-google {
 
   .recensioni-carousel {
     padding: 1.8rem 1.5rem 1.9rem;
-    border: 0;
-    background: none;
   }
 
   .recensioni-carousel .recensione-testo {

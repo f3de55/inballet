@@ -84,6 +84,10 @@
 }
 
 @media (max-width: 768px) {
+  .perso-tipo-wrapper {
+    padding: 0 1.5rem;
+  }
+
   .perso-tipo-item {
     grid-template-columns: minmax(0, 1fr);
   }

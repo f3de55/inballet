@@ -24,7 +24,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
   }
 
-  const immagine = url.pathname === '/_image' && (request.method === 'GET' || request.method === 'HEAD');
+  const immagine = !import.meta.env.DEV && url.pathname === '/_image' && (request.method === 'GET' || request.method === 'HEAD');
   const risposta = immagine ? await immagineOttimizzata(request, url, () => next()) : await next();
   risposta.headers.set('X-Content-Type-Options', 'nosniff');
   risposta.headers.set('X-Frame-Options', 'SAMEORIGIN');

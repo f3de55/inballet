@@ -847,7 +847,6 @@ html:has(dialog[open]) {
 
   .evento-dettagli {
     margin-top: 0.25rem;
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .evento-dialog-corpo:has(.evento-fondo-locandina > .evento-locandina:not([hidden])) {
@@ -894,18 +893,6 @@ html:has(dialog[open]) {
     margin: 0;
   }
 
-  .evento-dettagli div:nth-child(2) {
-    padding-top: 1rem;
-  }
-
-  .evento-dettagli div:nth-last-child(2):nth-child(odd) {
-    background: var(--linea-basso);
-  }
-
-  .evento-dettagli div:nth-child(even)::before {
-    display: none;
-  }
-
   .evento-azioni {
     flex-direction: column;
     align-items: flex-start;
@@ -933,6 +920,24 @@ html:has(dialog[open]) {
 
   .evento-dialog-titolo {
     overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .evento-dettagli {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evento-dettagli div:nth-child(2) {
+    padding-top: 1rem;
+  }
+
+  .evento-dettagli div:nth-last-child(2):nth-child(odd) {
+    background: var(--linea-basso);
+  }
+
+  .evento-dettagli div:nth-child(even)::before {
+    display: none;
   }
 }
 

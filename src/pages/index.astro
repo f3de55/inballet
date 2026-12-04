@@ -208,7 +208,7 @@ const schema = schemaHome(await immagineSocial('gallery-3.jpg', Astro.site));
 
         <ElencoPercorsi class="container oltre-mobile" id="oltre-percorsi" titolo="oltre-titolo" nome="La danza oltre i corsi" tipo="Percorsi">
             {vociOltre.map((v, indice) => (
-                <SchedaPercorso href={v.href} nome={v.nome} righe={v.righe} idTitolo={`oltre-${v.illustrazione}-nome`} etichetta={indice < formazione.voci.length ? 'Formazione' : 'Progetto'} dettaglio={v.testo} immagine={immaginePagina(v.href)} />
+                <SchedaPercorso href={v.href} nome={v.nome} righe={v.righe} idTitolo={`oltre-${v.illustrazione}-nome`} etichetta={indice < formazione.voci.length ? 'Formazione' : 'Progetto'} dettaglio={v.testo} immagine={immaginePagina(v.href)} linkInFondo />
             ))}
         </ElencoPercorsi>
     </section>

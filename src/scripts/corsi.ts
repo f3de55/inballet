@@ -29,4 +29,16 @@ document.querySelectorAll<HTMLElement>('.corsi-stile-contenuto, .corsi-wrapper')
   fila.addEventListener('scroll', aggiorna, { passive: true });
   new ResizeObserver(aggiorna).observe(fila);
   aggiorna();
+
+  if (fila.matches('#corsi-home-elenco, #oltre-percorsi') && 'IntersectionObserver' in window) {
+    const suggerimento = new IntersectionObserver(
+      (voci, osservatore) => {
+        if (!voci.some((voce) => voce.isIntersecting) || !matchMedia('(max-width: 600px) and (prefers-reduced-motion: no-preference)').matches) return;
+        avanti.dataset.corsiSuggerimento = '';
+        osservatore.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    suggerimento.observe(avanti);
+  }
 });

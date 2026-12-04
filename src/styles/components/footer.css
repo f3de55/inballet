@@ -274,15 +274,28 @@
 }
 
 .footer-meta {
-  display: grid;
-  justify-items: start;
-  gap: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
 }
 
 .footer-co2 {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+}
+
+.footer-co2::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -0.575rem;
+  inset-block-start: 50%;
+  width: var(--linea-sp);
+  height: 0.95rem;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(transparent, rgb(var(--blu-rgb) / 0.4) 25% 75%, transparent);
+  pointer-events: none;
 }
 
 .footer-co2-livello {

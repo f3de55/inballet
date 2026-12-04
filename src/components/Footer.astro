@@ -56,8 +56,9 @@ const colonne: { titolo: string; voci: Voce[] }[] = [
   <small>&copy; <span id="footerYear">{anno}</span> {scuola.ragioneSociale} · C.F. {scuola.codiceFiscale} · <a href="/privacy">Privacy policy</a></small>
   <small class="footer-meta">
     <a href="mailto:fedecpz03@gmail.com">Crediti</a>
-    <a href="https://www.websitecarbon.com/website/inballet-up-railway-app/" target="_blank" rel="noopener noreferrer">
-      Quanta CO₂ emette il sito?<span class="sr-only"> Stima della homepage su Website Carbon (si apre in una nuova scheda)</span>
+    <a class="footer-co2" href="https://www.websitecarbon.com/website/inballet-up-railway-app/" target="_blank" rel="noopener noreferrer"
+      aria-label="Livello CO₂, classe A. Report Website Carbon della homepage (si apre in una nuova scheda)">
+      <span>Livello CO₂</span><span class="footer-co2-livello" aria-hidden="true">A</span>
     </a>
   </small>
 </div>

@@ -279,6 +279,27 @@
   gap: 0.25rem;
 }
 
+.footer-co2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-co2-livello {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.18rem;
+  height: 1.18rem;
+  border: 1px solid rgb(var(--blu-rgb) / 0.45);
+  border-radius: var(--radius-full);
+  background: rgb(var(--blu-rgb) / 0.08);
+  font-size: var(--footer-note-size);
+  font-weight: var(--font-semibold);
+  line-height: 1;
+  color: var(--primary-blue);
+}
+
 @media (min-width: 701px) and (max-width: 1240px) {
   .footer-main {
     grid-template-columns: repeat(3, minmax(0, 1fr));

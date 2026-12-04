@@ -30,16 +30,14 @@ document.querySelectorAll<HTMLElement>('.corsi-stile-contenuto, .corsi-wrapper')
   new ResizeObserver(aggiorna).observe(fila);
   aggiorna();
 
-  if (fila.matches('#corsi-home-elenco, #oltre-percorsi, #simili-corsi')) {
-    if (!('IntersectionObserver' in window)) {
-      contenuto.dataset.corsiSuggerimento = '';
-      return;
-    }
-    const suggerimento = new IntersectionObserver((voci, osservatore) => {
-      if (!voci.some((voce) => voce.isIntersecting)) return;
-      contenuto.dataset.corsiSuggerimento = '';
-      osservatore.disconnect();
-    });
-    suggerimento.observe(comandi);
+  if (!('IntersectionObserver' in window)) {
+    contenuto.dataset.corsiSuggerimento = '';
+    return;
   }
+  const suggerimento = new IntersectionObserver((voci, osservatore) => {
+    if (!voci.some((voce) => voce.isIntersecting)) return;
+    contenuto.dataset.corsiSuggerimento = '';
+    osservatore.disconnect();
+  });
+  suggerimento.observe(comandi);
 });

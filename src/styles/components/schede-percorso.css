@@ -150,6 +150,10 @@
   transition: transform var(--transition-base);
 }
 
+.corsi-scheda .corsi-scheda-cta {
+  display: none;
+}
+
 .corsi-scheda-freccia i {
   transform: rotate(-45deg);
 }
@@ -194,7 +198,7 @@
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 80%;
-    grid-auto-rows: auto;
+    grid-template-rows: repeat(5, auto);
     gap: 0 var(--scheda-gap-x);
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -209,30 +213,31 @@
     scroll-snap-align: start;
   }
 
-  .corsi-stile-elenco:has(> .corsi-scheda--azione) {
-    grid-template-rows: repeat(5, auto);
-  }
-
-  :is(.corsi-scheda--azione, .corsi-scheda--azione .corsi-scheda-link) {
+  :is(.corsi-scheda, .corsi-scheda-link) {
     display: grid;
     grid-row: span 5;
     grid-template-rows: subgrid;
     row-gap: 0.5rem;
   }
 
-  .corsi-scheda--azione .corsi-scheda-visual {
+  .corsi-scheda .corsi-scheda-visual {
     margin-bottom: 0.5rem;
   }
 
-  .corsi-scheda--azione .corsi-scheda-corpo {
+  .corsi-scheda .corsi-scheda-corpo {
     display: contents;
   }
 
-  .corsi-scheda--azione .corsi-scheda-fondo {
+  .corsi-scheda .corsi-scheda-fondo {
     display: block;
   }
 
-  .corsi-scheda--azione .corsi-scheda-cta {
+  .corsi-scheda-freccia {
+    display: none;
+  }
+
+  .corsi-scheda .corsi-scheda-cta {
+    display: inline-flex;
     align-self: end;
     justify-self: start;
     color: var(--accento);
@@ -254,15 +259,14 @@
 }
 
 @media (max-width: 600px) {
-  :is(.corsi-home-comandi, .oltre-mobile .corsi-stile-comandi, .simili-mobile .corsi-stile-comandi) [data-corsi-direzione='1']:enabled {
+  .corsi-stile-comandi [data-corsi-direzione='1']:enabled {
     border-width: 2px;
     border-color: var(--accento);
     background: color-mix(in srgb, var(--superficie) 80%, var(--primary-blue));
     color: var(--accento);
   }
 
-  :is(.corsi-home-comandi, .oltre-mobile .corsi-stile-comandi, .simili-mobile .corsi-stile-comandi)
-    [data-corsi-direzione='1']:enabled:is(:hover, :focus-visible) {
+  .corsi-stile-comandi [data-corsi-direzione='1']:enabled:is(:hover, :focus-visible) {
     background: var(--primary-blue);
     color: var(--dark-navy);
   }

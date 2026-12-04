@@ -62,7 +62,7 @@ const hero = await heroPagina('corsi');
             </div>
             <ElencoPercorsi class="container" id={`${cat.id}-corsi`} titolo={`${cat.id}-titolo`} nome={cat.nome}>
                 {cat.corsi.map((c) => (
-                    <SchedaPercorso href={c.url} nome={nomeBreve(c.nome)} idTitolo={`${c.url.slice(1)}-nome`} etichetta={etichettaEta(c.pagina.badge)} dettaglio={c.pagina.frequenza} immagine={c.immagine} iconaDettaglio="far fa-clock" />
+                    <SchedaPercorso href={c.url} nome={nomeBreve(c.nome)} idTitolo={`${c.url.slice(1)}-nome`} etichetta={etichettaEta(c.pagina.badge)} dettaglio={c.pagina.frequenza} immagine={c.immagine} iconaDettaglio="far fa-clock" azioneInFondo="Scopri il corso" />
                 ))}
             </ElencoPercorsi>
         </section>

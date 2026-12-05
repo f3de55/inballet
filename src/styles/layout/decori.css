@@ -1,20 +1,28 @@
-@media (min-width: 1025px) {
+:is(section, dialog).decoro-onde {
+  background-image: var(--velo-decoro), var(--decoro-onde);
+  background-position: right bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+dialog.decoro-onde {
+  background-image: var(--velo-decoro-dialogo), var(--decoro-onde);
+}
+
+section.decoro-onde--sinistra {
+  background-image: var(--velo-decoro), var(--decoro-onde-sinistra);
+  background-position: left bottom;
+}
+
+@media (max-width: 1024px) {
   :is(section, dialog).decoro-onde {
-    background-image: var(--velo-decoro), var(--decoro-onde);
-    background-position: right bottom;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-size:
+      cover,
+      min(80rem, 160vw) auto;
   }
+}
 
-  dialog.decoro-onde {
-    background-image: var(--velo-decoro-dialogo), var(--decoro-onde);
-  }
-
-  section.decoro-onde--sinistra {
-    background-image: var(--velo-decoro), var(--decoro-onde-sinistra);
-    background-position: left bottom;
-  }
-
+@media (min-width: 1025px) {
   section.sezione-scura:not(:has(> [class$='-bg'])) {
     background-image: var(--decoro-curve-scuro);
     background-position: center;

@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import CorsiSimili from '../components/CorsiSimili.astro';
 import { iconeCompetenze } from '../data/icone-competenze';
+import { decoroCorso } from '../lib/decori';
 import { immagineSocial, sfondoCta, webpSrcset } from '../lib/images';
 import { heroDa } from '../lib/hero-pagine';
 import { schemaCorso } from '../lib/schema';
@@ -22,6 +23,7 @@ interface Props {
 }
 
 const { data } = Astro.props;
+const decoro = decoroCorso(Astro.params.corso ?? '');
 const icone = iconeCompetenze[Astro.params.corso ?? ''];
 if (data.imparaTitoli.length !== data.impara.length || icone?.length !== data.impara.length) {
     throw new Error(`Competenze del corso incomplete: ${Astro.params.corso}`);
@@ -52,7 +54,7 @@ const accento = (titolo: string) => titolo.replace(/^(.*\s)(\S+)$/, '$1<em>$2</e
         <p class="hero-lead" set:html={data.tagline} />
     </HeroPagina>
 
-    <section class="corso-intro-section decoro-onde">
+    <section class:list={['corso-intro-section', 'decoro-onde', { 'decoro-onde--sinistra': decoro === 'respiro' }, decoro && `decoro-${decoro}`]}>
         <div class="container">
             <div class="corso-story-layout">
                 <div class="corso-story-content">

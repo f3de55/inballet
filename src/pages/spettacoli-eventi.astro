@@ -128,7 +128,7 @@ const og = aperto
             <p class="hero-lead">Il <strong>calendario di spettacoli e workshop</strong> di InBallet a Lainate e Rho, per allievi, famiglie e appassionati.</p>
         </HeroPagina>
 
-        <section id="calendario" class="eventi-section decoro-onde" aria-labelledby="eventi-titolo" data-chatbot-escludi>
+        <section id="calendario" class="eventi-section decoro-onde decoro-ritmo decoro-onde--sinistra" aria-labelledby="eventi-titolo" data-chatbot-escludi>
             <div class="container">
                 <header class="eventi-header">
                     <h2 class="sr-only" id="eventi-titolo">Calendario degli eventi</h2>
@@ -234,7 +234,7 @@ const og = aperto
         {schemaEventi.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(schemaEventi).replace(/</g, '\\u003c')} />}
 
     <Fragment slot="after-main">
-    <dialog tabindex="-1" class="dialogo evento-dialog decoro-onde" id="eventoDialog" aria-labelledby="dialogTitolo">
+    <dialog tabindex="-1" class="dialogo evento-dialog decoro-onde decoro-ritmo" id="eventoDialog" aria-labelledby="dialogTitolo">
         <div class="dialogo-barra">
             <button type="button" class="btn-icon evento-condividi" id="btnCondividi">
                 <i class="fas fa-share-alt" id="iconaCondividi" aria-hidden="true"></i>

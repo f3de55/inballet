@@ -7,6 +7,7 @@ import SchedaPercorso from '../components/SchedaPercorso.astro';
 import DecoroRiquadro from '../components/DecoroRiquadro.astro';
 import { heroPagina } from '../lib/hero-pagine';
 import { categorieCorsi } from '../data/scuola';
+import { decoriPercorsi } from '../lib/decori';
 import { enfatizza, etichettaEta, nomeBreve } from '../lib/text';
 import { immaginiSottocorsi } from '../data/immagini-sottocorsi';
 import '../styles/components/dialogo.css';
@@ -55,7 +56,7 @@ const hero = await heroPagina('corsi');
     </HeroPagina>
 
     {percorsi.map((cat, i) => (
-        <section class:list={['corsi-stile', { 'corsi-stile--soft': i % 2 === 1 }, i % 2 === 0 ? ['decoro-onde', { 'decoro-onde--sinistra': i === 4 }] : '']} aria-labelledby={`${cat.id}-titolo`}>
+        <section class:list={['corsi-stile', { 'corsi-stile--soft': i % 2 === 1 }, i % 2 === 0 ? ['decoro-onde', { 'decoro-onde--sinistra': i === 4 }, decoriPercorsi[cat.id] && `decoro-${decoriPercorsi[cat.id]}`] : '']} aria-labelledby={`${cat.id}-titolo`}>
             <div class="intro-editoriale" id={cat.id}>
                 <p class="eyebrow">{cat.corsi.length} corsi</p>
                 <h2 class="titolo-sezione" id={`${cat.id}-titolo`} set:html={titoloEm(cat.nome)} />

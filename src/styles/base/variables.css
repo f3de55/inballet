@@ -173,6 +173,14 @@
   --onda-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath fill-opacity='.55' d='M0 9Q30 1 60 9T120 9V28H0Z'/%3E%3Cpath d='M0 19Q30 11 60 19T120 19V28H0Z'/%3E%3C/svg%3E");
   --decoro-onde: url('../../assets/images/decorazioni/traiettorie-destra.svg');
   --decoro-onde-sinistra: url('../../assets/images/decorazioni/traiettorie-sinistra.svg');
+  --decoro-incontro: url('../../assets/images/decorazioni/incontro-destra.svg');
+  --decoro-incontro-sinistra: url('../../assets/images/decorazioni/incontro-sinistra.svg');
+  --decoro-ritmo: url('../../assets/images/decorazioni/ritmo-destra.svg');
+  --decoro-ritmo-sinistra: url('../../assets/images/decorazioni/ritmo-sinistra.svg');
+  --decoro-respiro: url('../../assets/images/decorazioni/respiro-destra.svg');
+  --decoro-respiro-sinistra: url('../../assets/images/decorazioni/respiro-sinistra.svg');
+  --decoro-crescita: url('../../assets/images/decorazioni/crescita-destra.svg');
+  --decoro-crescita-sinistra: url('../../assets/images/decorazioni/crescita-sinistra.svg');
   --decoro-curve-scuro: url('../../assets/images/decorazioni/curve-scuro.svg');
   --opacita-foto-sfondo: 0.22;
   --velo-decoro: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--sfondo) 65%, transparent) 30%, transparent);

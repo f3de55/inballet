@@ -1,16 +1,18 @@
 ---
 import Img from './Img.astro';
 import { immaginiPagine } from '../data/immagini-pagine';
+import type { Decoro } from '../lib/decori';
 
 interface Props {
   pagina: string;
   id?: string;
   etichetta: string;
+  decoro?: Decoro;
 }
-const { pagina, id, etichetta } = Astro.props;
+const { pagina, id, etichetta, decoro } = Astro.props;
 ---
 
-<section {id} class="intro-split decoro-onde">
+<section {id} class:list={['intro-split', 'decoro-onde', decoro && `decoro-${decoro}`]}>
     <div class="container intro-split-layout">
         <div class="intro-split-content">
             <p class="intro-split-label eyebrow">{etichetta}</p>

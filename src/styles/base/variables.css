@@ -183,8 +183,16 @@
   --decoro-crescita-sinistra: url('../../assets/images/decorazioni/crescita-sinistra.svg');
   --decoro-curve-scuro: url('../../assets/images/decorazioni/curve-scuro.svg');
   --opacita-foto-sfondo: 0.22;
-  --velo-decoro: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--sfondo) 65%, transparent) 30%, transparent);
-  --velo-decoro-dialogo: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--superficie) 65%, transparent) 30%, transparent);
+  --velo-decoro: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    color-mix(in srgb, var(--sfondo) 90%, transparent) 30%,
+    color-mix(in srgb, var(--sfondo) 60%, transparent)
+  );
+  --velo-decoro-dialogo: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    color-mix(in srgb, var(--superficie) 90%, transparent) 30%,
+    color-mix(in srgb, var(--superficie) 60%, transparent)
+  );
   --decoro-footer-desktop: url('../../assets/images/decorazioni/footer-desktop.svg');
   --filtro-mappa: none;
   --filtro-logo: brightness(0);

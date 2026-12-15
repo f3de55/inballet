@@ -1,3 +1,7 @@
+.ins-dialog[data-ins-cambio] {
+  animation: none;
+}
+
 .ins-dialog-corpo.con-foto {
   grid-template-columns: 17rem minmax(0, 1fr);
   align-items: start;
@@ -257,6 +261,17 @@
 
   .ins-dialog-intestazione {
     padding-bottom: calc(var(--onda-h) + 1rem);
+  }
+
+  .con-foto .ins-dialog-intestazione {
+    grid-template-rows: minmax(min(63vw, 15rem), 1fr) auto;
+    padding-top: 0;
+  }
+
+  .ins-dialog-ritratto {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 25%;
   }
 
   .ins-competenze-lista {

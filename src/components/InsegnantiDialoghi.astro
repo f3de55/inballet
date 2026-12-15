@@ -70,7 +70,8 @@ const { insegnanti } = Astro.props.dati;
   const layoutTeam = matchMedia('(max-width: 900px)');
   let origineTeam: HTMLElement | null = null;
 
-  function mostraInsegnante(dlg: HTMLDialogElement) {
+  function mostraInsegnante(dlg: HTMLDialogElement, cambio = false) {
+    dlg.toggleAttribute('data-ins-cambio', cambio);
     dlg.showModal();
     dlg.focus({ preventScroll: true });
     dlg.scrollTop = 0;
@@ -80,7 +81,7 @@ const { insegnanti } = Astro.props.dati;
     const indice = dialoghiTeam.indexOf(dlg);
     if (!layoutTeam.matches || indice < 0 || dialoghiTeam.length < 2) return;
     const prossimo = dialoghiTeam[(indice + passo + dialoghiTeam.length) % dialoghiTeam.length];
-    mostraInsegnante(prossimo);
+    mostraInsegnante(prossimo, true);
     dlg.close();
     prossimo.focus({ preventScroll: true });
   }

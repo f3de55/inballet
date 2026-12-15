@@ -181,11 +181,12 @@
     z-index: 1;
     grid-area: 2 / 1;
     justify-self: center;
-    width: min(calc(100% - var(--ins-lato) * 2), 28rem);
-    padding: 1.25rem;
+    width: min(calc(100% - var(--ins-lato) * 3), 24rem);
+    padding: 1rem;
     border-radius: var(--radius-md);
-    background: var(--superficie);
-    box-shadow: var(--shadow-scheda);
+    background: color-mix(in srgb, var(--superficie) 84%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
   }
 
   .ins-dialog-ritratto {
@@ -209,7 +210,7 @@
   }
 
   .ins-dialog .ins-dialog-ruolo {
-    margin: 0.65rem 0 0;
+    margin: 0.5rem 0 0;
     overflow-wrap: anywhere;
   }
 
@@ -219,7 +220,7 @@
     justify-content: center;
     align-items: center;
     gap: 0.8rem;
-    margin-top: 0.8rem;
+    margin-top: 0.65rem;
   }
 
   .ins-dialog-frecce {

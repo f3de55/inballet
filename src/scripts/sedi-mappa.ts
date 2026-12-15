@@ -11,15 +11,21 @@ document.querySelectorAll<HTMLElement>('[data-sedi-mappa]').forEach((tavola) => 
   const disegna = () => {
     if (mobile.matches) {
       let box = viewport.getBoundingClientRect();
+      tavola.style.setProperty('--mappa-larghezza', `${box.width}px`);
       const coordinate = punti.map((punto) => ({
         x: parseFloat(punto.style.getPropertyValue('--punto-x')) / 100,
         y: parseFloat(punto.style.getPropertyValue('--punto-y')) / 100,
       }));
       const altezzaPopup = Math.max(...popup.map((el) => el.getBoundingClientRect().height));
-      const raggio = punti[0].getBoundingClientRect().height / 2;
+      const raggio = Math.max(
+        ...punti.map((punto) => {
+          const area = punto.getBoundingClientRect();
+          return Math.max(area.width, area.height) / 2;
+        }),
+      );
       const primoY = 16 + raggio;
       const distanzaY = coordinate[1].y - coordinate[0].y;
-      const altezzaMinCarta = (box.width * 852) / 1111;
+      const altezzaMinCarta = Math.max((box.width * 852) / 1111, ...coordinate.map(({ y }) => raggio / Math.min(y, 1 - y)));
       const altezzaMinTavola = primoY + altezzaMinCarta * distanzaY + 16 + altezzaPopup + raggio + 8;
       tavola.style.setProperty('--mappa-altezza-min', `${Math.ceil(altezzaMinTavola)}px`);
       box = viewport.getBoundingClientRect();
@@ -33,6 +39,12 @@ document.querySelectorAll<HTMLElement>('[data-sedi-mappa]').forEach((tavola) => 
       const origineX = Math.min(0, Math.max(box.width - larghezza, centro));
       cartografia.style.setProperty('--carta-x', `${origineX}px`);
       cartografia.style.setProperty('--carta-y', `${primoY - coordinate[0].y * altezza}px`);
+      popup.forEach((el) => {
+        const x = (parseFloat(el.style.getPropertyValue('--punto-x')) / 100) * larghezza + origineX;
+        const sinistra = x - el.getBoundingClientRect().width / 2;
+        const spostamento = Math.min(box.width - 16 - el.getBoundingClientRect().width, Math.max(16, sinistra)) - sinistra;
+        el.style.setProperty('--popup-x', `${spostamento}px`);
+      });
       return;
     }
     const area = svg.getBoundingClientRect();

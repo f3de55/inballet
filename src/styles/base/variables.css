@@ -181,6 +181,16 @@
   --decoro-respiro-sinistra: url('../../assets/images/decorazioni/respiro-sinistra.svg');
   --decoro-crescita: url('../../assets/images/decorazioni/crescita-destra.svg');
   --decoro-crescita-sinistra: url('../../assets/images/decorazioni/crescita-sinistra.svg');
+  --decoro-onde-compatto: url('../../assets/images/decorazioni/traiettorie-compatto-destra.svg');
+  --decoro-onde-compatto-sinistra: url('../../assets/images/decorazioni/traiettorie-compatto-sinistra.svg');
+  --decoro-incontro-compatto: url('../../assets/images/decorazioni/incontro-compatto-destra.svg');
+  --decoro-incontro-compatto-sinistra: url('../../assets/images/decorazioni/incontro-compatto-sinistra.svg');
+  --decoro-ritmo-compatto: url('../../assets/images/decorazioni/ritmo-compatto-destra.svg');
+  --decoro-ritmo-compatto-sinistra: url('../../assets/images/decorazioni/ritmo-compatto-sinistra.svg');
+  --decoro-respiro-compatto: url('../../assets/images/decorazioni/respiro-compatto-destra.svg');
+  --decoro-respiro-compatto-sinistra: url('../../assets/images/decorazioni/respiro-compatto-sinistra.svg');
+  --decoro-crescita-compatto: url('../../assets/images/decorazioni/crescita-compatto-destra.svg');
+  --decoro-crescita-compatto-sinistra: url('../../assets/images/decorazioni/crescita-compatto-sinistra.svg');
   --decoro-curve-scuro: url('../../assets/images/decorazioni/curve-scuro.svg');
   --velo-decoro: radial-gradient(
     ellipse 75% 70% at 50% 50%,

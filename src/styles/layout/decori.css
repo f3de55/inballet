@@ -17,28 +17,45 @@ section.decoro-onde--sinistra {
 .decoro-incontro {
   --decoro-onde: var(--decoro-incontro);
   --decoro-onde-sinistra: var(--decoro-incontro-sinistra);
+  --decoro-onde-compatto: var(--decoro-incontro-compatto);
+  --decoro-onde-compatto-sinistra: var(--decoro-incontro-compatto-sinistra);
 }
 
 .decoro-ritmo {
   --decoro-onde: var(--decoro-ritmo);
   --decoro-onde-sinistra: var(--decoro-ritmo-sinistra);
+  --decoro-onde-compatto: var(--decoro-ritmo-compatto);
+  --decoro-onde-compatto-sinistra: var(--decoro-ritmo-compatto-sinistra);
 }
 
 .decoro-respiro {
   --decoro-onde: var(--decoro-respiro);
   --decoro-onde-sinistra: var(--decoro-respiro-sinistra);
+  --decoro-onde-compatto: var(--decoro-respiro-compatto);
+  --decoro-onde-compatto-sinistra: var(--decoro-respiro-compatto-sinistra);
 }
 
 .decoro-crescita {
   --decoro-onde: var(--decoro-crescita);
   --decoro-onde-sinistra: var(--decoro-crescita-sinistra);
+  --decoro-onde-compatto: var(--decoro-crescita-compatto);
+  --decoro-onde-compatto-sinistra: var(--decoro-crescita-compatto-sinistra);
 }
 
 @media (max-width: 1024px) {
   :is(section, dialog).decoro-onde {
+    background-image: var(--velo-decoro), var(--decoro-onde-compatto);
     background-size:
       cover,
-      min(80rem, 160vw) auto;
+      clamp(34rem, 150vw, 72rem) auto;
+  }
+
+  section.decoro-onde--sinistra {
+    background-image: var(--velo-decoro), var(--decoro-onde-compatto-sinistra);
+  }
+
+  dialog.decoro-onde {
+    background-image: var(--velo-decoro-dialogo), var(--decoro-onde-compatto);
   }
 }
 

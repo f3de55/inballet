@@ -163,15 +163,23 @@
   color: var(--white);
 }
 
+.cb-conversazione {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--decoro-onde) right bottom / cover no-repeat var(--grigio-50);
+}
+
 #cb-msgs {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  min-height: 0;
   padding: 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--decoro-onde) right bottom / cover no-repeat var(--grigio-50);
   scrollbar-width: thin;
   scrollbar-color: var(--linea) transparent;
 }

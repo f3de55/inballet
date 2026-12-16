@@ -28,10 +28,11 @@ const domande = ['Corsi per bambini', 'Sedi e orari', 'Come contattarvi', 'Come 
         </button>
     </div>
 
-    <div id="cb-msgs" role="log" aria-live="polite" aria-label="Conversazione"></div>
-
-    <div id="cb-suggerimenti" class="cb-suggerimenti" hidden>
-        {domande.map((d) => <button type="button" class="cb-chip">{d}</button>)}
+    <div class="cb-conversazione">
+        <div id="cb-msgs" role="log" aria-live="polite" aria-label="Conversazione"></div>
+        <div id="cb-suggerimenti" class="cb-suggerimenti" hidden>
+            {domande.map((d) => <button type="button" class="cb-chip">{d}</button>)}
+        </div>
     </div>
 
     <form id="cb-inp">

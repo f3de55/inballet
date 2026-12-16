@@ -468,7 +468,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--decoro-onde) center / cover no-repeat;
+    background: var(--decoro-onde-compatto) right bottom / cover no-repeat;
     opacity: 0.38;
     pointer-events: none;
   }

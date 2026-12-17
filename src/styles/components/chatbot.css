@@ -177,7 +177,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--decoro-onde-compatto) right center / 100% auto no-repeat;
+  background: url('../../assets/images/decorazioni/chatbot.svg') center / contain no-repeat;
   opacity: 0.55;
   pointer-events: none;
   content: '';
